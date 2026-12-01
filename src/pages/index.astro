@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Icon from '../components/Icon.astro';
-import { ADSENSE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absUrl } from '../config/site';
+import { ADSENSE, ENABLE_MONETIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absUrl } from '../config/site';
 import { PILLARS, featuredTools, pillarUrl, toolsInPillar } from '../data/tools';
 import { CONCRETE_SIZES, slabSizeUrl } from '../data/concreteSizes';
 import { ROOF_SIZES, roofSizeUrl } from '../data/roofSizes';
@@ -67,9 +67,11 @@ const jsonLd = [
     </ul>
   </section>
 
-  <div class="mx-auto max-w-6xl px-4">
-    <AdSlot slot={ADSENSE.slots.inContent} format="leaderboard" class="my-2" />
-  </div>
+  {ENABLE_MONETIZATION && (
+    <div class="mx-auto max-w-6xl px-4">
+      <AdSlot slot={ADSENSE.slots.inContent} format="leaderboard" class="my-2" />
+    </div>
+  )}
 
   <!-- Featured -->
   <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="feat-heading">

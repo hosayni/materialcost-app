@@ -17,7 +17,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import CtaBox from '../components/CtaBox.astro';
 import ToolCard from '../components/ToolCard.astro';
-import { ADSENSE, DISCLAIMER, LAST_UPDATED, SITE_NAME, absUrl } from '../config/site';
+import { ADSENSE, DISCLAIMER, ENABLE_MONETIZATION, LAST_UPDATED, SITE_NAME, absUrl } from '../config/site';
 import { TOOLS, getPillar, pillarUrl, toolUrl, type Tool } from '../data/tools';
 
 export interface Faq {
@@ -135,18 +135,18 @@ const jsonLd = [
           </div>
         </div>
 
-        <!-- ===== Contextual CTA + FTC disclosure ===== -->
-        <CtaBox pillar={tool.pillar} type={tool.cta} />
+        {/* Contextual CTA + FTC disclosure */}
+        {ENABLE_MONETIZATION && <CtaBox pillar={tool.pillar} type={tool.cta} />}
       </section>
 
-      <AdSlot slot={ADSENSE.slots.belowCalculator} format="rectangle" />
+      {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.belowCalculator} format="rectangle" />}
 
       <!-- ===== Long-form content ===== -->
-      <article class="prose-mc">
+      <article class:list={['prose-mc', !ENABLE_MONETIZATION && 'mt-8']}>
         <slot name="content" />
       </article>
 
-      <AdSlot slot={ADSENSE.slots.inContent} format="in-article" />
+      {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.inContent} format="in-article" />}
 
       <!-- ===== FAQ ===== -->
       {faqs.length > 0 && (
@@ -180,7 +180,7 @@ const jsonLd = [
           {related.map((t) => <li><ToolCard tool={t} /></li>)}
         </ul>
         <a href={pillarUrl(pillar.slug)} class="mt-3 inline-block text-sm font-medium text-brand-700 hover:underline">All {pillar.name} calculators →</a>
-        <AdSlot slot={ADSENSE.slots.sidebar} format="rectangle" class="hidden lg:block" />
+        {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.sidebar} format="rectangle" class="hidden lg:block" />}
       </div>
     </aside>
   </div>

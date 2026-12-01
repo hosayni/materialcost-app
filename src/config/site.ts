@@ -25,6 +25,12 @@ export function absUrl(path = '/'): string {
 }
 
 /* ------------------------------------------------------------------ */
+/* Monetization switch (AdSense + affiliate/quote CTAs + FTC notice)   */
+/* ------------------------------------------------------------------ */
+/** Set to true to enable AdSense slots, quote/shop CTAs, and FTC disclosure lines. */
+export const ENABLE_MONETIZATION = false;
+
+/* ------------------------------------------------------------------ */
 /* Google AdSense                                                      */
 /* ------------------------------------------------------------------ */
 export const ADSENSE = {

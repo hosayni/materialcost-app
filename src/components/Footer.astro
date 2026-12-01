@@ -1,5 +1,5 @@
 ---
-import { DISCLAIMER, SITE_NAME, SITE_TAGLINE } from '../config/site';
+import { DISCLAIMER, ENABLE_MONETIZATION, SITE_NAME, SITE_TAGLINE } from '../config/site';
 import { PILLARS, featuredTools, pillarUrl, toolUrl } from '../data/tools';
 
 const year = new Date().getFullYear();
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
           <li><a class="hover:text-brand-700" href="/contact/">Contact</a></li>
           <li><a class="hover:text-brand-700" href="/privacy-policy/">Privacy Policy</a></li>
           <li><a class="hover:text-brand-700" href="/terms/">Terms of Use</a></li>
-          <li><a class="hover:text-brand-700" href="/terms/#affiliate-disclosure">Affiliate Disclosure</a></li>
+          {ENABLE_MONETIZATION && <li><a class="hover:text-brand-700" href="/terms/#affiliate-disclosure">Affiliate Disclosure</a></li>}
         </ul>
       </div>
     </div>

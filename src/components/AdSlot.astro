@@ -4,7 +4,7 @@
  * never shifts when the ad fills. Renders a real AdSense unit when enabled,
  * otherwise a labelled placeholder (or nothing).
  */
-import { ADSENSE } from '../config/site';
+import { ADSENSE, ENABLE_MONETIZATION } from '../config/site';
 
 type Format = 'leaderboard' | 'rectangle' | 'in-article';
 interface Props {
@@ -21,8 +21,8 @@ const sizes: Record<Format, string> = {
   'in-article': 'min-h-[280px] md:min-h-[200px]',
 };
 
-const live = ADSENSE.enabled && ADSENSE.client && slot;
-const show = live || ADSENSE.showPlaceholders;
+const live = ENABLE_MONETIZATION && ADSENSE.enabled && ADSENSE.client && slot;
+const show = ENABLE_MONETIZATION && (live || ADSENSE.showPlaceholders);
 ---
 {show && (
   <aside class:list={['my-8', className]} aria-label="Advertisement">

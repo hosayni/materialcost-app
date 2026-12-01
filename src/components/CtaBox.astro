@@ -1,5 +1,5 @@
 ---
-import { AFFILIATE_DISCLOSURE, CTA_COPY, CTA_LINKS, type PillarKey } from '../config/site';
+import { AFFILIATE_DISCLOSURE, CTA_COPY, CTA_LINKS, ENABLE_MONETIZATION, type PillarKey } from '../config/site';
 
 interface Props {
   pillar: PillarKey;
@@ -10,25 +10,27 @@ const links = CTA_LINKS[pillar];
 const showQuotes = type === 'quotes' || type === 'both';
 const showShop = type === 'shop' || type === 'both';
 ---
-<div class="mt-4 rounded-xl border border-orange-200 bg-orange-50 p-4" data-cta>
-  <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
-    <div class="flex-1">
-      <p class="font-semibold text-slate-900">{CTA_COPY.quotesHeading}</p>
-      <div class="mt-2 flex flex-wrap gap-2">
-        {showQuotes && (
-          <a href={links.quotes} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center justify-center rounded-lg bg-accent-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700">
-            {CTA_COPY.quotesButton} <span aria-hidden="true" class="ml-1">→</span>
-          </a>
-        )}
-        {showShop && (
-          <a href={links.shop} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50">
-            {CTA_COPY.shopButton}
-          </a>
-        )}
+{ENABLE_MONETIZATION && (
+  <div class="mt-4 rounded-xl border border-orange-200 bg-orange-50 p-4" data-cta>
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+      <div class="flex-1">
+        <p class="font-semibold text-slate-900">{CTA_COPY.quotesHeading}</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          {showQuotes && (
+            <a href={links.quotes} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center justify-center rounded-lg bg-accent-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700">
+              {CTA_COPY.quotesButton} <span aria-hidden="true" class="ml-1">→</span>
+            </a>
+          )}
+          {showShop && (
+            <a href={links.shop} target="_blank" rel="sponsored nofollow noopener" class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50">
+              {CTA_COPY.shopButton}
+            </a>
+          )}
+        </div>
       </div>
+      <p class="text-xs leading-snug text-slate-600 md:max-w-[15rem] md:border-l md:border-orange-200 md:pl-4">
+        {AFFILIATE_DISCLOSURE} <a href="/terms/#affiliate-disclosure" class="underline hover:text-slate-900">Learn more</a>.
+      </p>
     </div>
-    <p class="text-xs leading-snug text-slate-600 md:max-w-[15rem] md:border-l md:border-orange-200 md:pl-4">
-      {AFFILIATE_DISCLOSURE} <a href="/terms/#affiliate-disclosure" class="underline hover:text-slate-900">Learn more</a>.
-    </p>
   </div>
-</div>
+)}
