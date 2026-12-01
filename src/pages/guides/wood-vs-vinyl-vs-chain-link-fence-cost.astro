@@ -1,0 +1,144 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('wood-vs-vinyl-vs-chain-link-fence-cost');
+
+const toc: TocItem[] = [
+  { id: 'cost-lifespan-table', label: '2026 Price, Lifespan & Upkeep Comparison' },
+  { id: 'material-tradeoffs', label: 'Pros, Wind Loads & Frost Heave Notes' },
+  { id: 'worked-150ft-example', label: 'Worked 150-Ft Backyard Fence Example' },
+  { id: 'cost-cutting-tips', label: 'How Contractors Price Gates, Terrain & Removal' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Which fence type has the lowest 2026 installed cost?',
+    a: 'Galvanized chain link is consistently the least expensive at $18 to $36 per linear foot installed for 4 to 6 ft heights. Adding black or green vinyl coating bumps installed chain link closer to $21 to $41 per foot.',
+  },
+  {
+    q: 'Is vinyl fencing cheaper than wood over 20 years?',
+    a: 'Often yes. While a 150-foot vinyl fence costs roughly $1,200 to $2,000 more upfront than pressure-treated pine, treated wood needs $450 to $700 in cleaning and stain every 3 to 5 years plus board/post repairs—narrowing or flipping the gap by Year 15.',
+  },
+  {
+    q: 'Which privacy fence holds up best in high wind zones?',
+    a: 'Solid vinyl and solid dog-ear privacy wood act like giant sails during 60+ mph gusts. Chain link lets wind pass straight through, while steel-post shadowbox wood (alternating pickets on front and back) cuts solid wind resistance significantly.',
+  },
+  {
+    q: 'How deep should fence posts be set in freezing climates?',
+    a: 'Posts must extend 6 inches below your regional frost line—commonly 36 to 48 inches deep in northern states—or set in clean gravel/concrete collars so winter frost heave does not push posts upward out of plumb.',
+  },
+  {
+    q: 'How much do fence gates add to an estimate?',
+    a: 'Expect a standard 4-foot walk gate to add $250 to $550 installed (plus extra concrete on dedicated hinge/latch posts), and an 8- to 10-foot double drive gate to add $650 to $1,400 depending on frame reinforcement.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Fence quotes vary wildly between homeowners even on identical suburban lots because material choice changes every line item—from post
+      spacing and concrete footing depth to 20-year upkeep. Picking solely on upfront price per foot often leaves buyers surprised by wood
+      staining schedules, loose vinyl rails in frost soil, or dog-yard privacy add-ons.
+    </p>
+    <p>
+      Comparing 2026 installed pricing, realistic lifespan, and weekend DIY savings side by side helps you match the fence assembly to your
+      actual yard budget and local climate.
+    </p>
+  </Fragment>
+
+  <h2 id="cost-lifespan-table">2026 Price, Lifespan &amp; Upkeep Comparison</h2>
+  <p>
+    The figures below reflect 2026 U.S. national pricing for <strong>6-foot residential fencing</strong> (standard 4-foot chain link runs
+    roughly 15%–20% less per foot than 6-foot commercial-weight mesh).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Fence Type (6 ft Height)</th>
+        <th>DIY Materials / ft</th>
+        <th>Pro Installed / ft</th>
+        <th>Expected Lifespan</th>
+        <th>20-Year Maintenance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Galvanized Chain Link</td>
+        <td>$9–$18</td>
+        <td>$18–$32</td>
+        <td>25–35 years</td>
+        <td>Near zero (hinge oil)</td>
+      </tr>
+      <tr>
+        <td>Black Vinyl Chain Link</td>
+        <td>$12–$22</td>
+        <td>$21–$41</td>
+        <td>25–35 years</td>
+        <td>Near zero</td>
+      </tr>
+      <tr>
+        <td>Pressure-Treated Wood Privacy</td>
+        <td>$14–$24</td>
+        <td>$28–$50</td>
+        <td>15–20 years</td>
+        <td>Seal/stain every 3–4 yrs</td>
+      </tr>
+      <tr>
+        <td>Western Red Cedar Privacy</td>
+        <td>$20–$32</td>
+        <td>$36–$64</td>
+        <td>18–25 years</td>
+        <td>Oil/UV stain every 3–5 yrs</td>
+      </tr>
+      <tr>
+        <td>Solid White/Tan Vinyl Privacy</td>
+        <td>$21–$34</td>
+        <td>$38–$66</td>
+        <td>25–30+ years</td>
+        <td>Garden-hose wash 1×/yr</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="material-tradeoffs">Pros, Wind Loads &amp; Frost Heave Notes</h2>
+  <ul>
+    <li>
+      <strong>Pressure-treated pine vs. cedar:</strong> Ground-contact treated 4×4 posts paired with cedar pickets is one of the smartest
+      value hybrids—cedar pickets stay flat and resist checking far better than wet pine boards, while keeping project cost well below
+      full-vinyl quotes. Upgrading wood 4×4 posts to galvanized steel post-master brackets prevents ground-line rot altogether.
+    </li>
+    <li>
+      <strong>Vinyl (PVC) strengths and blind spots:</strong> Virgin UV-inhibited vinyl never rots or splinters and cleans up in an afternoon
+      with a soft brush. Cheap thin-wall kit panels, however, turn brittle below freezing when hit by string trimmers or blowing branches—look
+      for steel-reinforced bottom rails to stop panel sagging over time.
+    </li>
+    <li>
+      <strong>Chain link durability:</strong> Chain link stands up to pets, falling limbs, and 70+ mph storm gusts without catching wind load.
+      When you want visual screening without solid panel prices, black vinyl-coated 9-gauge mesh blends into shrubs noticeably better than
+      bright galvanized steel.
+    </li>
+  </ul>
+
+  <h2 id="worked-150ft-example">Worked 150-Ft Backyard Fence Example</h2>
+  <p>
+    Compare a typical <strong>150-linear-foot U-shaped backyard enclosure</strong> (6 ft height, 8 ft post centers, <strong>1 walk gate</strong>)
+    using 2026 national average installed rates (~21 posts, ~42 bags of fast-setting post concrete, and hardware):
+  </p>
+  <ol>
+    <li><strong>Black Vinyl Chain Link:</strong> 146 net ft × ~$29/ft + $325 walk gate ≈ <strong>$4,560 installed</strong> (~$2,350 DIY kits).</li>
+    <li><strong>Pressure-Treated Wood Privacy:</strong> 146 net ft × ~$39/ft + $425 gate ≈ <strong>$6,120 installed</strong> (~$3,100 DIY lumber). Add ~$1,800 over 20 years for 4–5 stain cycles.</li>
+    <li><strong>Solid Vinyl Privacy:</strong> 146 net ft × ~$51/ft + $525 gate ≈ <strong>$7,970 installed</strong> (~$4,450 DIY panels). Minimal upkeep beyond hose washing.</li>
+  </ol>
+
+  <h2 id="cost-cutting-tips">How Contractors Price Gates, Terrain &amp; Removal</h2>
+  <p>
+    Before accepting a quote, ask contractors to break out three adders separately so you can trim non-skilled labor if needed:
+  </p>
+  <ul>
+    <li><strong>Old fence tear-out ($4–$8/ft):</strong> Pulling down rotted boards and hauling debris to a municipal landfill yourself often shaves $600–$1,100 off a 150-foot job. Leave stubborn concrete footers for the crew's hydraulic jack.</li>
+    <li><strong>Stepped vs. racked slope:</strong> Rolling hills add cut labor on wood and require custom-racked vinyl brackets.</li>
+    <li><strong>Rock &amp; utility locates:</strong> Always call <strong>811</strong> several days ahead; hand-digging around gas/fiber lines or breaking limestone bedrock can add $40–$90 per affected post hole.</li>
+  </ul>
+</GuideLayout>

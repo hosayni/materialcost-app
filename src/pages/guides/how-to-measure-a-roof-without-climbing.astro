@@ -1,0 +1,156 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('how-to-measure-a-roof-without-climbing');
+
+const toc: TocItem[] = [
+  { id: 'three-methods', label: 'Three Safe Ground-Level Methods' },
+  { id: 'pitch-table', label: 'Roof Pitch Multipliers (3/12–12/12)' },
+  { id: 'overhangs-waste', label: 'Overhangs, Complex Planes & Waste' },
+  { id: 'worked-roof-example', label: 'Worked 40×30 House Roof Example' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How accurate is measuring a roof from the ground vs. on the shingles?',
+    a: 'Ground footprint measurements combined with an attic rafter pitch reading typically land within 2% to 4% of a ladder tape takeoff—more than accurate enough once you add standard 10% to 15% shingle or panel waste.',
+  },
+  {
+    q: 'How do I measure roof pitch from inside the attic?',
+    a: 'Hold a 12-inch carpenter level flat and horizontal against the underside of a bare roof rafter, then measure straight down vertically from the 12-inch mark to the rafter edge. That vertical distance in inches is your pitch (e.g., 6 inches = 6/12 pitch).',
+  },
+  {
+    q: 'Do satellite map measurements already account for roof slope?',
+    a: 'No. Standard aerial map distance tools measure flat horizontal footprint (bird’s-eye projection) only. You still must multiply that flat square footage by your roof pitch factor to get real surface area.',
+  },
+  {
+    q: 'How much do eaves and rakes add to a house footprint?',
+    a: 'Most American ranch and colonial homes carry 12- to 24-inch soffit/eave overhangs plus 6- to 12-inch gable rake overhangs. On a 40×30 house, 1.5 ft perimeter overhangs expand the flat footprint by roughly 220 sq ft.',
+  },
+  {
+    q: 'When should I add 15% waste instead of 10%?',
+    a: 'Use 10% waste on clean two-plane gable roofs. Step up to 15% on hip roofs, intersecting valleys, bay windows, or dormers where diagonal starter and ridge cuts discard extra material.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      You do not need to drag an extension ladder out or walk on brittle shingles just to budget a roof replacement or check a contractor's
+      square count. Because roof geometry is strictly rectangular triangles projected over a ground plan, you can calculate your total
+      roofing squares safely with a tape measure, an attic flashlight, and a basic pitch table.
+    </p>
+    <p>
+      Keep in mind that roofing contractors sell by the <strong>square</strong> (100 square feet of actual sloped surface area). Every
+      ground measurement must include roof overhangs and get multiplied by the slope factor for your specific pitch.
+    </p>
+  </Fragment>
+
+  <h2 id="three-methods">Three Safe Ground-Level Methods</h2>
+  <ol>
+    <li>
+      <strong>Ground perimeter tape measure:</strong> Walk the outside foundation walls with a 100 ft tape measure (break L-shaped or
+      attached-garage homes into simple rectangles and add them up). Next, stand under the eaves and measure or eyeball how far the
+      soffit extends past the siding—usually 12 to 24 inches along the eaves and 6 to 12 inches at the gable rakes—and add twice the
+      overhang to both length and width.
+    </li>
+    <li>
+      <strong>Inside-attic rafter pitch check:</strong> Climb safely to the attic access hatch and place a 12-inch level (or smartphone
+      angle gauge) against a bare framing rafter. Hold the level plumb-horizontal and measure the vertical drop from the 12-inch mark back
+      to the rafter: a 5-inch drop equals a <strong>5/12 pitch</strong>; a 7-inch drop equals <strong>7/12</strong>.
+    </li>
+    <li>
+      <strong>No-attic ground fascia sighting + satellite check:</strong> Stand directly in front of a gable end wall with a carpenter
+      framing square or a level app, sight along the roofline edge, or measure the flat perimeter in Google Maps satellite view and cross-check
+      against your foundation tape length.
+    </li>
+  </ol>
+
+  <h2 id="pitch-table">Roof Pitch Multipliers (3/12–12/12)</h2>
+  <p>
+    A sloped roof always covers more square footage than the ceiling directly beneath it. Steep 10/12 or 12/12 roofs require up to
+    <strong>41% more roofing material</strong> and carry steeper labor walkability surcharges (often 15%–25% higher labor above 7/12).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Roof Pitch (Rise / Run)</th>
+        <th>Angle (Degrees)</th>
+        <th>Pitch Multiplier</th>
+        <th>Actual Roof Area per 1,000 Flat Sq Ft</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Low Slope / 2:12</td>
+        <td>9.5°</td>
+        <td>1.014</td>
+        <td>1,014 sq ft</td>
+      </tr>
+      <tr>
+        <td>Ranch Gable / 4:12</td>
+        <td>18.4°</td>
+        <td>1.054</td>
+        <td>1,054 sq ft</td>
+      </tr>
+      <tr>
+        <td>Standard Suburban / 5:12</td>
+        <td>22.6°</td>
+        <td>1.083</td>
+        <td>1,083 sq ft</td>
+      </tr>
+      <tr>
+        <td>Classic Gable / 6:12</td>
+        <td>26.6°</td>
+        <td>1.118</td>
+        <td>1,118 sq ft</td>
+      </tr>
+      <tr>
+        <td>Moderate Steep / 8:12</td>
+        <td>33.7°</td>
+        <td>1.202</td>
+        <td>1,202 sq ft</td>
+      </tr>
+      <tr>
+        <td>Steep Colonial / 10:12</td>
+        <td>39.8°</td>
+        <td>1.302</td>
+        <td>1,302 sq ft</td>
+      </tr>
+      <tr>
+        <td>45° Steep Pitch / 12:12</td>
+        <td>45.0°</td>
+        <td>1.414</td>
+        <td>1,414 sq ft</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Don't forget secondary structures with separate slopes, such as lower front porch sheds, dormers, or attached breezeways. Calculate
+    each section separately and sum their pitched square footage before converting to roofing squares.
+  </p>
+
+  <h2 id="overhangs-waste">Overhangs, Complex Planes &amp; Waste</h2>
+  <p>
+    Even when a blueprint gives exact square footage, never order zero-waste quantities. Cutting rakes, hips, starter courses, and
+    valley overlaps creates predictable offcut scrap:
+  </p>
+  <ul>
+    <li><strong>Simple 2-plane gable roof:</strong> add <strong>10% waste</strong> to cover starter strips and rake trim cuts.</li>
+    <li><strong>Hip roof or L-shaped home:</strong> add <strong>12% to 15% waste</strong> for angled hip-and-ridge caps and valley cuts.</li>
+    <li><strong>Cut-up roof with dormers/skylights:</strong> budget <strong>15% to 18% waste</strong> and verify flashing replacement counts line by line.</li>
+  </ul>
+
+  <h2 id="worked-roof-example">Worked 40×30 House Roof Example</h2>
+  <p>
+    Walk through a rectangular <strong>40×30 ft home</strong> (1,200 sq ft interior floorplan) with 1 ft eaves/rakes on all sides and a
+    measured <strong>6/12 gable pitch</strong>:
+  </p>
+  <ol>
+    <li><strong>Flat roof footprint with overhangs:</strong> <code>(40 + 2) × (30 + 2) = 42 × 32</code> = <strong>1,344 sq ft</strong>.</li>
+    <li><strong>True sloped roof area:</strong> <code>1,344 × 1.118</code> (6/12 multiplier) = <strong>1,503 sq ft</strong> (<strong>15.03 squares</strong>).</li>
+    <li><strong>Order quantity with 10% gable waste:</strong> <code>1,503 × 1.10 = 1,653 sq ft</code> → round up to <strong>17 roofing squares</strong> (51 bundles in the <a href="/roofing/shingle-calculator/">Roof Shingle Calculator</a> for standard 3-per-square architectural shingles).</li>
+  </ol>
+</GuideLayout>

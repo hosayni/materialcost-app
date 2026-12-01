@@ -1,0 +1,152 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('bagged-vs-ready-mix-concrete');
+
+const toc: TocItem[] = [
+  { id: 'bag-yields', label: 'How Many Bags Make a Cubic Yard?' },
+  { id: 'cost-breakeven', label: '2026 Cost Break-Even Table (0.5–5 Yards)' },
+  { id: 'hidden-fees-labor', label: 'Short-Load Fees, Mixer Rental & Cold Joints' },
+  { id: 'worked-patio-example', label: 'Worked 10×10 Patio Comparison' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'At how many cubic yards is ready-mix concrete cheaper than bags?',
+    a: 'On material dollars alone, ready-mix overtakes 80 lb bags between 1.25 and 1.75 cubic yards depending on your plant short-load fee ($125–$250). When you add bag delivery, drum mixer rental, and a full day of crew labor, ready-mix wins starting around 1 cubic yard.',
+  },
+  {
+    q: 'How many 80 lb bags of concrete equal 1 cubic yard?',
+    a: 'Each 80 lb premix bag yields 0.60 cubic feet, so it takes exactly 45 bags to produce 1 cubic yard (27 cubic feet). At roughly $6.50 per bag before tax, 1 cubic yard of bagged mix costs about $292 in dry bags alone.',
+  },
+  {
+    q: 'What is a concrete short-load fee?',
+    a: 'Because it costs a batch plant nearly the same fuel and driver time to dispatch a truck with 2 yards as 9 yards, plants charge a short-load fee—typically $125 to $250—whenever an order falls below their 5-yard (sometimes 4-yard) minimum.',
+  },
+  {
+    q: 'What happens if I mix a 2-yard slab in batches from bags?',
+    a: 'Hand-mixing 90 bags in a small 1-bag drum mixer takes 4 to 6 hours. Earlier pours stiffen before adjacent batches are screeded, creating weak cold joints, inconsistent slump, and patchy surface finishing.',
+  },
+  {
+    q: 'When should I stick with premix bags instead of ordering a truck?',
+    a: 'Use bags for fence post footings (2–3 bags per hole), mailbox anchors, small AC pads under 0.5 cubic yard, or remote backyard steps where a mixer truck cannot get within chute or buggy reach.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Every concrete project eventually hits the same fork in the road: buy palletized premix bags at a home center and mix on site, or
+      call a batch plant for a ready-mix truck. Because bags price per 80 lb sack while ready-mix trucks add delivery and short-load
+      minimums, picking the cheaper option depends closely on total cubic yards.
+    </p>
+    <p>
+      In 2026, retail 80 lb concrete bags average <strong>$6.00 to $7.25</strong>, while delivered 3,500 PSI ready-mix averages
+      <strong>$165 to $185 per cubic yard</strong> plus short-load and environmental fees. Once a pour reaches roughly <strong>1.25 to
+      1.5 cubic yards</strong>, a ready-mix truck usually beats bags on both budget and finish quality.
+    </p>
+  </Fragment>
+
+  <h2 id="bag-yields">How Many Bags Make a Cubic Yard?</h2>
+  <p>
+    Premix bags yield less volume than homeowners expect. Always calculate from <strong>cubic feet</strong> (a cubic yard equals 27
+    cubic feet) rather than guessing pallet counts at the store:
+  </p>
+  <ul>
+    <li><strong>40 lb bag:</strong> yields 0.30 cu ft → <strong>90 bags per cubic yard</strong></li>
+    <li><strong>60 lb bag:</strong> yields 0.45 cu ft → <strong>60 bags per cubic yard</strong></li>
+    <li><strong>80 lb bag:</strong> yields 0.60 cu ft → <strong>45 bags per cubic yard</strong></li>
+  </ul>
+  <p>
+    Even buying full 42-bag pallets in 2026, a single cubic yard mixed from 80 lb sacks runs <strong>$270 to $325</strong> before pallet
+    deposits or forklift delivery, compared with ~$172 base mix cost from a local concrete plant.
+  </p>
+
+  <h2 id="cost-breakeven">2026 Cost Break-Even Table (0.5–5 Yards)</h2>
+  <p>
+    The table below models typical 2026 US pricing: <strong>$6.50 per 80 lb bag</strong> (plus $65 electric drum mixer rental once a job
+    exceeds 0.5 yd) vs. <strong>$172/yd ready-mix</strong> with a $175 short-load fee below 5 yards and a $65 environmental/fuel fee.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Project Volume</th>
+        <th>80 lb Bags Needed</th>
+        <th>Bagged Cost (Materials + Mixer)</th>
+        <th>Ready-Mix Delivered Total</th>
+        <th>Better Choice</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0.5 cu yd (walkway step / AC pad)</td>
+        <td>23 bags</td>
+        <td>$150</td>
+        <td>$326 (1-yd minimum)</td>
+        <td>Premix Bags</td>
+      </tr>
+      <tr>
+        <td>1.0 cu yd (small 8×10 shed pad)</td>
+        <td>45 bags</td>
+        <td>$358</td>
+        <td>$412</td>
+        <td>Close tie (bags if tight access)</td>
+      </tr>
+      <tr>
+        <td>1.5 cu yd (10×11 patio, 4″)</td>
+        <td>68 bags</td>
+        <td>$507</td>
+        <td>$498</td>
+        <td>Ready-Mix Truck</td>
+      </tr>
+      <tr>
+        <td>2.0 cu yd (12×12 slab, 4″)</td>
+        <td>90 bags</td>
+        <td>$650</td>
+        <td>$584</td>
+        <td>Ready-Mix Truck</td>
+      </tr>
+      <tr>
+        <td>3.0 cu yd (15×15 patio, 4″)</td>
+        <td>135 bags</td>
+        <td>$943</td>
+        <td>$756</td>
+        <td>Ready-Mix Truck</td>
+      </tr>
+      <tr>
+        <td>5.0 cu yd (20×20 slab, 4″)</td>
+        <td>225 bags</td>
+        <td>$1,528</td>
+        <td>$925 (no short-load)</td>
+        <td>Ready-Mix Truck</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="hidden-fees-labor">Short-Load Fees, Mixer Rental &amp; Cold Joints</h2>
+  <p>
+    Material price per yard is only half the comparison. Once you pass ~40 bags on a weekend slab pour, bagged concrete creates hidden
+    time and structural penalties that do not show up on a store receipt:
+  </p>
+  <ul>
+    <li><strong>Short-load and unloading fees:</strong> Most plants waive short-load charges only at 5+ yards, and nearly every invoice adds $40–$95 in environmental/washout fees. Many drivers also bill per-minute standby charges after the first 5 to 7 minutes per yard of unloading.</li>
+    <li><strong>Pallet hauling &amp; lifting fatigue:</strong> Mixing 68 bags means loading, unloading, lifting, tearing, and washing out <strong>5,440 lb of dry concrete</strong>—three times before it even hits the forms.</li>
+    <li><strong>Cold joints &amp; inconsistent strength:</strong> A small portable mixer blends 2 bags per batch (~1.2 cu ft). Finishing half a patio while you are still mixing the other half almost always leaves visible seams and uneven curing across the slab.</li>
+  </ul>
+  <p>
+    One smart middle ground for 1.5 to 2.5-yard jobs is a <strong>volumetric ("meter-mix") concrete truck</strong> or haul-your-own
+    tow-behind U-cart concrete trailer from a local rental yard, which avoids plant short-load minimums and delivers one homogeneous batch.
+  </p>
+
+  <h2 id="worked-patio-example">Worked 10×10 Patio Comparison</h2>
+  <p>
+    A standard <strong>10×10 ft backyard patio</strong> (100 sq ft) at 4 inches thick needs <code>100 × (4 ÷ 12) ÷ 27 × 1.10</code> =
+    <strong>1.36 cubic yards</strong> including 10% waste:
+  </p>
+  <ol>
+    <li><strong>Bagged DIY path:</strong> <code>1.36 × 45</code> = <strong>62 bags</strong> (80 lb) × $6.50 = <strong>$403</strong> plus $65 mixer rental = <strong>$468</strong> and ~4 hours of heavy mixing with two helpers.</li>
+    <li><strong>Ready-mix path:</strong> Plants round up or charge a 1.5-yard minimum (`1.5 × $172`) + $175 short-load + $65 environmental fee = <strong>~$498 delivered</strong> in 15 minutes with uniform 3,500 PSI slump ready to screed immediately.</li>
+  </ol>
+</GuideLayout>

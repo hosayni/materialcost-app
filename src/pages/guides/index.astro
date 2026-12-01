@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE_NAME, absUrl } from '../../config/site';
+import { GUIDES, guideUrl, guidesInPillar } from '../../data/guides';
+import { PILLARS, pillarUrl, toolsInPillar } from '../../data/tools';
+
+const title = 'Construction & Material Estimating Guides (2026)';
+const description =
+  'Field-tested reference guides for concrete weight, premix vs. ready-mix break-even, ground roof measurement, standing seam vs. corrugated metal, fencing, and interior paint coverage.';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides/' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: absUrl('/guides/'),
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: absUrl('/'),
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: absUrl('/'),
+        logo: {
+          '@type': 'ImageObject',
+          url: absUrl('/favicon-192x192.png'),
+          width: 192,
+          height: 192,
+        },
+      },
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: GUIDES.map((g, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: g.title,
+        url: absUrl(guideUrl(g.slug)),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: absUrl(c.href),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} path="/guides/" jsonLd={jsonLd}>
+  <section class="border-b border-rule bg-surface">
+    <div class="mx-auto max-w-5xl px-4 py-7 sm:py-9">
+      <Breadcrumbs items={crumbs} />
+      <p class="mt-2.5 font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">
+        Field Manuals &amp; Estimating References · Updated 2026
+      </p>
+      <h1 class="mt-1.5 text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+        Construction &amp; Material Estimating Guides
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2 sm:text-[15px]">
+        Practical reference guides explaining the trade rules, weights, yields, and cost trade-offs behind our calculators—with worked
+        math and side-by-side spec tables.
+      </p>
+
+      <!-- Live Search + Pillar Filter Pills -->
+      <div class="mt-4 flex flex-col gap-3">
+        <div class="max-w-xl">
+          <label for="guide-filter" class="sr-only">Filter guides</label>
+          <div class="relative">
+            <svg
+              viewBox="0 0 24 24"
+              class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="guide-filter"
+              type="search"
+              data-guide-filter
+              autocomplete="off"
+              placeholder="Filter guides (e.g. concrete weigh, ready-mix, metal roof, fence, paint)..."
+              class="w-full rounded-md border border-rule-strong bg-paper-alt py-2.5 pr-20 pl-9 text-sm text-ink placeholder:text-muted focus:border-rust focus:bg-surface focus:ring-2 focus:ring-rust/15 focus:outline-none"
+            />
+            <span
+              data-guide-count
+              class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[11px] text-muted"
+            >
+              {GUIDES.length} guides
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter guides by trade category">
+          <button
+            type="button"
+            data-pillar-pill="all"
+            aria-pressed="true"
+            class="rounded-md border border-blueprint bg-blueprint px-3 py-1 font-mono text-xs font-semibold text-white transition-colors"
+          >
+            All ({GUIDES.length})
+          </button>
+          {PILLARS.map((p) => {
+            const count = guidesInPillar(p.slug).length;
+            return (
+              <button
+                type="button"
+                data-pillar-pill={p.slug}
+                aria-pressed="false"
+                class="rounded-md border border-rule bg-paper-alt px-3 py-1 font-mono text-xs font-medium text-ink-2 transition-colors hover:border-rust hover:text-rust"
+              >
+                {p.shortName ?? p.name} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grouped by 6 Pillars -->
+  <div class="mx-auto max-w-5xl space-y-8 px-4 py-8">
+    {PILLARS.map((p) => {
+      const guides = guidesInPillar(p.slug);
+      const calcCount = toolsInPillar(p.slug).length;
+      return (
+        <section data-guide-section={p.slug} aria-labelledby={`sec-${p.slug}`}>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-2">
+            <h2 id={`sec-${p.slug}`} class="flex items-center gap-2 text-lg font-bold tracking-tight text-ink">
+              <Icon path={p.icon} class="h-4 w-4 text-blueprint" />
+              <span>{p.name}</span>
+            </h2>
+            <a href={pillarUrl(p.slug)} class="font-mono text-xs font-medium text-rust hover:underline">
+              {calcCount} {p.shortName ?? p.name} calculators →
+            </a>
+          </div>
+
+          {guides.length > 0 ? (
+            <ul class="mt-4 grid gap-4 md:grid-cols-2">
+              {guides.map((g) => (
+                <li
+                  data-guide-card
+                  data-pillar={p.slug}
+                  data-search={`${p.name} ${g.title} ${g.summary} ${g.calculators.map((c) => c.name).join(' ')}`.toLowerCase()}
+                >
+                  <article class="flex h-full flex-col justify-between rounded-md border border-rule bg-surface p-4 transition-colors hover:border-rust">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-muted">
+                        <span class="font-semibold tracking-wider text-blueprint uppercase">{p.shortName ?? p.name}</span>
+                        <span>{g.readTime}</span>
+                      </div>
+                      <h3 class="mt-1.5 text-base leading-snug font-bold text-ink">
+                        <a href={guideUrl(g.slug)} class="hover:text-rust">
+                          {g.title}
+                        </a>
+                      </h3>
+                      <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{g.summary}</p>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3">
+                      <a href={guideUrl(g.slug)} class="font-mono text-xs font-semibold text-rust hover:underline">
+                        Read guide →
+                      </a>
+                      <a href={g.calculators[0].href} class="font-mono text-[11px] text-muted hover:text-blueprint hover:underline">
+                        {g.calculators[0].name}
+                      </a>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-3 rounded-md border border-rule bg-surface px-4 py-3 text-sm text-ink-2">
+              Editorial field guides for {p.name.toLowerCase()} are in preparation. In the meantime, run our interactive{' '}
+              <a href={pillarUrl(p.slug)} class="font-medium text-rust underline underline-offset-2 hover:text-rust-dark">
+                {p.name} calculators →
+              </a>
+            </p>
+          )}
+        </section>
+      );
+    })}
+
+    <div data-guide-empty class="hidden rounded-md border border-rule bg-surface p-6 text-center">
+      <p class="text-sm text-ink-2">No guides match that filter.</p>
+      <button
+        type="button"
+        data-guide-clear
+        class="mt-3 rounded-md border border-rule-strong bg-paper-alt px-3.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-rust hover:text-rust"
+      >
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const input = document.querySelector('[data-guide-filter]');
+      const countEl = document.querySelector('[data-guide-count]');
+      const pills = Array.from(document.querySelectorAll('[data-pillar-pill]'));
+      const cards = Array.from(document.querySelectorAll('[data-guide-card]'));
+      const sections = Array.from(document.querySelectorAll('[data-guide-section]'));
+      const emptyBox = document.querySelector('[data-guide-empty]');
+      const clearBtn = document.querySelector('[data-guide-clear]');
+
+      let activePillar = 'all';
+
+      const setPillStyles = () => {
+        pills.forEach((btn) => {
+          const on = btn.getAttribute('data-pillar-pill') === activePillar;
+          btn.setAttribute('aria-pressed', String(on));
+          btn.className = on
+            ? 'rounded-md border border-blueprint bg-blueprint px-3 py-1 font-mono text-xs font-semibold text-white transition-colors'
+            : 'rounded-md border border-rule bg-paper-alt px-3 py-1 font-mono text-xs font-medium text-ink-2 transition-colors hover:border-rust hover:text-rust';
+        });
+      };
+
+      const apply = () => {
+        const q = (input?.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const p = card.getAttribute('data-pillar');
+          const hay = card.getAttribute('data-search') || '';
+          const match = (activePillar === 'all' || p === activePillar) && (!q || hay.includes(q));
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+
+        sections.forEach((sec) => {
+          const secPillar = sec.getAttribute('data-guide-section');
+          const secCards = Array.from(sec.querySelectorAll('[data-guide-card]'));
+          if (secCards.length === 0) {
+            sec.classList.toggle('hidden', !(activePillar === secPillar || (activePillar === 'all' && !q)));
+          } else {
+            sec.classList.toggle('hidden', !secCards.some((c) => !c.classList.contains('hidden')));
+          }
+        });
+
+        if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'guide' : 'guides'}`;
+        if (emptyBox) emptyBox.classList.toggle('hidden', visible > 0 || (activePillar !== 'all' && sections.some((s) => !s.classList.contains('hidden'))));
+      };
+
+      input?.addEventListener('input', apply);
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePillar = btn.getAttribute('data-pillar-pill') || 'all';
+          setPillStyles();
+          apply();
+        });
+      });
+      clearBtn?.addEventListener('click', () => {
+        if (input) input.value = '';
+        activePillar = 'all';
+        setPillStyles();
+        apply();
+      });
+    })();
+  </script>
+</BaseLayout>

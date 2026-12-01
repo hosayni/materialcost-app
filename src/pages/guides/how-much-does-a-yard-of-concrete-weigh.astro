@@ -1,0 +1,157 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('how-much-does-a-yard-of-concrete-weigh');
+
+const toc: TocItem[] = [
+  { id: 'standard-weight', label: 'Standard Weight per Cubic Yard' },
+  { id: 'weight-by-mix', label: 'Concrete Weight Table by Mix Type' },
+  { id: 'wet-vs-cured', label: 'Wet vs. Cured Concrete Weight' },
+  { id: 'truck-pickup-limits', label: 'Mixer Truck & Pickup Payload Limits' },
+  { id: 'worked-slab-example', label: 'Worked 20×20 Slab Weight Example' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many pounds are in 1 cubic yard of standard ready-mix concrete?',
+    a: 'One cubic yard (27 cubic feet) of freshly batched normal-weight concrete weighs roughly 4,050 pounds, or 2.025 US tons, assuming a standard density of 150 lb per cubic foot.',
+  },
+  {
+    q: 'How heavy is a fully loaded concrete mixer truck?',
+    a: 'An empty tandem- or tri-axle front/rear discharge mixer weighs about 26,000 to 28,000 lb. Carrying 9 to 10 cubic yards of wet concrete puts gross vehicle weight near 64,000 to 68,000 lb.',
+  },
+  {
+    q: 'Can a concrete truck crack my existing residential driveway?',
+    a: 'Yes. Standard 4-inch homeowner driveways without heavy edge thickening are poured for passenger cars (2–3 tons), not 33-ton mixer trucks. Ask the dispatcher for a pump or buggy instead of backing over flatwork.',
+  },
+  {
+    q: 'How many 80 lb concrete bags can a half-ton pickup truck haul safely?',
+    a: 'Most half-ton pickups have a 1,400 to 1,800 lb total payload cap including driver and hitch weight, which equals roughly 17 to 22 bags of 80 lb premix per trip. Haul full pallets only on rated trailers.',
+  },
+  {
+    q: 'Does cured concrete weigh significantly less than wet concrete?',
+    a: 'Cured normal-weight concrete weighs only about 2% to 4% less—roughly 3,900 to 4,000 lb per cubic yard—because most mixing water chemically binds into hydration crystals rather than evaporating.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Concrete weight drives almost every logistics decision on pour day—from ready-mix truck axle limits and wheelbarrow chute runs to
+      how many premix bags fit in a pickup bed. Underestimating tonnage is one of the fastest ways to crack an existing driveway apron or
+      overload a utility trailer mid-project.
+    </p>
+    <p>
+      Across US batch plants, normal-weight residential ready-mix (stone, sand, Portland cement, and water) averages <strong>150 pounds
+      per cubic foot</strong>. Multiply 150 lb by 27 cubic feet in a cubic yard and you get <strong>4,050 pounds (2.025 short tons)</strong>
+      fresh out of the chute.
+    </p>
+  </Fragment>
+
+  <h2 id="standard-weight">Standard Weight per Cubic Yard</h2>
+  <p>
+    In the field, contractors use <strong>4,000 lb (2 tons) per cubic yard</strong> for quick mental math and <strong>4,050 lb</strong>
+    when checking truck or trailer limits. That number shifts slightly based on local coarse aggregate density—crushed granite and
+    river gravel weigh closer to 150 lb/cu ft, whereas limestone or air-entrained cold-climate mixes run closer to 144–147 lb/cu ft.
+  </p>
+  <ul>
+    <li><strong>1 cubic foot of normal concrete:</strong> ~150 lb (68 kg)</li>
+    <li><strong>1 cubic yard wet (27 cu ft):</strong> ~4,050 lb / 2.025 tons (1,837 kg)</li>
+    <li><strong>1 wheelbarrow (standard 6 cu ft tub, filled ~3.5 cu ft):</strong> ~525 lb pushed by hand</li>
+    <li><strong>1 cubic yard cured (air-dry):</strong> ~3,900–4,000 lb (~145 lb/cu ft)</li>
+  </ul>
+
+  <h2 id="weight-by-mix">Concrete Weight Table by Mix Type</h2>
+  <p>
+    Not every yard weighs two tons. Structural upper-floor toppings often specify expanded shale lightweight aggregate to trim dead load,
+    while dense rebar-heavy slabs or high-early mixes land near the upper end of the scale.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Mix Type</th>
+        <th>Density (lb / cu ft)</th>
+        <th>Weight per Cubic Yard</th>
+        <th>Tons per Yard</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Normal-Weight Gravel Mix (3,000–4,500 PSI)</td>
+        <td>145–152</td>
+        <td>3,915–4,104 lb</td>
+        <td>1.96–2.05 tons</td>
+      </tr>
+      <tr>
+        <td>Standard Ready-Mix Rule of Thumb (wet)</td>
+        <td>150</td>
+        <td>4,050 lb</td>
+        <td>2.03 tons</td>
+      </tr>
+      <tr>
+        <td>Cured / Air-Dry Normal Slab</td>
+        <td>144–146</td>
+        <td>3,888–3,942 lb</td>
+        <td>1.94–1.97 tons</td>
+      </tr>
+      <tr>
+        <td>Sand-Lightweight Structural Mix</td>
+        <td>110–120</td>
+        <td>2,970–3,240 lb</td>
+        <td>1.49–1.62 tons</td>
+      </tr>
+      <tr>
+        <td>All-Lightweight Insulating Fill</td>
+        <td>90–105</td>
+        <td>2,430–2,835 lb</td>
+        <td>1.22–1.42 tons</td>
+      </tr>
+      <tr>
+        <td>Unmixed Dry Premix (80 lb bags × 45)</td>
+        <td>133</td>
+        <td>3,600 lb</td>
+        <td>1.80 tons</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Notice that dry 80 lb bags weigh <strong>3,600 lb</strong> per cubic yard (45 bags) on the pallet before you add water. Once each bag
+    takes roughly 3 quarts (6.2 lb) of mixing water, the placed yard reaches roughly <strong>3,880 to 3,950 lb</strong>.
+  </p>
+
+  <h2 id="wet-vs-cured">Wet vs. Cured Concrete Weight</h2>
+  <p>
+    Homeowners often expect a freshly poured slab to get much lighter once it dries, assuming water evaporates the way it does from wet
+    soil or fresh lumber. Concrete hardens through chemical hydration, not drying. Mixing water reacts permanently with cement particles
+    to form rigid calcium-silicate-hydrate crystals.
+  </p>
+  <p>
+    A typical yard contains about 260 to 300 lb of batch water. Only excess bleed water and free pore moisture—usually <strong>80 to
+    140 lb per yard</strong>—evaporates over the first 28 days, leaving cured concrete roughly <strong>3% lighter</strong> than fresh mud.
+    Always use the wet weight (4,050 lb/yd) when sizing formwork stakes, shoring, wheelbarrows, or dumpsters.
+  </p>
+
+  <h2 id="truck-pickup-limits">Mixer Truck &amp; Pickup Payload Limits</h2>
+  <p>
+    Concrete weight creates two frequent jobsite bottlenecks: driveway axle loads during delivery and vehicle payload limits when hauling
+    palletized bags or broken concrete rubble.
+  </p>
+  <ul>
+    <li><strong>Ready-mix truck access:</strong> A standard drum carries up to 9 to 10 cubic yards (36,000–40,500 lb of wet mud) on top of a ~27,000 lb chassis—roughly <strong>33 tons rolling across the street</strong>. Never invite a loaded mixer onto a 4-inch patio apron, septic leach field, or damp lawn turf.</li>
+    <li><strong>Concrete demolition haul-away:</strong> Breaking up an existing 4-inch slab produces ~50 lb of rubble per square foot. A 10×10 patio demolition weighs 5,000 lb (2.5 tons)—too heavy for a regular pickup truck and best handled by a dedicated 10-yard "low-boy" clean-fill roll-off dumpster.</li>
+    <li><strong>Palletized bag transport:</strong> A full pallet holds 42 bags × 80 lb (<strong>3,360 lb</strong>), requiring a tandem-axle trailer or delivery boom truck rather than a half-ton pickup bed.</li>
+  </ul>
+
+  <h2 id="worked-slab-example">Worked 20×20 Slab Weight Example</h2>
+  <p>
+    Suppose you are pouring a <strong>20×20 ft garage or patio slab</strong> at 4 inches thick with our standard 10% grade-variation
+    and spillage allowance (400 sq ft × 4/12 ft ÷ 27 × 1.10 = <strong>5.43 cubic yards</strong>):
+  </p>
+  <ol>
+    <li><strong>Wet concrete weight ordered:</strong> <code>5.43 cu yd × 4,050 lb = 21,992 lb</code> (<strong>11.0 tons</strong>).</li>
+    <li><strong>Premix equivalent (not recommended at this size):</strong> <code>5.43 × 45 bags = 245 bags</code> at 80 lb each (19,600 lb dry weight, ~6 pallets).</li>
+    <li><strong>Delivery plan:</strong> Fits easily on one standard mixer truck (10-yd capacity) with <strong>zero short-load fee</strong> because the order clears the 5-yard plant minimum.</li>
+  </ol>
+</GuideLayout>

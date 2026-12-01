@@ -15,6 +15,7 @@ import AdSlot from '../components/AdSlot.astro';
 import CtaBox from '../components/CtaBox.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { ADSENSE, ENABLE_MONETIZATION, LAST_UPDATED, SITE_NAME, absUrl } from '../config/site';
+import { guidesForCalculator, guideUrl } from '../data/guides';
 import { TOOLS, getPillar, pillarUrl, toolUrl, type Tool } from '../data/tools';
 
 export interface Faq {
@@ -42,6 +43,8 @@ const related = [
   ...TOOLS.filter((t) => t.pillar === tool.pillar && t.slug !== tool.slug),
   ...TOOLS.filter((t) => t.pillar !== tool.pillar && t.featured),
 ].slice(0, 6);
+
+const relatedGuides = guidesForCalculator(path);
 
 const jsonLd = [
   {
@@ -253,6 +256,36 @@ const jsonLd = [
             </details>
           ))}
         </div>
+      </section>
+    )}
+
+    <!-- ===== Related Guides (bidirectional hub-and-spoke) ===== -->
+    {relatedGuides.length > 0 && (
+      <section aria-labelledby="related-guides-heading" class="mt-10 border-t border-rule pt-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="related-guides-heading" class="text-lg font-bold tracking-tight text-ink">Related Guides</h2>
+          <a href="/guides/" class="font-mono text-xs font-medium text-rust hover:underline">
+            All field guides →
+          </a>
+        </div>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedGuides.map((g) => (
+            <li>
+              <a
+                href={guideUrl(g.slug)}
+                class="group flex h-full flex-col rounded-md border border-rule bg-surface p-3.5 transition-colors hover:border-rust"
+              >
+                <span class="font-mono text-[10px] font-semibold tracking-wider text-blueprint uppercase">
+                  Field Guide · {g.readTime}
+                </span>
+                <span class="mt-1 text-sm leading-snug font-semibold text-ink transition-colors group-hover:text-rust">
+                  {g.title}
+                </span>
+                <span class="mt-1 text-xs leading-relaxed text-muted">{g.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 

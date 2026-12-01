@@ -30,6 +30,19 @@ const current = Astro.url.pathname;
             </li>
           );
         })}
+        <li aria-hidden="true" class="mx-1 h-4 w-px bg-rule" />
+        <li>
+          <a
+            href="/guides/"
+            class:list={[
+              'rounded-md px-2.5 py-1.5 transition-colors',
+              current.startsWith('/guides/') ? 'border border-rule bg-paper-alt font-semibold text-rust' : 'text-ink-2 hover:bg-paper hover:text-ink',
+            ]}
+            aria-current={current.startsWith('/guides/') ? 'page' : undefined}
+          >
+            Guides
+          </a>
+        </li>
       </ul>
     </nav>
   </div>
@@ -53,6 +66,18 @@ const current = Astro.url.pathname;
           </li>
         );
       })}
+      <li>
+        <a
+          href="/guides/"
+          class:list={[
+            'inline-block rounded-md px-2.5 py-1 transition-colors',
+            current.startsWith('/guides/') ? 'bg-blueprint font-semibold text-white' : 'border border-rule bg-paper-alt text-ink-2',
+          ]}
+          aria-current={current.startsWith('/guides/') ? 'page' : undefined}
+        >
+          Guides
+        </a>
+      </li>
     </ul>
   </nav>
 </header>
