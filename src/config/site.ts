@@ -18,7 +18,6 @@ export const THEME_COLOR = '#1E3A5F';
 export const SITE_DOMAIN = new URL(SITE_URL).hostname;
 export const CONTACT_EMAIL = `hello@${SITE_DOMAIN}`;
 export const LAST_UPDATED = '2026-12-01';
-export const INDEXNOW_KEY = '7ded556b2f6d13006c46a708a3bea236';
 
 /** Build an absolute URL from a root-relative path (for canonicals / JSON-LD only). */
 export function absUrl(path = '/'): string {
