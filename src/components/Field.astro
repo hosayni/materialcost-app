@@ -1,0 +1,46 @@
+---
+/**
+ * Numeric input. `unit` enables automatic imperial ⇄ metric conversion:
+ * values are always authored in IMPERIAL; the runtime converts them for display.
+ */
+import { KINDS, type Kind } from '../scripts/calculator';
+
+interface Props {
+  name: string;
+  label: string;
+  value: number;
+  unit?: Kind;
+  money?: boolean;
+  step?: number | 'any';
+  min?: number;
+  max?: number;
+  hint?: string;
+  class?: string;
+}
+const { name, label, value, unit, money = false, step = 'any', min = 0, max, hint, class: className = '' } = Astro.props;
+const id = `f-${name}`;
+---
+<div class={className}>
+  <label for={id} class="mc-label">
+    {label}
+    {unit && <span class="font-normal text-slate-500">(<span data-u={unit}>{KINDS[unit].imp}</span>)</span>}
+  </label>
+  <div class="relative">
+    {money && <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-500" data-cur>$</span>}
+    <input
+      id={id}
+      name={name}
+      type="number"
+      inputmode="decimal"
+      value={value}
+      step={step}
+      min={min}
+      max={max}
+      required
+      data-u={unit}
+      class:list={['mc-input', money && 'pl-9']}
+      aria-describedby={hint ? `${id}-hint` : undefined}
+    />
+  </div>
+  {hint && <p id={`${id}-hint`} class="mt-1 hidden text-xs text-slate-500 sm:block">{hint}</p>}
+</div>

@@ -1,0 +1,188 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('yard', 'topsoil-calculator');
+
+const materials = [
+  { value: 'screened', label: 'Screened Topsoil' },
+  { value: 'garden', label: 'Raised-Bed Soil / Compost' },
+  { value: 'mulch', label: 'Hardwood Mulch' },
+];
+
+const bagSizes = [
+  { value: '0.75', label: '40 lb bag (~0.75 cu ft)' },
+  { value: '2', label: '2 cu ft bag' },
+  { value: '1', label: '1 cu ft bag' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many 40 lb bags of topsoil are in a cubic yard?',
+    a: 'A standard 40 lb bag of topsoil holds roughly 0.75 cubic feet, so it takes 36 bags to equal 1 cubic yard (27 cubic feet). With 1 cu ft bags you need 27, and with 2 cu ft mulch bags you need 13.5 bags.',
+  },
+  {
+    q: 'How much does a cubic yard of topsoil cost in 2026?',
+    a: 'Bulk screened topsoil averages $25 to $55 per cubic yard ($38 typical) plus a $75 to $160 dump-truck delivery fee. Enriched garden soil blends and screened compost average $38 to $78 per cubic yard.',
+  },
+  {
+    q: 'When is bulk delivery cheaper than buying bagged topsoil or mulch?',
+    a: 'Even with a ~$110 delivery fee, bulk dirt or mulch becomes cheaper than bagged retail once your project exceeds 2 to 3 cubic yards—saving over $400 on a 5.5-yard lawn top-dressing job.',
+  },
+  {
+    q: 'How deep should I spread topsoil for new grass seed or sod?',
+    a: 'Spread 2 to 3 inches of screened topsoil for lawn over-seeding or grading repairs, and 4 to 6 inches when establishing new turf over heavy clay or rocky sub-grade.',
+  },
+  {
+    q: 'What is the difference between topsoil, garden soil, and mulch?',
+    a: 'Topsoil is mineral earth used for grading and lawns. Garden soil blends topsoil with compost and peat for raised beds. Mulch is shredded bark spread 2–3 inches on top to hold moisture and block weeds.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Bed / lawn length" unit="ft" value={30} step={2} />
+  <Field name="width" label="Bed / lawn width" unit="ft" value={20} step={2} />
+  <Field name="depth" label="Depth" unit="in" value={3} step={0.5} min={0.5} max={24} />
+  <SelectField name="material" label="Material type" options={materials} selected="screened" />
+  <SelectField name="bagSize" label="Bag size" options={bagSizes} selected="0.75" class="col-span-2 sm:col-span-2" />
+
+  <Fragment slot="content">
+    <h2>How to calculate topsoil, garden soil, and mulch</h2>
+    <p>
+      Whether you are filling raised vegetable beds, leveling lawn low spots, or refreshing bark mulch around shrubs, material volume
+      depends on surface area and spread depth. Comparing bulk cubic-yard pricing against retail bag counts keeps you from overpaying at
+      the garden center when a project crosses a couple of yards.
+    </p>
+
+    <h3>Topsoil &amp; bag count formula</h3>
+    <ol>
+      <li><code>Area (sq ft) = length × width</code></li>
+      <li><code>Volume (cu ft) = area × (depth in inches ÷ 12)</code></li>
+      <li><code>Cubic yards = volume cu ft ÷ 27</code> (1 cu yd covers 108 sq ft at 3 in deep)</li>
+      <li><code>Bags needed = ⌈volume cu ft ÷ bag cu ft⌉</code> (0.75 cu ft per 40 lb topsoil bag)</li>
+      <li><code>Bulk total = (cubic yards × bulk $/yd) + delivery fee ($75–$160)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (30×20 ft lawn, 3 in deep, Screened Topsoil, 40 lb bags)</h3>
+    <ul>
+      <li><strong>Area &amp; volume:</strong> 30 × 20 = <strong>600 sq ft</strong> → 600 × (3 ÷ 12) = <strong>150 cu ft</strong> = <strong>5.56 cubic yards</strong>.</li>
+      <li><strong>40 lb bags needed:</strong> 150 ÷ 0.75 = <strong>200 bags</strong> ($550 low · <strong>$750 avg</strong> · $1,050 high).</li>
+      <li><strong>Bulk material ($25–$55/cu yd):</strong> $139 low · $211 avg · $306 high (+ $110 avg delivery).</li>
+      <li><strong>Bulk vs. bags verdict:</strong> Bulk delivered costs <strong>$321 avg</strong> ($214–$466 range), saving <strong>$429</strong> over bags.</li>
+    </ul>
+
+    <h3>2026 US topsoil, garden soil &amp; mulch prices</h3>
+    <table>
+      <thead>
+        <tr><th>Material</th><th>Bulk / cu yd</th><th>40 lb / 0.75 cu ft bag</th><th>2 cu ft bag</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Screened Topsoil</td><td>$25–$55</td><td>$2.75–$5.25</td><td>$5.50–$10.00</td></tr>
+        <tr><td>Garden Soil / Compost</td><td>$38–$78</td><td>$4.00–$7.50</td><td>$8.00–$14.00</td></tr>
+        <tr><td>Hardwood Bark Mulch</td><td>$30–$65</td><td>$2.50–$4.50</td><td>$3.75–$6.50</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Ordering &amp; spreading tips for lawns and garden beds</h3>
+    <p>
+      For irregular kidney-shaped flower beds, average two width measurements or break the bed into simple rectangles before calculating.
+      Expect bulk soil delivery to dump on a heavy poly tarp in your driveway—plan wheelbarrows, a wide landscape rake, and a weekend
+      helper to spread it before heavy rain turns loose dirt into mud.
+    </p>
+    <p>
+      When top-dressing an existing lawn, keep screened topsoil under 1/2 inch deep at a time so grass blades are not smothered; for bare
+      dirt seeding or raised vegetable beds, blend 70% screened topsoil with 30% aged leaf or mushroom compost so water drains cleanly
+      without crusting. Note that bulk soil settles roughly 15% to 20% after watering, so ordering slightly above exact math keeps bed
+      levels consistent. Always verify whether local landscape supply yards sell by the full cubic yard or by a "scoop" bucket (often
+      0.5 to 0.75 cubic yards) so truckload prices are easy to compare accurately before scheduling your delivery. Only pricing bark mulch? Check our dedicated <a href="/yard/mulch-calculator/">Mulch Calculator</a>, estimate
+      stone paths with our <a href="/yard/gravel-calculator/">Gravel Calculator</a>, or design an outdoor seating space with the
+      <a href="/yard/deck-calculator/">Deck Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  interface SoilSpec {
+    label: string;
+    bulk: Tier;
+    bags: Record<string, Tier>;
+  }
+
+  const SOILS: Record<string, SoilSpec> = {
+    screened: {
+      label: 'Screened Topsoil',
+      bulk: [25, 38, 55],
+      bags: { '0.75': [2.75, 3.75, 5.25], '1': [3.5, 4.75, 6.5], '2': [5.5, 7.5, 10.0] },
+    },
+    garden: {
+      label: 'Garden Soil',
+      bulk: [38, 55, 78],
+      bags: { '0.75': [4.0, 5.5, 7.5], '1': [5.0, 6.75, 9.0], '2': [8.0, 10.5, 14.0] },
+    },
+    mulch: {
+      label: 'Hardwood Mulch',
+      bulk: [30, 45, 65],
+      bags: { '0.75': [2.5, 3.25, 4.5], '1': [2.75, 3.5, 4.75], '2': [3.75, 4.75, 6.5] },
+    },
+  };
+  const DELIVERY: Tier = [75, 110, 160];
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const D = c.num('depth');
+    const matKey = c.str('material');
+    const bagKey = c.str('bagSize');
+    const spec = SOILS[matKey];
+    const bagCuFt = parseFloat(bagKey);
+    const bagPrice = spec?.bags[bagKey];
+    if (!(L > 0 && W > 0 && D > 0 && spec && bagCuFt > 0 && bagPrice)) return null;
+
+    const area = L * W;
+    const cuft = area * (D / 12);
+    const yd3 = cuft / 27;
+    const bags = Math.ceil(cuft / bagCuFt - 1e-9);
+
+    const bulkMat: Tier = [yd3 * spec.bulk[0], yd3 * spec.bulk[1], yd3 * spec.bulk[2]];
+    const bulkTot: Tier = [bulkMat[0] + DELIVERY[0], bulkMat[1] + DELIVERY[1], bulkMat[2] + DELIVERY[2]];
+    const bagTot: Tier = [bags * bagPrice[0], bags * bagPrice[1], bags * bagPrice[2]];
+
+    const diff = bagTot[1] - bulkTot[1];
+    const verdict =
+      Math.abs(diff) < 10
+        ? 'Bulk delivery and bagged pricing cost roughly the same for this volume.'
+        : diff > 0
+          ? `Bulk delivery saves about ${c.usd(diff)} vs. buying ${bags} bags.`
+          : `Buying ${bags} bags saves about ${c.usd(-diff)} vs. bulk delivery fees.`;
+
+    return {
+      rows: [
+        { label: 'Volume needed', value: c.qty(yd3, 'yd3', 2), primary: true },
+        { label: 'Bags needed', value: c.int(bags), primary: true, note: bagKey === '0.75' ? '40 lb bags' : `${bagKey} cu ft bags` },
+        { label: 'Bulk delivered (avg)', value: c.usd(bulkTot[1]), primary: true, note: `Bags: ${c.usd(bagTot[1])}` },
+        { label: 'Coverage area', value: c.qty(area, 'sqft', 0) },
+      ],
+      tiers: {
+        heading: `2026 US ${spec.label.toLowerCase()} bulk delivered cost`,
+        low: { label: 'Low', value: c.usd(bulkTot[0]), note: `Bags: ${c.usd(bagTot[0])}` },
+        avg: { label: 'Average', value: c.usd(bulkTot[1]), note: `Bags: ${c.usd(bagTot[1])}` },
+        high: { label: 'High', value: c.usd(bulkTot[2]), note: `Bags: ${c.usd(bagTot[2])}` },
+      },
+      compare: {
+        heading: 'Bulk delivery vs. bagged cost',
+        headers: ['Cost item', 'Bulk delivery', 'Bagged'],
+        rows: [
+          { label: 'Material cost (avg)', colA: c.usd(bulkMat[1]), colB: c.usd(bagTot[1]) },
+          { label: 'Delivery fee (avg)', colA: c.usd(DELIVERY[1]), colB: `${c.usd(0)} (pickup)` },
+          { label: 'Total average cost', colA: c.usd(bulkTot[1]), colB: c.usd(bagTot[1]), highlight: true },
+        ],
+        verdict,
+      },
+    };
+  });
+</script>

@@ -1,0 +1,207 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { ROOF_SIZES, roofSizeUrl, type RoofSize } from '../../data/roofSizes';
+import type { Tool } from '../../data/tools';
+
+export const getStaticPaths = (() =>
+  ROOF_SIZES.map((r) => ({ params: { sqft: r.slug }, props: { spec: r } }))) satisfies GetStaticPaths;
+
+interface Props {
+  spec: RoofSize;
+}
+
+const { spec } = Astro.props;
+
+const tool: Tool = {
+  slug: `${spec.slug}-sq-ft-metal-roof-cost`,
+  pillar: 'roofing',
+  name: `${spec.label} Metal Roof Cost Calculator`,
+  title: `${spec.label} Metal Roof Cost (2026) — Standing Seam & Corrugated`,
+  description: `Free 2026 ${spec.label} metal roof cost calculator. Compare Corrugated, Standing Seam, and Steel Shingles panels, roofing squares, and Low, Average, and High US quotes.`,
+  summary: `Estimate metal panels, squares, and 2026 US Low, Average, and High installed cost for a ${spec.label} roof.`,
+  cta: 'both',
+};
+
+const pitches = [
+  { value: '1.000', label: 'Flat / sloped (×1.00)' },
+  { value: '1.054', label: '4/12 (×1.05)' },
+  { value: '1.118', label: '6/12 (×1.12)' },
+  { value: '1.202', label: '8/12 (×1.20)' },
+  { value: '1.302', label: '10/12 (×1.30)' },
+  { value: '1.414', label: '12/12 (×1.41)' },
+];
+
+const metalTypes = [
+  { value: 'corrugated', label: 'Corrugated' },
+  { value: 'standing-seam', label: 'Standing Seam' },
+  { value: 'steel-shingles', label: 'Steel Shingles' },
+];
+
+const wastes = [
+  { value: 10, label: '10% (gable)' },
+  { value: 15, label: '15% (hip)' },
+  { value: 20, label: '20% (complex)' },
+];
+
+const sloped = spec.sqft * 1.118;
+const billable = sloped * 1.1;
+const squares = billable / 100;
+const fmtM = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+function calcProfile(mat: [number, number, number], lab: [number, number, number], panelSqFt: number) {
+  const panels = Math.ceil(billable / panelSqFt);
+  const m = [squares * mat[0], squares * mat[1], squares * mat[2]];
+  const l = [squares * lab[0], squares * lab[1], squares * lab[2]];
+  const t = [squares * 100, squares * 140, squares * 200];
+  return {
+    panels,
+    mat: m,
+    labTear: [l[0] + t[0], l[1] + t[1], l[2] + t[2]],
+    tot: [m[0] + l[0] + t[0], m[1] + l[1] + t[1], m[2] + l[2] + t[2]],
+  };
+}
+
+const corr = calcProfile([220, 310, 420], [260, 360, 480], 36);
+const seam = calcProfile([420, 580, 790], [380, 520, 710], 16);
+const shing = calcProfile([340, 460, 620], [340, 460, 630], 3.5);
+
+const siblings = ROOF_SIZES.filter((r) => r.slug !== spec.slug);
+
+const faqs: Faq[] = [
+  ...spec.extraFaqs,
+  {
+    q: 'Does this estimate include old shingle tear-off and underlayment?',
+    a: 'Yes, when tear-off is checked, the quote adds $100 to $200 per square for stripping existing shingles and dumpster haul-away, while labor includes high-temperature underlayment and standard trim.',
+  },
+  {
+    q: 'How much does a steeper roof pitch add to metal roof cost?',
+    a: 'Slopes at 8/12 add roughly 15% to installation labor and 10/12+ pitches add 25% due to scaffolding, roof jacks, and slower panel staging.',
+  },
+  {
+    q: `How does a ${spec.label} metal roof compare to architectural shingles?`,
+    a: 'Architectural shingles cost about half as much upfront, but typically require replacement after 20–25 years whereas standing seam metal lasts 45–60 years.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Roof area" unit="sqft" value={spec.sqft} step={50} />
+  <SelectField name="metalType" label="Metal profile" options={metalTypes} selected="standing-seam" />
+  <SelectField name="pitch" label="Roof pitch" options={pitches} selected="1.118" />
+  <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
+  <CheckboxField name="tearOff" label="Include old roof tear-off" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>2026 {spec.label} metal roof cost &amp; panel guide</h2>
+    <p>
+      A <strong>{spec.label}</strong> roof footprint is typical of {spec.homeType}, with most metal crews completing tear-off,
+      high-temperature underlayment, and panel fastening in <strong>{spec.crewDays}</strong>. {spec.pitchNote}
+    </p>
+    <p>{spec.savingsNote}</p>
+
+    <h3>Exact {spec.label} metal roof calculation formula</h3>
+    <ol>
+      <li><code>Sloped roof area = {spec.sqft.toLocaleString('en-US')} × pitch multiplier</code> (×1.118 for 6/12)</li>
+      <li><code>Billable area = sloped area × (1 + waste %)</code> (default 10% gable waste)</li>
+      <li><code>Roofing squares = billable area ÷ 100</code> · <code>Panels = ⌈billable area ÷ panel sq ft⌉</code></li>
+      <li><code>Installed quote = squares × (material + labor × steep factor + tear-off)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example ({spec.label}, 6/12 pitch, Standing Seam, 10% waste)</h3>
+    <ul>
+      <li><strong>Sloped &amp; billable area:</strong> {spec.sqft.toLocaleString('en-US')} × 1.118 = {Math.round(sloped).toLocaleString('en-US')} sq ft → <strong>{Math.round(billable).toLocaleString('en-US')} sq ft</strong> (<strong>{squares.toFixed(1)} squares</strong>).</li>
+      <li><strong>Standing seam panels (16 sq ft each):</strong> <strong>{seam.panels} panels</strong>.</li>
+      <li><strong>Metal materials ($420–$790/sq):</strong> {fmtM(seam.mat[0])} low · {fmtM(seam.mat[1])} avg · {fmtM(seam.mat[2])} high.</li>
+      <li><strong>Labor + tear-off:</strong> {fmtM(seam.labTear[0])} low · {fmtM(seam.labTear[1])} avg · {fmtM(seam.labTear[2])} high.</li>
+      <li><strong>Total 2026 standing seam quote:</strong> <strong>{fmtM(seam.tot[0])} low</strong> · <strong>{fmtM(seam.tot[1])} avg</strong> · <strong>{fmtM(seam.tot[2])} high</strong>.</li>
+    </ul>
+
+    <h3>2026 US {spec.label} metal roof comparison by profile</h3>
+    <table>
+      <thead>
+        <tr><th>Metal profile</th><th>Panels (6/12)</th><th>2026 Low–High</th><th>Avg. quote</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Corrugated (exposed)</td><td>{corr.panels} (3×12 ft)</td><td>{fmtM(corr.tot[0])}–{fmtM(corr.tot[2])}</td><td>{fmtM(corr.tot[1])}</td></tr>
+        <tr><td>Steel Shingles (stamped)</td><td>{shing.panels} panels</td><td>{fmtM(shing.tot[0])}–{fmtM(shing.tot[2])}</td><td>{fmtM(shing.tot[1])}</td></tr>
+        <tr><td>Standing Seam (concealed)</td><td>{seam.panels} (16"×12 ft)</td><td>{fmtM(seam.tot[0])}–{fmtM(seam.tot[2])}</td><td>{fmtM(seam.tot[1])}</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What shifts a {spec.label} metal roof between Low &amp; High bids</h3>
+    <p>
+      Regional labor rates, 24-gauge vs. 29-gauge steel thickness, Kynar 500 (PVDF) paint coatings, and custom valley or skylight
+      flashing explain most of the spread between Low and High bids. Coastal homes within five miles of saltwater frequently step up from
+      painted galvanized steel to marine-grade aluminum (+15% to 25%) to eliminate cut-edge corrosion.
+    </p>
+    <p>
+      Before signing a contract, verify whether high-temperature self-adhered underlayment, snow guards above entryways, rotten decking
+      replacement ($70–$110 per sheet), ridge vent closures, drip edge trim, and municipal permit fees are itemized in writing. Confirming
+      whether the contractor warrants both wind uplift and finish chalking keeps long-term coverage crystal clear across all seasons.
+      Checking another home size? Compare{' '}
+      {siblings.map((r, idx) => (
+        <>
+          <a href={roofSizeUrl(r.slug)}>{r.label}</a>
+          {idx < siblings.length - 1 ? ', ' : '.'}
+        </>
+      ))}{' '}
+      You can also use our general <a href="/roofing/metal-roof-cost-estimator/">Metal Roof Cost Estimator</a>, compare lifetime ROI in
+      our <a href="/roofing/metal-vs-shingles-cost/">Metal vs. Shingles Cost Calculator</a>, or price all roofing systems on the
+      <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const METALS: Record<string, { mat: Tier; lab: Tier; panelSqFt: number; note: string }> = {
+    corrugated: { mat: [220, 310, 420], lab: [260, 360, 480], panelSqFt: 36, note: '3 ft × 12 ft panels' },
+    'standing-seam': { mat: [420, 580, 790], lab: [380, 520, 710], panelSqFt: 16, note: '16 in × 12 ft panels' },
+    'steel-shingles': { mat: [340, 460, 620], lab: [340, 460, 630], panelSqFt: 3.5, note: 'stamped steel panels' },
+  };
+  const TEAR: Tier = [100, 140, 200];
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const pitch = c.num('pitch');
+    const waste = c.num('waste') / 100;
+    const m = METALS[c.str('metalType')];
+    const tearOff = c.bool('tearOff');
+    if (!(area > 0 && pitch > 0 && m)) return null;
+
+    const slopedArea = area * pitch;
+    const billableArea = slopedArea * (1 + waste);
+    const squares = billableArea / 100;
+    const panels = Math.ceil(billableArea / m.panelSqFt);
+    const steep = pitch >= 1.302 ? 1.25 : pitch >= 1.202 ? 1.15 : 1.0;
+
+    const mat: Tier = [squares * m.mat[0], squares * m.mat[1], squares * m.mat[2]];
+    const lab: Tier = [squares * m.lab[0] * steep, squares * m.lab[1] * steep, squares * m.lab[2] * steep];
+    const tear: Tier = tearOff ? [squares * TEAR[0], squares * TEAR[1], squares * TEAR[2]] : [0, 0, 0];
+    const tot: Tier = [mat[0] + lab[0] + tear[0], mat[1] + lab[1] + tear[1], mat[2] + lab[2] + tear[2]];
+
+    return {
+      rows: [
+        { label: 'Panels needed', value: c.int(panels), primary: true, note: m.note },
+        { label: 'Roofing squares', value: `${c.fmt(squares, 1)} sq`, primary: true, note: `incl. ${Math.round(waste * 100)}% waste` },
+        { label: 'Average quote', value: c.usd(tot[1]), primary: true },
+        { label: 'Sloped roof area', value: c.qty(slopedArea, 'sqft', 0) },
+        { label: 'Metal materials (range)', value: `${c.usd(mat[0])} – ${c.usd(mat[2])}` },
+        { label: 'Installation labor (range)', value: `${c.usd(lab[0])} – ${c.usd(lab[2])}`, note: steep > 1 ? `×${steep} steep` : undefined },
+        { label: 'Old roof tear-off', value: tearOff ? `${c.usd(tear[0])} – ${c.usd(tear[2])}` : `${c.usd(0)} (overlay)` },
+        { label: `Avg. installed per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(slopedArea, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: '2026 US installed metal roof quote',
+        low: { label: 'Low', value: c.usd(tot[0]), note: '29/26-ga / direct mill' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical 2026 quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: '24-ga / custom trim' },
+      },
+    };
+  });
+</script>

@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-700;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .prose-mc {
+    @apply text-slate-700 leading-relaxed;
+  }
+  .prose-mc h2 {
+    @apply mt-8 mb-3 text-xl font-bold text-slate-900 sm:text-2xl;
+  }
+  .prose-mc h3 {
+    @apply mt-6 mb-2 text-lg font-semibold text-slate-900;
+  }
+  .prose-mc p {
+    @apply mb-4;
+  }
+  .prose-mc ul {
+    @apply mb-4 list-disc space-y-1 pl-5;
+  }
+  .prose-mc ol {
+    @apply mb-4 list-decimal space-y-1 pl-5;
+  }
+  .prose-mc a {
+    @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800;
+  }
+  .prose-mc table {
+    @apply mb-4 w-full border-collapse text-sm;
+  }
+  .prose-mc th,
+  .prose-mc td {
+    @apply border border-slate-200 px-3 py-2 text-left;
+  }
+  .prose-mc th {
+    @apply bg-slate-100 font-semibold text-slate-900;
+  }
+  .prose-mc code {
+    @apply rounded bg-slate-100 px-1 py-0.5 text-sm;
+  }
+
+  .mc-input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none sm:py-2.5;
+  }
+  .mc-select {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none sm:py-2.5;
+  }
+  .mc-label {
+    @apply mb-0.5 block truncate text-xs font-medium text-slate-700 sm:mb-1 sm:text-sm;
+  }
+}

@@ -1,0 +1,80 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { AFFILIATE_DISCLOSURE, CONTACT_EMAIL, DISCLAIMER, SITE_NAME } from '../config/site';
+---
+<PageLayout
+  title="Terms of Use"
+  description={`Terms of use, estimate disclaimer and affiliate disclosure for ${SITE_NAME} calculators.`}
+  updated="December 1, 2026"
+>
+  <p>
+    These Terms of Use govern your access to and use of {SITE_NAME}. By using the site, you agree to these terms. If you do not agree,
+    please do not use the site.
+  </p>
+
+  <h2 id="estimates">1. Estimates only — no professional advice</h2>
+  <p><strong>{DISCLAIMER}</strong></p>
+  <p>
+    Our calculators provide approximate figures based on the information you enter and general industry rules of thumb. They do not
+    account for every site condition, product specification, building code, permit requirement or installation method. Nothing on
+    this site constitutes engineering, architectural, structural, legal, financial or other professional advice. You are solely
+    responsible for verifying quantities, prices, safety and code compliance before purchasing materials or beginning work.
+  </p>
+
+  <h2>2. No warranty</h2>
+  <p>
+    The site and all calculators are provided "as is" and "as available" without warranties of any kind, express or implied, including
+    accuracy, completeness, fitness for a particular purpose and non-infringement. Prices, product availability and third-party
+    information may change at any time.
+  </p>
+
+  <h2>3. Limitation of liability</h2>
+  <p>
+    To the fullest extent permitted by law, {SITE_NAME} and its owners will not be liable for any direct, indirect, incidental,
+    consequential or special damages — including material over- or under-ordering, project delays, cost overruns or property damage —
+    arising from your use of, or reliance on, the site or its calculators. Some jurisdictions do not allow certain limitations, so
+    parts of this section may not apply to you.
+  </p>
+
+  <h2 id="affiliate-disclosure">4. Affiliate disclosure</h2>
+  <p>{AFFILIATE_DISCLOSURE}</p>
+  <p>
+    In accordance with the US Federal Trade Commission's Endorsement Guides (16 CFR Part 255), the UK Advertising Standards Authority
+    (CAP Code) and Canadian Competition Bureau guidance: {SITE_NAME} participates in affiliate and lead-generation programs. Links labeled
+    "Compare Free Contractor Quotes", "Shop Materials" or similar may be affiliate links, and we may receive compensation when you request
+    quotes, sign up or make a purchase. This compensation does not affect the price you pay and never influences the output of our
+    calculators.
+  </p>
+
+  <h2>5. Advertising</h2>
+  <p>
+    The site displays advertisements served by third parties, including Google AdSense. We do not endorse advertised products or services
+    and are not responsible for the content of third-party ads or websites. See our <a href="/privacy-policy/">Privacy Policy</a> for
+    details on advertising cookies.
+  </p>
+
+  <h2>6. Third-party links</h2>
+  <p>
+    Links to contractor networks, retailers and other third-party sites are provided for convenience. We have no control over their
+    content, products, services or privacy practices. Any transaction you enter into with a third party is solely between you and that
+    party. Always verify a contractor's license, insurance and references.
+  </p>
+
+  <h2>7. Acceptable use</h2>
+  <p>
+    You agree not to scrape, copy, frame or redistribute the site's content or calculators in bulk, interfere with its operation, or use
+    it for any unlawful purpose.
+  </p>
+
+  <h2>8. Intellectual property</h2>
+  <p>
+    All content, design, text, graphics and code on {SITE_NAME} are owned by us or our licensors and protected by copyright and other laws.
+    You may use the calculators for personal and commercial project planning.
+  </p>
+
+  <h2>9. Changes</h2>
+  <p>We may update these terms at any time. Continued use of the site after changes means you accept the revised terms.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions about these terms? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</PageLayout>

@@ -1,0 +1,175 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('paint-drywall', 'drywall-calculator');
+
+const sheetSizes = [
+  { value: 32, label: '4×8 ft (32 sq ft)' },
+  { value: 48, label: '4×12 ft (48 sq ft)' },
+];
+
+const thicknesses = [
+  { value: 'half', label: '1/2" Standard' },
+  { value: 'five-eighth', label: '5/8" Fire-Rated' },
+  { value: 'moisture', label: '1/2" Moisture-Res.' },
+];
+
+const wastes = [
+  { value: 10, label: '10% (standard)' },
+  { value: 15, label: '15% (many corners)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many sheets of drywall do I need for a room?',
+    a: 'Calculate total wall area (perimeter × height) plus ceiling area if drywalling overhead, add 10% to 15% for cutout waste, and divide by 32 for 4×8 ft sheets (or 48 for 4×12 ft sheets). A 16×12×8 room with ceiling takes 22 sheets of 4×8 drywall.',
+  },
+  {
+    q: 'Should I buy 4×8 or 4×12 drywall sheets?',
+    a: 'Four-by-eight sheets (about 52 lb each) fit through stairwells and are far easier for one or two DIYers to lift. Pros prefer 4×12 sheets on long walls because they eliminate one-third of the butt joints to tape and mud.',
+  },
+  {
+    q: 'How much joint compound and tape do I need per sheet?',
+    a: 'Plan roughly 0.011 gallons of pre-mixed joint compound per sq ft (about 1.1 gallons per 100 sq ft, or two 4.5-gallon buckets for a 640 sq ft room) and 37 linear feet of paper or mesh tape per 100 sq ft.',
+  },
+  {
+    q: 'How many drywall screws do I need per 4×8 sheet?',
+    a: 'A 4×8 sheet spaced on 16-inch studs uses roughly 32 screws on walls (or 36 on ceilings), meaning a 1-pound box (~170 screws of 1-1/4" #6 coarse thread) hangs about 300 sq ft.',
+  },
+  {
+    q: 'How much does it cost to have drywall hung and finished in 2026?',
+    a: 'Materials alone run $0.55 to $0.85 per sq ft. Hiring a pro crew to hang, tape, and Level-4 finish drywall in 2026 typically costs $2.00 to $4.00 per sq ft ($1,280 to $2,560 for a 16×12×8 room).',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Room length" unit="ft" value={16} />
+  <Field name="width" label="Room width" unit="ft" value={12} />
+  <Field name="height" label="Wall height" unit="ft" value={8} />
+  <SelectField name="sheetSize" label="Sheet size" options={sheetSizes} selected={32} />
+  <SelectField name="thickness" label="Board type" options={thicknesses} selected="half" />
+  <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
+  <CheckboxField name="includeCeiling" label="Include ceiling drywall" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the drywall calculator estimates sheets, mud, tape &amp; screws</h2>
+    <p>
+      Ordering drywall accurately prevents extra hardware-store trips and keeps bulky gypsum panels out of the landfill. Because full
+      sheets are cut around doors and windows rather than pieced together from tiny scraps, estimators measure gross wall and ceiling
+      surface area and add 10% to 15% waste instead of subtracting every opening.
+    </p>
+
+    <h3>Drywall material formula</h3>
+    <ol>
+      <li><code>Gross area = 2 × (length + width) × height + (length × width if ceiling included)</code></li>
+      <li><code>Sheets = ⌈gross area × (1 + waste %) ÷ sheet sq ft⌉</code> (32 for 4×8 ft, 48 for 4×12 ft)</li>
+      <li><code>Joint compound = ⌈(gross area ÷ 100) × 1.1⌉ gallons</code> (3-coat Level-4 finish)</li>
+      <li><code>Tape = ⌈(gross area × 0.37) ÷ 250⌉ rolls</code> · <code>Screws = ⌈gross area ÷ 300⌉ lb</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (16×12 ft room, 8 ft walls + ceiling, 4×8 1/2" boards)</h3>
+    <ul>
+      <li><strong>Surface area:</strong> 2 × (16 + 12) × 8 = 448 sq ft walls + 192 sq ft ceiling = <strong>640 sq ft</strong>.</li>
+      <li><strong>Drywall sheets:</strong> ⌈640 × 1.10 ÷ 32⌉ = <strong>22 sheets</strong> ($264 low · $341 avg · $440 high).</li>
+      <li><strong>Mud, tape &amp; screws:</strong> <strong>8 gal</strong> joint compound, <strong>1 roll</strong> (250 ft) tape, and <strong>3 lb</strong> screws ($59–$98).</li>
+      <li><strong>DIY materials total:</strong> <strong>$323 low</strong> · <strong>$418 average</strong> · <strong>$538 high</strong>.</li>
+      <li><strong>Pro hung &amp; finished reference:</strong> $1,280 to $2,560 ($2.00–$4.00/sq ft).</li>
+    </ul>
+
+    <h3>2026 US drywall board &amp; finishing cost guide</h3>
+    <table>
+      <thead>
+        <tr><th>Board type</th><th>4×8 sheet price</th><th>4×12 sheet price</th><th>Recommended room</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1/2" Standard Gypsum</td><td>$12–$20</td><td>$18–$30</td><td>Living rooms, bedrooms, closets</td></tr>
+        <tr><td>5/8" Type X Fire-Rated</td><td>$15–$24</td><td>$23–$36</td><td>Garages, ceilings (24" joists), sound control</td></tr>
+        <tr><td>1/2" Moisture-Resistant</td><td>$16–$26</td><td>$24–$39</td><td>Bathrooms, laundry, basements (not shower wet walls)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Hanging &amp; finishing tips for accurate drywall budgets</h3>
+    <p>
+      For garages attached to living space, US residential building codes require 5/8" Type X fire-rated drywall on shared walls and
+      ceilings—and ceiling joists spaced 24 inches on center also need 5/8" board to prevent sagging over time. If you are finishing a
+      basement or high-humidity bathroom outside wet shower enclosures, mold- and moisture-resistant board adds roughly $4 to $6 per sheet
+      of cheap insurance.
+    </p>
+    <p>
+      Remember to include metal or paper-faced corner bead ($5–$9 per 8 ft stick), sanding sponges, and a bucket of primer before paint
+      day—fresh joint compound absorbs topcoat paint unevenly unless sealed with PVA drywall primer. Renting a telescoping drywall lift
+      ($40–$60/day) makes solo ceiling installation faster, prevents cracked panel edges, and keeps seams tighter with fewer screw pops
+      over time. Once your walls are taped and sanded,
+      estimate primer and finish coats with our <a href="/paint-drywall/paint-calculator/">Paint Calculator</a>, check whole-home painting
+      quotes in our <a href="/paint-drywall/cost-to-paint-1500-sq-ft/">Cost to Paint 1,500 Sq Ft House</a> tool, or budget new room
+      floors using our <a href="/flooring/flooring-calculator/">Flooring Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const BOARDS: Record<string, Tier> = {
+    half: [12, 15.5, 20],
+    'five-eighth': [15, 19, 24],
+    moisture: [16, 20.5, 26],
+  };
+  const MUD: Tier = [4.2, 5.25, 6.8];
+  const TAPE: Tier = [4, 6, 8];
+  const SCREWS: Tier = [7, 9.5, 12];
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const H = c.num('height');
+    const sheetSqFt = c.num('sheetSize');
+    const waste = c.num('waste') / 100;
+    const baseSheet = BOARDS[c.str('thickness')];
+    const ceil = c.bool('includeCeiling');
+    if (!(L > 0 && W > 0 && H > 0 && sheetSqFt > 0 && baseSheet)) return null;
+
+    const wallArea = 2 * (L + W) * H;
+    const ceilArea = ceil ? L * W : 0;
+    const totalArea = wallArea + ceilArea;
+    const sheets = Math.ceil((totalArea * (1 + waste)) / sheetSqFt - 1e-9);
+
+    const mudGal = Math.ceil((totalArea / 100) * 1.1 - 1e-9);
+    const tapeRolls = Math.ceil((totalArea * 0.37) / 250 - 1e-9);
+    const screwsLb = Math.ceil(totalArea / 300 - 1e-9);
+
+    const sizeMult = sheetSqFt / 32;
+    const sheetCost: Tier = [sheets * baseSheet[0] * sizeMult, sheets * baseSheet[1] * sizeMult, sheets * baseSheet[2] * sizeMult];
+    const supCost: Tier = [
+      mudGal * MUD[0] + tapeRolls * TAPE[0] + screwsLb * SCREWS[0],
+      mudGal * MUD[1] + tapeRolls * TAPE[1] + screwsLb * SCREWS[1],
+      mudGal * MUD[2] + tapeRolls * TAPE[2] + screwsLb * SCREWS[2],
+    ];
+    const tot: Tier = [sheetCost[0] + supCost[0], sheetCost[1] + supCost[1], sheetCost[2] + supCost[2]];
+
+    return {
+      rows: [
+        { label: 'Drywall sheets', value: c.int(sheets), primary: true, note: sheetSqFt === 48 ? '4×12 ft' : '4×8 ft' },
+        { label: 'Joint compound', value: c.qty(mudGal, 'gal', 0), primary: true, note: `${c.int(Math.ceil(mudGal / 4.5 - 1e-9))} × 4.5-gal pails` },
+        { label: 'Avg. material cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Total surface area', value: c.qty(totalArea, 'sqft', 0), note: ceil ? 'walls + ceiling' : 'walls only' },
+        { label: 'Paper / mesh tape', value: `${c.int(tapeRolls)} roll${tapeRolls > 1 ? 's' : ''} (250 ft)` },
+        { label: 'Drywall screws', value: c.qty(screwsLb, 'lb', 0) },
+        { label: 'Drywall sheets (range)', value: `${c.usd(sheetCost[0])} – ${c.usd(sheetCost[2])}` },
+        { label: 'Mud, tape & screws', value: `${c.usd(supCost[0])} – ${c.usd(supCost[2])}` },
+        { label: 'Pro hung & finished ref.', value: `${c.usd(totalArea * 2.0)} – ${c.usd(totalArea * 4.0)}`, total: true },
+      ],
+      tiers: {
+        heading: '2026 US DIY drywall materials cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Contractor pack' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Home center avg' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Delivery / small lot' },
+      },
+    };
+  });
+</script>

@@ -1,0 +1,198 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('fence', 'fence-calculator');
+
+const materials = [
+  { value: 'wood', label: 'Wood Privacy' },
+  { value: 'vinyl', label: 'Vinyl Privacy' },
+  { value: 'chainlink', label: 'Chain Link' },
+];
+
+const spacings = [
+  { value: 6, label: '6 ft (1.8 m)' },
+  { value: 8, label: '8 ft (2.4 m)' },
+];
+
+const heights = [
+  { value: 4, label: '4 ft (1.2 m)' },
+  { value: 6, label: '6 ft (1.8 m)' },
+  { value: 8, label: '8 ft (2.4 m)' },
+];
+
+const installs = [
+  { value: 'pro', label: 'Pro Installed' },
+  { value: 'diy', label: 'DIY Materials Only' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many posts and bags of concrete do I need for a fence?',
+    a: 'Divide the net fence run (excluding gate openings) by your 6 ft or 8 ft post spacing, add 1 end post, and add 1 extra hinge/latch post per gate. Budget two 50 lb bags of concrete per post for 4–6 ft fences, or three bags per post for 8 ft fences.',
+  },
+  {
+    q: 'Should I use 6 ft or 8 ft post spacing?',
+    a: 'Eight feet on center is standard for flat yards with 6 ft wood or vinyl panels. Stepping down to 6 ft spacing adds posts and concrete but keeps tall 8 ft privacy fences rigid in high-wind corridors.',
+  },
+  {
+    q: 'How much does a 150 ft fence cost installed in 2026?',
+    a: 'In 2026, a 150 ft 6-foot fence with one walk gate averages $3,750 to $4,050 installed for chain link, $6,050 for pressure-treated wood privacy, and $7,660 for vinyl privacy.',
+  },
+  {
+    q: 'How much cheaper is DIY vs. hiring a fence contractor?',
+    a: 'Building the fence yourself typically cuts total cost by 45% to 55%—for example, $3,035 in materials vs. $6,050 installed for a 150 ft wood privacy fence—though you will need an auger rental and 2 to 3 days of labor.',
+  },
+  {
+    q: 'Do I need a permit or utility locate before installing a fence?',
+    a: 'Always call 811 (US/Canada) at least 48–72 hours before digging post holes to mark underground lines. Many cities and HOAs also regulate fence height (commonly 6 ft max in backyards) and property-line setbacks.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Total linear feet" unit="ft" value={150} step={5} />
+  <SelectField name="material" label="Fence material" options={materials} selected="wood" />
+  <SelectField name="spacing" label="Post spacing" options={spacings} selected={8} />
+  <SelectField name="height" label="Fence height" options={heights} selected={6} />
+  <Field name="gates" label="Gates count" value={1} step={1} min={0} max={10} />
+  <SelectField name="install" label="Estimate type" options={installs} selected="pro" />
+
+  <Fragment slot="content">
+    <h2>How the fence calculator estimates materials and cost</h2>
+    <p>
+      Whether you are enclosing a backyard with cedar-tone wood, zero-maintenance vinyl panels, or galvanized chain link, every accurate
+      fence estimate starts with linear footage minus gate openings. From that net run, the calculator derives post count, horizontal
+      rails or top rail pipes, vertical infill (pickets, prefabricated panels, or 50 ft fabric rolls), post-setting concrete, and 2026 US
+      material or installed pricing.
+    </p>
+
+    <h3>Fence material &amp; cost formula</h3>
+    <ol>
+      <li><code>Net fence run = total linear ft − (gates × 4 ft gate opening)</code></li>
+      <li><code>Sections = ⌈net run ÷ post spacing⌉</code> (6 ft or 8 ft centers)</li>
+      <li><code>Posts = sections + 1 + gates</code> (two dedicated posts flank every gate)</li>
+      <li><code>Concrete = posts × 2 bags</code> (50 lb fast-setting; 3 bags/post for 8 ft height)</li>
+      <li><code>Total cost = (linear ft × rate × height factor) + (gates × gate rate)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (150 ft, 6 ft Wood Privacy, 8 ft spacing, 1 gate)</h3>
+    <ul>
+      <li><strong>Net run &amp; sections:</strong> 150 − 4 = 146 ft → ⌈146 ÷ 8⌉ = <strong>19 sections</strong>.</li>
+      <li><strong>Posts &amp; concrete:</strong> 19 + 1 + 1 = <strong>21 posts</strong> and <strong>42 bags</strong> of 50 lb concrete.</li>
+      <li><strong>Rails &amp; pickets:</strong> 19 × 3 = <strong>57 rails</strong> and <strong>335 dog-ear pickets</strong> (5.5 in wide + 5% waste).</li>
+      <li><strong>DIY materials total:</strong> $2,240 low · <strong>$3,035 average</strong> · $3,990 high.</li>
+      <li><strong>Pro installed 2026 total:</strong> <strong>$4,460 low</strong> · <strong>$6,050 average</strong> ($40.33/ft) · <strong>$8,280 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US fence cost &amp; material comparison (6 ft height)</h3>
+    <table>
+      <thead>
+        <tr><th>Fence material</th><th>DIY materials / ft</th><th>Pro installed / ft</th><th>Key trade-off</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Wood Privacy</td><td>$14–$25</td><td>$28–$52</td><td>Warm look; needs staining every 3–5 yrs</td></tr>
+        <tr><td>Vinyl Privacy</td><td>$20–$34</td><td>$35–$66</td><td>Zero rot or painting; higher upfront cost</td></tr>
+        <tr><td>Chain Link</td><td>$9–$18</td><td>$18–$36</td><td>Fastest, lowest cost; low privacy unless slatted</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Regional pricing &amp; installation cost factors</h3>
+    <p>
+      Material prices and contractor labor vary widely across the US. Red cedar pickets and aluminum-reinforced vinyl posts cost more
+      than standard pressure-treated pine, while steep slopes requiring stepped or racked panels, tree-root digging, and rocky clay soil
+      add extra crew hours. Tearing out an old fence ($4–$8/ft) also raises total bids if haul-away is needed, whereas buying pre-assembled
+      panels or setting posts yourself saves significantly on straightforward flat backyard runs.
+    </p>
+    <p>
+      Before ordering materials, confirm local HOA height limits, pool-code latch rules, and property line pins—and call 811 at least
+      three days before digging underground lines. Choosing 6×6 corner and gate posts instead of 4×4 posts keeps heavy gates from sagging
+      after seasonal freeze-thaw cycles. Need to factor in tear-out of an existing perimeter? Use our
+      <a href="/fence/cost-to-replace-a-fence/">Cost to Replace a Fence</a> estimator, check dedicated fabric and post pricing on the
+      <a href="/fence/chain-link-fence-cost/">Chain Link Fence Cost</a> tool, or plan masonry walls and concrete pads with our
+      <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a> and
+      <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  interface FenceSpec {
+    diy: Tier;
+    pro: Tier;
+    gateDiy: Tier;
+    gatePro: Tier;
+  }
+
+  const SPECS: Record<string, FenceSpec> = {
+    wood: { diy: [14, 19, 25], pro: [28, 38, 52], gateDiy: [140, 185, 240], gatePro: [260, 350, 480] },
+    vinyl: { diy: [20, 26, 34], pro: [35, 48, 66], gateDiy: [220, 290, 380], gatePro: [350, 460, 620] },
+    chainlink: { diy: [9, 13, 18], pro: [18, 25, 36], gateDiy: [130, 175, 230], gatePro: [220, 300, 420] },
+  };
+  const HEIGHT_MULT: Record<number, number> = { 4: 0.82, 6: 1.0, 8: 1.28 };
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const spacing = c.num('spacing');
+    const height = c.num('height');
+    const gates = Math.max(0, Math.round(c.num('gates') || 0));
+    const matKey = c.str('material');
+    const isPro = c.str('install') !== 'diy';
+    const spec = SPECS[matKey];
+    const hMult = HEIGHT_MULT[height] ?? 1.0;
+    if (!(L > 0 && spacing > 0 && spec)) return null;
+
+    const netRun = Math.max(0, L - gates * 4);
+    const sections = Math.ceil(netRun / spacing - 1e-9);
+    const posts = sections + 1 + gates;
+    const bags = posts * (height >= 8 ? 3 : 2);
+
+    let infillLabel = 'Pickets (5.5 in, 5% waste)';
+    let infillVal = `${c.int(Math.ceil(((netRun * 12) / 5.5) * 1.05 - 1e-9))} pickets`;
+    let railLabel = 'Horizontal rails';
+    let railVal = `${c.int(sections * (height <= 4 ? 2 : height <= 6 ? 3 : 4))} rails`;
+
+    if (matKey === 'vinyl') {
+      infillLabel = 'Privacy panels';
+      infillVal = `${c.int(sections)} panels`;
+      railLabel = 'Included in panel kits';
+      railVal = `${c.int(sections * 2)} rails`;
+    } else if (matKey === 'chainlink') {
+      infillLabel = 'Mesh rolls (50 ft)';
+      infillVal = `${c.int(Math.ceil(L / 50 - 1e-9))} rolls`;
+      railLabel = 'Top rail pipes (10.5 ft)';
+      railVal = `${c.int(Math.ceil(netRun / 10.5 - 1e-9))} pipes`;
+    }
+
+    const rate = isPro ? spec.pro : spec.diy;
+    const gateRate = isPro ? spec.gatePro : spec.gateDiy;
+    const tot: Tier = [
+      L * rate[0] * hMult + gates * gateRate[0],
+      L * rate[1] * hMult + gates * gateRate[1],
+      L * rate[2] * hMult + gates * gateRate[2],
+    ];
+
+    return {
+      rows: [
+        { label: 'Posts needed', value: c.int(posts), primary: true, note: `${spacing} ft centers` },
+        { label: 'Concrete bags (50 lb)', value: c.int(bags), primary: true, note: `${height >= 8 ? 3 : 2} per post` },
+        { label: isPro ? 'Avg. installed cost' : 'Avg. DIY materials', value: c.usd(tot[1]), primary: true },
+        { label: 'Fence sections', value: c.int(sections) },
+        { label: railLabel, value: railVal },
+        { label: infillLabel, value: infillVal },
+        { label: 'Walk gates (4 ft)', value: c.int(gates) },
+        { label: `Avg. cost per ${c.unit('ft')}`, value: c.usd(tot[1] / c.conv(L, 'ft')), total: true },
+      ],
+      tiers: {
+        heading: isPro ? '2026 US installed fence cost' : '2026 US DIY fence materials cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Flat yard / standard' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: isPro ? 'Typical US quote' : 'Home center avg' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Sloped / upgraded trim' },
+      },
+    };
+  });
+</script>

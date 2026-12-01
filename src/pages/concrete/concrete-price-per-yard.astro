@@ -1,0 +1,218 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('concrete', 'concrete-price-per-yard');
+
+const psiOptions = [
+  { value: '3000', label: '3,000 PSI (patios)' },
+  { value: '3500', label: '3,500 PSI (driveways)' },
+  { value: '4000', label: '4,000 PSI (heavy)' },
+  { value: '5000', label: '5,000 PSI (structural)' },
+];
+
+const deliveryOptions = [
+  { value: 'chute', label: 'Standard chute ($0)' },
+  { value: 'linepump', label: 'Line pump (+$750)' },
+  { value: 'boompump', label: 'Boom pump (+$1,200)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the average concrete price per yard in 2026?',
+    a: 'In 2026, standard 3,000 to 4,000 PSI ready-mix concrete costs $145 to $205 per cubic yard delivered ($172 national average) for orders meeting the 5-yard truck minimum. Poured and finished slab labor adds $6 to $11 per square foot on top.',
+  },
+  {
+    q: 'What is a concrete short-load fee?',
+    a: 'Most ready-mix plants require a 5- to 6-cubic-yard minimum order for free chute delivery. Smaller orders of 1 to 4 yards usually incur a $125 to $250 short-load fee because the truck still spends the same dispatch time.',
+  },
+  {
+    q: 'How many square feet does 1 cubic yard of concrete cover?',
+    a: 'One cubic yard (27 cubic feet) covers 81 square feet at 4 inches thick, 65 square feet at 5 inches thick, or 54 square feet at 6 inches thick before waste.',
+  },
+  {
+    q: 'When should I rent a concrete line pump or boom pump?',
+    a: 'Standard trucks discharge within 10 to 14 feet of the rear chute. If your pour sits behind a fenced backyard, uphill, or across soft lawn that cannot carry a 65,000-pound truck, a line pump ($550–$950) or boom pump ($900–$1,500) is required.',
+  },
+  {
+    q: 'How many 80 lb bags equal one cubic yard of ready-mix?',
+    a: 'Each 80 lb premix bag yields 0.60 cubic feet, so it takes 45 bags to make 1 cubic yard. Above 1.5 cubic yards (68 bags), ordering a ready-mix truck usually saves money and hours of labor.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <fieldset class="col-span-2 sm:col-span-3 inline-flex w-fit rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-sm font-medium">
+    <legend class="sr-only">Estimate input mode</legend>
+    <label class="cursor-pointer">
+      <input type="radio" name="mode" value="yards" class="peer sr-only" checked />
+      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">By Cubic Yards</span>
+    </label>
+    <label class="cursor-pointer">
+      <input type="radio" name="mode" value="slab" class="peer sr-only" />
+      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">By Slab Dimensions</span>
+    </label>
+  </fieldset>
+
+  <div data-tab="yards" class="col-span-2 sm:col-span-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <Field name="yards" label="Concrete needed" unit="yd3" value={6} step={0.5} />
+  </div>
+
+  <div data-tab="slab" class="col-span-2 sm:col-span-3 hidden grid-cols-2 gap-3 sm:grid-cols-3">
+    <Field name="length" label="Slab length" unit="ft" value={20} />
+    <Field name="width" label="Slab width" unit="ft" value={20} />
+    <Field name="thickness" label="Thickness" unit="in" value={4} />
+  </div>
+
+  <SelectField name="psi" label="Strength (PSI)" options={psiOptions} selected="3500" />
+  <SelectField name="delivery" label="Delivery method" options={deliveryOptions} selected="chute" />
+  <CheckboxField name="weekend" label="Saturday / weekend delivery" class="col-span-2 sm:col-span-1 self-end" />
+
+  <Fragment slot="content">
+    <h2>How ready-mix concrete price per yard is calculated</h2>
+    <p>
+      Batch plants quote concrete by the cubic yard (27 cubic feet), but your delivered invoice almost always includes more than the
+      base mix rate. Mix strength (PSI), winter hot-water or fiber additives, fuel and environmental surcharges, short-load minimums
+      under 5 cubic yards, and pump truck rentals all change your effective delivered cost per yard.
+    </p>
+
+    <h3>Ready-mix delivery formula</h3>
+    <ol>
+      <li><code>Slab volume (cu yd) = length × width × (thickness ÷ 12) ÷ 27 × 1.10</code> (includes 10% waste when sizing by slab)</li>
+      <li><code>Base concrete = cubic yards × PSI rate per cu yd</code></li>
+      <li><code>Short-load fee = $125–$250</code> if order volume is under 5 cubic yards</li>
+      <li><code>Delivered total = base concrete + short-load + environmental fee ($40–$95) + pump + weekend fee</code></li>
+      <li><code>Effective price per yard = delivered total ÷ cubic yards</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (6 cubic yards, 3,500 PSI)</h3>
+    <p>
+      Suppose you order <strong>6 cubic yards</strong> of <strong>3,500 PSI</strong> driveway mix for a weekday chute pour (matching a
+      20×20 ft slab at roughly 4 inches thick):
+    </p>
+    <ul>
+      <li><strong>Base concrete ($145–$205/cu yd):</strong> $870 low · $1,032 average · $1,230 high.</li>
+      <li><strong>Short-load fee:</strong> $0 (order clears the 5-yard truck minimum).</li>
+      <li><strong>Environmental &amp; fuel fee:</strong> $40 low · $65 average · $95 high.</li>
+      <li><strong>Delivered 2026 total:</strong> <strong>$910 low</strong> · <strong>$1,097 average</strong> ($183/yd effective) · <strong>$1,325 high</strong>.</li>
+      <li><strong>Bag comparison:</strong> Buying 6 yards in 80 lb bags would take <strong>270 bags</strong> (~$1,755 in bags alone).</li>
+    </ul>
+
+    <h3>2026 US ready-mix concrete price per yard by strength</h3>
+    <table>
+      <thead>
+        <tr><th>Concrete grade</th><th>2026 price / cu yd</th><th>Common project</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3,000 PSI</td><td>$135–$190</td><td>Patios, walkways, light shed pads</td></tr>
+        <tr><td>3,500 PSI</td><td>$145–$205</td><td>Residential driveways, two-car garages</td></tr>
+        <tr><td>4,000 PSI</td><td>$155–$220</td><td>RV pads, workshops, freeze-thaw climates</td></tr>
+        <tr><td>5,000 PSI</td><td>$175–$250</td><td>Commercial slabs, heavy structural footings</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What pushes ready-mix quotes up or down in 2026</h3>
+    <p>
+      Regional aggregate and cement plant capacity explain much of the $135 to $250 per yard spread—metros with long haul distances or
+      high diesel fuel surcharges sit near the top end. Seasonal surcharges also matter: winter pours often add $12 to $20 per yard for
+      hot water and non-chloride accelerators, while hot summer pours may need retarder admixtures so crews can finish the surface cleanly
+      before early set. Asking for local plant dispatch rates and short-load thresholds upfront prevents billing surprises on pour day.
+    </p>
+    <p>
+      Keep truck unloading time under 5 to 7 minutes per yard—most plants charge $2 to $4 per minute for standby waiting time beyond the
+      free pour window, and always confirm chute reach (typically 10–14 feet) before pour day. Ready to price a full slab project? Try our
+      <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>, check specific pad guides like
+      <a href="/concrete/20x20-concrete-slab-cost/">20×20 Concrete Slab Cost</a> or
+      <a href="/concrete/30x40-concrete-slab-cost/">30×40 Concrete Slab Cost</a>, estimate a CMU wall with the
+      <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a>, or plan perimeter posts on our
+      <a href="/fence/fence-calculator/">Fence Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const PSI_RATES: Record<string, Tier> = {
+    '3000': [135, 160, 190],
+    '3500': [145, 172, 205],
+    '4000': [155, 185, 220],
+    '5000': [175, 210, 250],
+  };
+  const PUMP_FEES: Record<string, Tier> = {
+    chute: [0, 0, 0],
+    linepump: [550, 750, 950],
+    boompump: [900, 1200, 1500],
+  };
+  const SHORT_LOAD: Tier = [125, 175, 250];
+  const ENV_FEE: Tier = [40, 65, 95];
+  const WEEKEND_FEE: Tier = [150, 200, 250];
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc-form]');
+  const syncTabs = () => {
+    if (!form) return;
+    const mode = (form.querySelector<HTMLInputElement>('input[name="mode"]:checked')?.value) ?? 'yards';
+    form.querySelectorAll<HTMLElement>('[data-tab]').forEach((el) => {
+      const show = el.dataset.tab === mode;
+      el.classList.toggle('hidden', !show);
+      el.classList.toggle('grid', show);
+    });
+  };
+  form?.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name === 'mode') syncTabs();
+  });
+  form?.addEventListener('reset', () => requestAnimationFrame(syncTabs));
+  syncTabs();
+
+  initCalculator((c) => {
+    const mode = c.str('mode') || 'yards';
+    let yd3 = 0;
+    if (mode === 'slab') {
+      const L = c.num('length');
+      const W = c.num('width');
+      const T = c.num('thickness') / 12;
+      if (!(L > 0 && W > 0 && T > 0)) return null;
+      yd3 = ((L * W * T) / 27) * 1.1;
+    } else {
+      yd3 = c.num('yards');
+    }
+    const psi = PSI_RATES[c.str('psi')];
+    const pump = PUMP_FEES[c.str('delivery')];
+    if (!(yd3 > 0 && psi && pump)) return null;
+
+    const shortLoad: Tier = yd3 < 5 ? SHORT_LOAD : [0, 0, 0];
+    const wknd: Tier = c.bool('weekend') ? WEEKEND_FEE : [0, 0, 0];
+    const mix: Tier = [yd3 * psi[0], yd3 * psi[1], yd3 * psi[2]];
+    const tot: Tier = [
+      mix[0] + shortLoad[0] + ENV_FEE[0] + pump[0] + wknd[0],
+      mix[1] + shortLoad[1] + ENV_FEE[1] + pump[1] + wknd[1],
+      mix[2] + shortLoad[2] + ENV_FEE[2] + pump[2] + wknd[2],
+    ];
+
+    const bags = Math.ceil(yd3 * 45 - 1e-9);
+    const effRate = tot[1] / c.conv(yd3, 'yd3');
+
+    return {
+      rows: [
+        { label: 'Order volume', value: c.qty(yd3, 'yd3', 2), primary: true, note: mode === 'slab' ? 'incl. 10% waste' : undefined },
+        { label: 'Avg. delivered total', value: c.usd(tot[1]), primary: true },
+        { label: `Effective per ${c.unit('yd3')}`, value: c.usd(effRate), primary: true },
+        { label: 'Base ready-mix (range)', value: `${c.usd(mix[0])} – ${c.usd(mix[2])}` },
+        { label: 'Short-load fee (< 5 cu yd)', value: shortLoad[1] > 0 ? `${c.usd(shortLoad[0])} – ${c.usd(shortLoad[2])}` : `${c.usd(0)} (min. met)` },
+        { label: 'Environmental & fuel fee', value: `${c.usd(ENV_FEE[0])} – ${c.usd(ENV_FEE[2])}` },
+        ...(pump[1] > 0 ? [{ label: 'Concrete pump truck', value: `${c.usd(pump[0])} – ${c.usd(pump[2])}` }] : []),
+        ...(wknd[1] > 0 ? [{ label: 'Weekend dispatch fee', value: `${c.usd(wknd[0])} – ${c.usd(wknd[2])}` }] : []),
+        { label: 'Equivalent 80 lb bags', value: `${c.int(bags)} bags`, total: true },
+      ],
+      tiers: {
+        heading: '2026 US delivered concrete cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'High-volume market' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US plant' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Metro / winter mix' },
+      },
+    };
+  });
+</script>

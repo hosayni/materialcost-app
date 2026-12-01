@@ -1,0 +1,176 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('flooring', 'laminate-flooring-cost-calculator');
+
+const grades = [
+  { value: 'budget', label: '8 mm Standard ($2.25/sq ft)' },
+  { value: 'mid', label: '10–12 mm AC4 ($3.75/sq ft)' },
+  { value: 'waterproof', label: 'Waterproof / Wood-Look ($5.25/sq ft)' },
+];
+
+const wastes = [
+  { value: 5, label: '5% (simple room)' },
+  { value: 10, label: '10% (standard)' },
+  { value: 15, label: '15% (hallways / closets)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does laminate flooring installation cost in 2026?',
+    a: 'In 2026, professional laminate flooring installation averages $6.50 to $11.80 per square foot ($8.47/sq ft typical for mid-grade AC4 planks with underlayment). A 500 sq ft project averages $4,235 pro-installed vs. $2,610 DIY.',
+  },
+  {
+    q: 'How much do installers charge per square foot just for labor?',
+    a: 'Floating click-lock laminate installation labor typically runs $2.00 to $4.75 per sq ft ($3.25 average), excluding old carpet or tile tear-out, baseboard removal, and subfloor leveling.',
+  },
+  {
+    q: 'Do I need separate underlayment for laminate flooring?',
+    a: 'Unless your planks come with a pre-attached acoustic foam pad, you need a 2 mm to 3 mm foam or cork underlayment ($0.45–$1.05/sq ft)—and concrete slabs always require a 6-mil vapor barrier.',
+  },
+  {
+    q: 'How many square feet are in a box of laminate flooring?',
+    a: 'Most residential laminate boxes cover 18 to 24 square feet (this estimator uses 20 sq ft per box). Always round up to full boxes after adding 10% cutting waste.',
+  },
+  {
+    q: 'Should laminate acclimate before installation?',
+    a: 'Yes. Stack unopened boxes flat in the rooms where they will be installed for at least 48 hours at normal living humidity so planks expand or contract before locking.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="sqft" label="Floor area" unit="sqft" value={500} step={25} />
+  <SelectField name="grade" label="Laminate grade" options={grades} selected="mid" class="col-span-2 sm:col-span-1" />
+  <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
+  <CheckboxField name="underlayment" label="Include underlayment" checked class="self-end" />
+  <CheckboxField name="removal" label="Include old floor removal" class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>How laminate flooring installation cost is calculated</h2>
+    <p>
+      Click-lock floating laminate is one of the easiest floors for DIYers to install over a weekend, making the gap between DIY material
+      cost and professional turnkey installation substantial. Our calculator computes full 20 sq ft boxes with cutting waste, optional
+      acoustic underlayment and old-floor removal, and puts DIY vs. Pro pricing side by side.
+    </p>
+
+    <h3>Laminate flooring formula</h3>
+    <ol>
+      <li><code>Boxes needed = ⌈floor area × (1 + waste %) ÷ 20 sq ft per box⌉</code></li>
+      <li><code>DIY cost = (boxes × 20 × plank $/sq ft) + underlayment + transitions ($120–$220) + removal</code></li>
+      <li><code>Pro install = DIY cost + (floor area × $2.00–$4.75/sq ft installation labor)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (500 sq ft, 10–12 mm AC4 Laminate, 10% waste, underlayment)</h3>
+    <ul>
+      <li><strong>Boxes to buy:</strong> ⌈500 × 1.10 ÷ 20⌉ = <strong>28 boxes</strong> (560 sq ft purchased).</li>
+      <li><strong>Planks ($2.75–$5.00/sq ft):</strong> $1,540 low · $2,100 average · $2,800 high.</li>
+      <li><strong>Underlayment + transitions:</strong> $350 underlayment + $160 transition molding/trim = $510 average.</li>
+      <li><strong>DIY total:</strong> $1,885 low · <strong>$2,610 average</strong> · $3,545 high.</li>
+      <li><strong>Pro installed total (+$1,625 avg labor):</strong> <strong>$2,885 low</strong> · <strong>$4,235 average</strong> ($8.47/sq ft) · <strong>$5,920 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US laminate flooring cost by thickness &amp; rating</h3>
+    <table>
+      <thead>
+        <tr><th>Laminate grade</th><th>Planks / sq ft</th><th>Pro installed / sq ft</th><th>Best durability</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>8 mm AC3 Standard</td><td>$1.50–$3.00</td><td>$5.00–$9.00</td><td>Guest bedrooms, low-traffic spaces</td></tr>
+        <tr><td>10–12 mm AC4 Heavy</td><td>$2.75–$5.00</td><td>$6.00–$11.80</td><td>Living rooms, hallways, pets &amp; kids</td></tr>
+        <tr><td>Waterproof AC4/AC5</td><td>$4.00–$6.75</td><td>$7.50–$14.00</td><td>Kitchens, mudrooms, basements</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Subfloor prep, trim &amp; DIY savings tips</h3>
+    <p>
+      Extra expenses such as leveling dipped concrete ($1.50–$3.50/sq ft for self-leveling compound), installing quarter-round shoe
+      molding ($2–$4/linear ft), undercutting door jambs, and stair nose bullnose pieces ($45–$75 per step) push bids higher. Always
+      leave a clean 3/8-inch expansion gap along every perimeter wall and under door casings so seasonal humidity changes never buckle
+      locked seams—especially across wide living-to-dining transitions where T-molding breaks keep floating runs stress-free.
+    </p>
+    <p>
+      If you tackle installation yourself, renting or buying a laminate floor cutter ($60–$90) or miter saw with a fine-tooth carbide
+      blade produces dust-free end cuts inside the room without walking outside for every plank. Stagger end joints by at least 12 inches
+      between adjacent rows for stronger click locks, and keep one unopened spare box stored flat in a closet for future water-spill or
+      furniture-scratch replacements. Confirm that your contractor includes vapor-barrier sheeting over concrete slabs so moisture
+      warranties stay valid, and allow baseboards or quarter-round to float slightly above planks rather than pinning them tightly.
+      Exploring other flooring materials? Compare with our
+      <a href="/flooring/tile-sq-ft-calculator/">Tile Sq Ft Calculator</a>, price bedrooms in our
+      <a href="/flooring/carpet-cost-calculator/">Carpet Cost Calculator</a>, use the general
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a>, or finish the room with our
+      <a href="/paint-drywall/paint-calculator/">Paint Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const GRADES: Record<string, { label: string; mat: Tier }> = {
+    budget: { label: '8 mm Standard', mat: [1.5, 2.25, 3.0] },
+    mid: { label: '10–12 mm AC4', mat: [2.75, 3.75, 5.0] },
+    waterproof: { label: 'Waterproof', mat: [4.0, 5.25, 6.75] },
+  };
+  const UNDER: Tier = [0.45, 0.7, 1.05];
+  const REMOVAL: Tier = [1.0, 1.65, 2.5];
+  const LABOR: Tier = [2.0, 3.25, 4.75];
+  const TRIM: Tier = [120, 160, 220];
+
+  initCalculator((c) => {
+    const sqft = c.num('sqft');
+    const waste = c.num('waste') / 100;
+    const g = GRADES[c.str('grade')];
+    const underOn = c.bool('underlayment');
+    const remOn = c.bool('removal');
+    if (!(sqft > 0 && g)) return null;
+
+    const boxes = Math.ceil((sqft * (1 + waste)) / 20 - 1e-9);
+    const purchased = boxes * 20;
+
+    const planks: Tier = [purchased * g.mat[0], purchased * g.mat[1], purchased * g.mat[2]];
+    const under: Tier = underOn ? [sqft * UNDER[0], sqft * UNDER[1], sqft * UNDER[2]] : [0, 0, 0];
+    const rem: Tier = remOn ? [sqft * REMOVAL[0], sqft * REMOVAL[1], sqft * REMOVAL[2]] : [0, 0, 0];
+    const lab: Tier = [sqft * LABOR[0], sqft * LABOR[1], sqft * LABOR[2]];
+
+    const diy: Tier = [
+      planks[0] + under[0] + TRIM[0] + rem[0],
+      planks[1] + under[1] + TRIM[1] + rem[1],
+      planks[2] + under[2] + TRIM[2] + rem[2],
+    ];
+    const pro: Tier = [diy[0] + lab[0], diy[1] + lab[1], diy[2] + lab[2]];
+    const savings = pro[1] - diy[1];
+
+    return {
+      rows: [
+        { label: 'Boxes to buy', value: c.int(boxes), primary: true, note: `${c.qty(purchased, 'sqft', 0)} total` },
+        { label: 'Pro installed (avg)', value: c.usd(pro[1]), primary: true, note: `${c.usd(pro[1] / c.conv(sqft, 'sqft'))}/${c.unit('sqft')}` },
+        { label: 'DIY materials (avg)', value: c.usd(diy[1]), primary: true },
+        { label: 'Floor area covered', value: c.qty(sqft, 'sqft', 0) },
+      ],
+      tiers: {
+        heading: '2026 US pro-installed laminate cost',
+        low: { label: 'Low', value: c.usd(pro[0]), note: 'Empty / level subfloor' },
+        avg: { label: 'Average', value: c.usd(pro[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(pro[2]), note: 'Furniture / prep' },
+      },
+      compare: {
+        heading: 'DIY vs. Pro laminate breakdown',
+        headers: ['Cost item', 'DIY', 'Pro installer'],
+        rows: [
+          { label: `${g.label} planks (${boxes} boxes)`, colA: c.usd(planks[1]), colB: c.usd(planks[1]) },
+          { label: 'Underlayment', colA: underOn ? c.usd(under[1]) : c.usd(0), colB: underOn ? c.usd(under[1]) : c.usd(0) },
+          { label: 'Transitions & supplies', colA: c.usd(TRIM[1]), colB: c.usd(TRIM[1]) },
+          ...(remOn ? [{ label: 'Old floor removal', colA: c.usd(rem[1]), colB: c.usd(rem[1]) }] : []),
+          { label: 'Installation labor', colA: c.usd(0), colB: c.usd(lab[1]) },
+          { label: 'Total average cost', colA: c.usd(diy[1]), colB: c.usd(pro[1]), highlight: true },
+        ],
+        verdict: `DIY saves about ${c.usd(savings)} in labor on this ${c.qty(sqft, 'sqft', 0)} floor.`,
+      },
+    };
+  });
+</script>

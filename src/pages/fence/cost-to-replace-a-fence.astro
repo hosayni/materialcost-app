@@ -1,0 +1,162 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('fence', 'cost-to-replace-a-fence');
+
+const materials = [
+  { value: 'wood', label: 'Pressure-Treated Wood' },
+  { value: 'cedar', label: 'Cedar Privacy' },
+  { value: 'vinyl', label: 'Vinyl Privacy' },
+  { value: 'chainlink', label: 'Chain Link' },
+  { value: 'aluminum', label: 'Ornamental Aluminum' },
+];
+
+const heights = [
+  { value: 4, label: '4 ft (1.2 m)' },
+  { value: 6, label: '6 ft (1.8 m)' },
+  { value: 8, label: '8 ft (2.4 m)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the average cost to replace a fence in 2026?',
+    a: 'Most US homeowners pay $4,750 to $9,160 ($6,565 average) to replace 150 linear feet of 6-foot pressure-treated wood privacy fence with one gate and old-fence removal. Replacing with vinyl averages $8,485 for the same run.',
+  },
+  {
+    q: 'How much do contractors charge to remove an old fence?',
+    a: 'Fence removal and haul-away typically adds $4.00 to $8.00 per linear foot ($5.50 average), covering pulling rotted posts, breaking out old concrete footings, and dumpster fees.',
+  },
+  {
+    q: 'Can I reuse old fence posts when replacing panels?',
+    a: 'Unless existing steel posts are plumb, rust-free, and match your new panel spacing, reusing old wood posts is rarely recommended. New pickets outlast aging underground posts, and contractors will not warranty a fence built on old posts.',
+  },
+  {
+    q: 'Who pays when replacing a shared boundary fence?',
+    a: 'In most US states, neighbors split replacement costs 50/50 only if both agree in writing beforehand (California Good Neighbor Fence law requires written 30-day notice). Always get a property survey if the boundary line is unclear.',
+  },
+  {
+    q: 'Does replacing a fence require a new permit?',
+    a: 'Many municipalities exempt same-height, same-location repairs, but full fence replacements over 4–6 ft or corner-lot replacements often still need a zoning permit and 811 utility locate.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Fence length" unit="ft" value={150} step={5} />
+  <SelectField name="material" label="Replacement material" options={materials} selected="wood" />
+  <SelectField name="height" label="Fence height" options={heights} selected={6} />
+  <Field name="gates" label="Gates count" value={1} step={1} min={0} max={10} />
+  <CheckboxField name="removal" label="Include old fence removal & disposal" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the cost to replace a fence is calculated</h2>
+    <p>
+      Replacing an existing fence costs more than building on a blank yard because crews must dismantle weathered boards, jack out
+      buried concrete post footings, haul away debris, and install brand-new posts and panels. This estimator breaks your 2026
+      replacement quote into new installation, gate hardware, and optional tear-out per linear foot.
+    </p>
+
+    <h3>Fence replacement formula</h3>
+    <ol>
+      <li><code>New fence install = linear feet × material rate × height multiplier</code> (0.82× for 4 ft, 1.00× for 6 ft, 1.28× for 8 ft)</li>
+      <li><code>Gate cost = gates × installed gate price</code> ($300–$490 average per 4 ft walk gate)</li>
+      <li><code>Old fence removal = linear feet × $5.50 avg</code> ($4.00–$8.00/ft when stripping old posts &amp; concrete)</li>
+      <li><code>Total replacement cost = new install + gates + old fence removal</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (150 ft, 6 ft Pressure-Treated Wood, 1 gate, removal)</h3>
+    <ul>
+      <li><strong>New wood privacy install ($26–$50/ft):</strong> $3,900 low · $5,400 average · $7,500 high.</li>
+      <li><strong>Walk gate (1 × $250–$460):</strong> $250 low · $340 average · $460 high.</li>
+      <li><strong>Old fence removal ($4.00–$8.00/ft):</strong> $600 low · $825 average · $1,200 high.</li>
+      <li><strong>Total 2026 replacement cost:</strong> <strong>$4,750 low</strong> · <strong>$6,565 average</strong> ($43.77/ft) · <strong>$9,160 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US cost per foot to replace a fence (6 ft height)</h3>
+    <table>
+      <thead>
+        <tr><th>Fence material</th><th>Install / ft</th><th>Removal / ft</th><th>Total replaced / ft</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Chain Link</td><td>$18–$35</td><td>$4.00–$8.00</td><td>$22–$43</td></tr>
+        <tr><td>Pressure-Treated Wood</td><td>$26–$50</td><td>$4.00–$8.00</td><td>$30–$58</td></tr>
+        <tr><td>Cedar Privacy</td><td>$34–$64</td><td>$4.00–$8.00</td><td>$38–$72</td></tr>
+        <tr><td>Vinyl Privacy</td><td>$35–$66</td><td>$4.00–$8.00</td><td>$39–$74</td></tr>
+        <tr><td>Ornamental Aluminum</td><td>$34–$64</td><td>$4.00–$8.00</td><td>$38–$72</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Ways to keep fence replacement costs near the Low tier</h3>
+    <p>
+      Fence tear-out and post extraction are physically heavy but require little specialized skill. Dismantling old wood sections and
+      hauling boards to a municipal transfer station yourself often trims $600 to $1,200 off a 150-foot quote—just leave the buried
+      concrete plugs for the contractor's hydraulic post puller if soil is compacted. Scheduling replacement in late autumn or winter—when
+      fence contractors face slower demand—can also unlock 10% to 15% labor discounts compared with peak spring and summer backlogs.
+    </p>
+    <p>
+      Always confirm in writing whether new posts are set in full concrete footings below your local frost depth and whether metal
+      post-master steel brackets or rot-resistant ground-contact cedar 4×4s are included. Heavy-duty 304 stainless steel or
+      ceramic-coated deck screws prevent black rust streaks on cedar boards, and asking contractors to itemize gate hardware, latch
+      types, permit fees, soil rock excavation, and dumpster haul-away keeps multiple quotes easy to compare line by line before signing.
+      Want exact post, rail, picket, and concrete bag counts? Run
+      our <a href="/fence/fence-calculator/">Fence Calculator</a>, compare galvanized vs. coated pricing on the
+      <a href="/fence/chain-link-fence-cost/">Chain Link Fence Cost Calculator</a>, or price retaining walls and footings in our
+      <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a> and
+      <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const MATERIALS: Record<string, { rate: Tier; gate: Tier }> = {
+    wood: { rate: [26, 36, 50], gate: [250, 340, 460] },
+    cedar: { rate: [34, 46, 64], gate: [300, 410, 560] },
+    vinyl: { rate: [35, 48, 66], gate: [350, 460, 620] },
+    chainlink: { rate: [18, 25, 35], gate: [220, 300, 420] },
+    aluminum: { rate: [34, 46, 64], gate: [360, 490, 660] },
+  };
+  const HEIGHT_MULT: Record<number, number> = { 4: 0.82, 6: 1.0, 8: 1.28 };
+  const REMOVAL: Tier = [4.0, 5.5, 8.0];
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const height = c.num('height');
+    const gates = Math.max(0, Math.round(c.num('gates') || 0));
+    const mat = MATERIALS[c.str('material')];
+    const remove = c.bool('removal');
+    const hMult = HEIGHT_MULT[height] ?? 1.0;
+    if (!(L > 0 && mat)) return null;
+
+    const inst: Tier = [L * mat.rate[0] * hMult, L * mat.rate[1] * hMult, L * mat.rate[2] * hMult];
+    const gateCost: Tier = [gates * mat.gate[0], gates * mat.gate[1], gates * mat.gate[2]];
+    const rem: Tier = remove ? [L * REMOVAL[0], L * REMOVAL[1], L * REMOVAL[2]] : [0, 0, 0];
+    const tot: Tier = [inst[0] + gateCost[0] + rem[0], inst[1] + gateCost[1] + rem[1], inst[2] + gateCost[2] + rem[2]];
+
+    const posts = Math.ceil(Math.max(0, L - gates * 4) / 8 - 1e-9) + 1 + gates;
+    const bags = posts * (height >= 8 ? 3 : 2);
+
+    return {
+      rows: [
+        { label: 'Fence length', value: c.qty(L, 'ft', 0), primary: true, note: `${height} ft height` },
+        { label: 'Average replacement', value: c.usd(tot[1]), primary: true, note: remove ? 'incl. tear-out' : 'new install only' },
+        { label: `Avg. per ${c.unit('ft')}`, value: c.usd(tot[1] / c.conv(L, 'ft')), primary: true },
+        { label: 'New fence install (range)', value: `${c.usd(inst[0])} – ${c.usd(inst[2])}` },
+        { label: `Walk gates (${gates})`, value: gates > 0 ? `${c.usd(gateCost[0])} – ${c.usd(gateCost[2])}` : c.usd(0) },
+        { label: 'Old fence removal & disposal', value: remove ? `${c.usd(rem[0])} – ${c.usd(rem[2])}` : `${c.usd(0)} (excluded)` },
+        { label: 'Est. posts & concrete', value: `${c.int(posts)} posts · ${c.int(bags)} bags`, total: true },
+      ],
+      tiers: {
+        heading: '2026 US total fence replacement cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Open yard / off-peak' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Trees / sloped terrain' },
+      },
+    };
+  });
+</script>

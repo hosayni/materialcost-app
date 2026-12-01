@@ -1,0 +1,177 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('roofing', 'roofing-estimate-calculator');
+
+const pitches = [
+  { value: '1.000', label: 'Flat (×1.00)' },
+  { value: '1.054', label: '4/12 (×1.05)' },
+  { value: '1.118', label: '6/12 (×1.12)' },
+  { value: '1.202', label: '8/12 (×1.20)' },
+  { value: '1.302', label: '10/12 (×1.30)' },
+  { value: '1.414', label: '12/12 (×1.41)' },
+];
+
+const materials = [
+  { value: 'asphalt', label: 'Asphalt Shingle' },
+  { value: 'architectural', label: 'Architectural Shingle' },
+  { value: 'metal', label: 'Standing Seam Metal' },
+  { value: 'tpo', label: 'Flat TPO' },
+];
+
+const wastes = [
+  { value: 10, label: '10% (gable)' },
+  { value: 15, label: '15% (hip)' },
+  { value: 20, label: '20% (complex)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does a new roof cost on average in 2026?',
+    a: 'Most US homeowners pay between $9,500 and $16,500 for an architectural shingle roof replacement on an 1,800 sq ft home, including tear-off, underlayment, and labor. Standing seam metal roofs typically run $23,000 to $34,000 for the same footprint.',
+  },
+  {
+    q: 'What is a roofing square in a roofing estimate?',
+    a: 'One roofing square equals 100 square feet of sloped roof surface. Roofers order materials and quote labor per square rather than by house floor area because pitch and waste increase total coverage.',
+  },
+  {
+    q: 'Does a new roof estimate include old roof tear-off?',
+    a: 'Yes, when tear-off is checked, our calculator adds $100 to $200 per square for stripping existing layers, dumpster rental, and landfill disposal. Removing two layers or slate costs more.',
+  },
+  {
+    q: 'How much does roof pitch affect labor cost?',
+    a: 'Steep roofs of 8/12 pitch or greater require roof jacks, harnesses, and slower staging, raising labor costs by roughly 15% to 25% compared with walkable 4/12 to 6/12 slopes.',
+  },
+  {
+    q: 'Should I choose architectural shingles or standing seam metal?',
+    a: 'Architectural shingles cost roughly half as much upfront and last 20 to 25 years. Standing seam metal costs more initially but can last 45 to 50+ years with lower lifetime replacement costs.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="footprint" label="Home footprint" unit="sqft" value={1800} step={50} />
+  <SelectField name="pitch" label="Roof pitch" options={pitches} selected="1.118" />
+  <SelectField name="material" label="Material type" options={materials} selected="architectural" />
+  <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
+  <CheckboxField name="tearOff" label="Include old roof tear-off" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the new roof estimate calculator works</h2>
+    <p>
+      An accurate roofing estimate starts with ground-level square footage rather than living area alone. A two-story 2,400 sq ft home
+      often sits on a 1,200 sq ft footprint, whereas a single-story ranch has nearly all of its square footage under the roof. Our
+      calculator multiplies your footprint by a pitch factor to find true sloped surface area, divides by 100 to convert to roofing
+      squares, and adds a waste allowance for ridge caps, starter strips, and valley cuts.
+    </p>
+
+    <h3>Roofing estimate formula</h3>
+    <ol>
+      <li><code>Sloped roof area = footprint × pitch multiplier</code></li>
+      <li><code>Squares needed = (sloped roof area ÷ 100) × (1 + waste %)</code></li>
+      <li><code>Material cost = squares × material rate per square</code></li>
+      <li><code>Labor cost = squares × labor rate × steep-pitch multiplier</code> (1.15× for 8/12, 1.25× for 10/12+)</li>
+      <li><code>Total estimate = material + labor + tear-off</code> ($100–$200/sq when stripping an existing roof)</li>
+    </ol>
+
+    <h3>Worked 2026 example</h3>
+    <p>
+      Suppose you own a single-story home with an <strong>1,800 sq ft footprint</strong>, a <strong>6/12 roof pitch</strong> (×1.118),
+      a simple gable layout (<strong>10% waste</strong>), and choose <strong>Architectural Shingles</strong> with old roof tear-off:
+    </p>
+    <ul>
+      <li><strong>Sloped area:</strong> 1,800 × 1.118 = <strong>2,012 sq ft</strong>.</li>
+      <li><strong>Roofing squares:</strong> (2,012 ÷ 100) × 1.10 = <strong>22.1 squares</strong>.</li>
+      <li><strong>Materials ($145–$265/sq):</strong> $3,210 low, $4,317 average, $5,866 high.</li>
+      <li><strong>Labor ($205–$365/sq) + tear-off ($100–$200/sq):</strong> $6,752 low, $9,187 average, $12,507 high.</li>
+      <li><strong>Total 2026 estimate:</strong> <strong>$9,961 low</strong> · <strong>$13,503 average</strong> · <strong>$18,373 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US roofing cost factors by material</h3>
+    <table>
+      <thead>
+        <tr><th>Material type</th><th>Material / sq</th><th>Labor / sq</th><th>Typical lifespan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Asphalt Shingle (3-Tab)</td><td>$110–$190</td><td>$175–$310</td><td>15–20 years</td></tr>
+        <tr><td>Architectural Shingle</td><td>$145–$265</td><td>$205–$365</td><td>22–30 years</td></tr>
+        <tr><td>Standing Seam Metal</td><td>$420–$790</td><td>$380–$710</td><td>45–60 years</td></tr>
+        <tr><td>Flat TPO Membrane</td><td>$220–$420</td><td>$280–$530</td><td>20–30 years</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What pushes a roof quote toward the Low vs. High tier</h3>
+    <p>
+      Material grade is only part of the spread. Labor rates in coastal metros (such as Seattle, Boston, or Southern California) routinely
+      run 25% to 40% higher than in the Midwest or Southeast. Roof geometry matters just as much: multi-hipped roofs with dormers,
+      skylights, and valleys require extra ice-and-water shield ($75–$120 per roll), step flashing, and crew hours compared with a simple
+      two-slope gable.
+    </p>
+    <p>
+      Watch for hidden tear-off extras before signing a contract. Replacing rotten OSB or plywood decking typically costs $70 to $110 per
+      4×8 sheet installed, new drip edge and ridge vents add $3 to $6 per linear foot, and municipal building permits generally run $150
+      to $500 depending on county inspection rules. Asking for itemized line prices makes comparing three local bids straightforward.
+    </p>
+    <p>
+      Need shingle bundle counts only? Try our <a href="/roofing/shingle-calculator/">Roof Shingle Calculator</a>. Exploring specific
+      systems? Compare quotes with our <a href="/roofing/metal-roof-cost-estimator/">Metal Roof Cost Estimator</a>,
+      <a href="/roofing/flat-roof-replacement-cost/">Flat Roof Replacement Cost</a> guide, or 30-year
+      <a href="/roofing/metal-vs-shingles-cost/">Metal vs. Shingles Cost Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const RATES: Record<string, { mat: Tier; lab: Tier }> = {
+    asphalt: { mat: [110, 145, 190], lab: [175, 235, 310] },
+    architectural: { mat: [145, 195, 265], lab: [205, 275, 365] },
+    metal: { mat: [420, 580, 790], lab: [380, 520, 710] },
+    tpo: { mat: [220, 310, 420], lab: [280, 390, 530] },
+  };
+  const TEAR: Tier = [100, 140, 200];
+
+  initCalculator((c) => {
+    const footprint = c.num('footprint');
+    const pitch = c.num('pitch');
+    const waste = c.num('waste') / 100;
+    const matKey = c.str('material');
+    const tearOff = c.bool('tearOff');
+    const rate = RATES[matKey];
+    if (!(footprint > 0 && pitch > 0 && rate)) return null;
+
+    const slopedArea = footprint * pitch;
+    const squares = (slopedArea / 100) * (1 + waste);
+    const steep = pitch >= 1.302 ? 1.25 : pitch >= 1.202 ? 1.15 : 1.0;
+
+    const mat: Tier = [squares * rate.mat[0], squares * rate.mat[1], squares * rate.mat[2]];
+    const lab: Tier = [squares * rate.lab[0] * steep, squares * rate.lab[1] * steep, squares * rate.lab[2] * steep];
+    const tear: Tier = tearOff ? [squares * TEAR[0], squares * TEAR[1], squares * TEAR[2]] : [0, 0, 0];
+    const tot: Tier = [mat[0] + lab[0] + tear[0], mat[1] + lab[1] + tear[1], mat[2] + lab[2] + tear[2]];
+
+    const unitRate = tot[1] / c.conv(slopedArea, 'sqft');
+
+    return {
+      rows: [
+        { label: 'Roofing squares', value: `${c.fmt(squares, 1)} sq`, primary: true, note: `incl. ${Math.round(waste * 100)}% waste` },
+        { label: 'Average estimate', value: c.usd(tot[1]), primary: true, note: tearOff ? 'incl. tear-off' : 'overlay install' },
+        { label: 'Sloped roof area', value: c.qty(slopedArea, 'sqft', 0) },
+        { label: 'Material cost (range)', value: `${c.usd(mat[0])} – ${c.usd(mat[2])}` },
+        { label: 'Labor cost (range)', value: `${c.usd(lab[0])} – ${c.usd(lab[2])}`, note: steep > 1 ? `×${steep} steep` : undefined },
+        { label: 'Old roof tear-off & disposal', value: tearOff ? `${c.usd(tear[0])} – ${c.usd(tear[2])}` : `${c.usd(0)} (overlay)` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(unitRate), total: true },
+      ],
+      tiers: {
+        heading: '2026 US total roof estimate',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Economy / easy access' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US bid' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Complex / metro labor' },
+      },
+    };
+  });
+</script>

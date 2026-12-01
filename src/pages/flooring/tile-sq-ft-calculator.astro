@@ -1,0 +1,179 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('flooring', 'tile-sq-ft-calculator');
+
+const tileSizes = [
+  { value: '12x12', label: '12×12 in (15/box)' },
+  { value: '12x24', label: '12×24 in (8/box)' },
+  { value: '18x18', label: '18×18 in (7/box)' },
+  { value: '24x24', label: '24×24 in (4/box)' },
+  { value: '3x6', label: '3×6 Subway (80/box)' },
+];
+
+const tileTypes = [
+  { value: 'ceramic', label: 'Glazed Ceramic ($3.50/sq ft)' },
+  { value: 'porcelain', label: 'Porcelain ($6.00/sq ft)' },
+  { value: 'stone', label: 'Natural Stone ($11.50/sq ft)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much extra tile should I order for waste?',
+    a: 'Order 10% extra for standard straight-grid layouts, 15% for diagonal or herringbone patterns, and 15% to 20% for large-format 24×24 tiles in tight bathrooms with multiple doorways and vanity cutouts.',
+  },
+  {
+    q: 'How much does tile installation cost per square foot in 2026?',
+    a: 'In 2026, professional tile installation runs $6.50 to $14.50 per sq ft in labor alone ($9.50 typical), plus $2 to $18 per sq ft for tile, thinset, and grout. A 150 sq ft porcelain tile floor averages $2,597 installed.',
+  },
+  {
+    q: 'How many square feet does a 50 lb bag of thinset mortar cover?',
+    a: 'Using a standard 1/4"×3/8" square-notch trowel for 12×12 or 12×24 floor tiles, one 50 lb bag of polymer-modified thinset covers roughly 55 to 70 sq ft (our calculator budgets 60 sq ft per bag).',
+  },
+  {
+    q: 'How much grout do I need for 150 sq ft of 12×24 tile?',
+    a: 'Large-format 12×24 tiles with narrow 1/8-inch grout lines use far less grout than small subway tile—one 25 lb bag covers roughly 120 sq ft, so 150 sq ft needs 2 bags.',
+  },
+  {
+    q: 'Should I use ceramic or porcelain tile for floors?',
+    a: 'Porcelain is denser, harder, and nearly waterproof (<0.5% absorption), making it better for entryways, kitchens, and high-traffic floors. Ceramic is softer and easier to cut for shower walls and backsplashes.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Room / wall area" unit="sqft" value={150} step={10} />
+  <SelectField name="tileSize" label="Tile size" options={tileSizes} selected="12x24" />
+  <Field name="waste" label="Waste %" value={10} step={1} min={0} max={30} />
+  <SelectField name="tileType" label="Tile material" options={tileTypes} selected="porcelain" class="col-span-2 sm:col-span-2" />
+  <CheckboxField name="includeLabor" label="Include pro installation labor" checked class="col-span-2 sm:col-span-1 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the tile square footage &amp; cost calculator works</h2>
+    <p>
+      Ordering tile by room square footage alone leads to last-minute shortages—and worse, mismatched dye lots if you run back to the
+      store later. Our calculator adds your chosen cutting waste allowance, converts billable area into individual tiles and full boxes,
+      and estimates thinset mortar, grout bags, and 2026 US professional installation costs.
+    </p>
+
+    <h3>Tile, boxes &amp; grout formula</h3>
+    <ol>
+      <li><code>Billable area = room area × (1 + waste %)</code> (default 10% straight lay)</li>
+      <li><code>Tiles needed = ⌈billable area ÷ single tile sq ft⌉</code></li>
+      <li><code>Boxes to buy = ⌈tiles needed ÷ tiles per box⌉</code></li>
+      <li><code>Thinset (50 lb) = ⌈room area ÷ 60⌉</code> · <code>Grout (25 lb) = ⌈room area ÷ grout coverage⌉</code></li>
+      <li><code>Total cost = (purchased sq ft × tile $/sq ft) + mortar &amp; grout + pro labor</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (150 sq ft floor, 12×24 Porcelain, 10% waste, pro install)</h3>
+    <ul>
+      <li><strong>Tiles &amp; boxes:</strong> ⌈150 × 1.10 ÷ 2.0⌉ = <strong>83 tiles</strong> → ⌈83 ÷ 8⌉ = <strong>11 boxes</strong> (176 sq ft purchased).</li>
+      <li><strong>Mortar &amp; grout:</strong> <strong>3 bags</strong> (50 lb thinset) and <strong>2 bags</strong> (25 lb grout) ($86–$156).</li>
+      <li><strong>Porcelain tile ($3.50–$10.00/sq ft):</strong> $616 low · $1,056 average · $1,760 high.</li>
+      <li><strong>Pro install labor ($6.50–$14.50/sq ft):</strong> $975 low · $1,425 average · $2,175 high.</li>
+      <li><strong>Total 2026 installed cost:</strong> <strong>$1,677 low</strong> · <strong>$2,597 average</strong> ($17.31/sq ft) · <strong>$4,091 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US tile material &amp; installation rates</h3>
+    <table>
+      <thead>
+        <tr><th>Tile material</th><th>Tile / sq ft</th><th>Pro labor / sq ft</th><th>Common use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Glazed Ceramic</td><td>$2.00–$6.00</td><td>$6.50–$14.50</td><td>Backsplashes, guest baths, walls</td></tr>
+        <tr><td>Porcelain</td><td>$3.50–$10.00</td><td>$6.50–$14.50</td><td>Kitchens, mudrooms, primary baths</td></tr>
+        <tr><td>Natural Stone (Marble/Slate)</td><td>$7.00–$18.00</td><td>$8.50–$18.00</td><td>Foyers, luxury showers, fireplaces</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Subfloor prep &amp; layout factors that affect tile quotes</h3>
+    <p>
+      Remember to budget separately for cement backer board or uncoupling membrane ($1.50–$3.00/sq ft) over plywood subfloors, and
+      tear-out labor ($2–$5/sq ft) if removing glued vinyl or old mortared tile. Large-format 24×24 and 12×24 porcelain planks also
+      demand a nearly dead-flat floor (within 1/8 inch over 10 feet) plus leveling clip systems so edges do not lip or crack under foot
+      traffic.
+    </p>
+    <p>
+      Pattern complexity shifts both waste and labor: herringbone, basketweave, and diagonal layouts require far more wet-saw miter cuts,
+      moving waste from 10% to 15% and pushing setter labor toward the high tier. Always set aside half an unopened box from the same
+      production lot in your garage or basement for future plumbing repairs, and seal natural stone or cementitious grout lines 48 hours
+      after curing to stop kitchen and bathroom staining—or choose epoxy or urethane stain-proof grout in high-splash wet zones and busy
+      family mudrooms. Comparing hard-surface floors? Check our
+      <a href="/flooring/laminate-flooring-cost-calculator/">Laminate Flooring Cost Calculator</a>, try our general
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a>, price bedrooms with the
+      <a href="/flooring/carpet-cost-calculator/">Carpet Cost Calculator</a>, or estimate bathroom walls on our
+      <a href="/paint-drywall/drywall-calculator/">Drywall Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const SIZES: Record<string, { sqft: number; perBox: number; groutCov: number }> = {
+    '12x12': { sqft: 1.0, perBox: 15, groutCov: 80 },
+    '12x24': { sqft: 2.0, perBox: 8, groutCov: 120 },
+    '18x18': { sqft: 2.25, perBox: 7, groutCov: 110 },
+    '24x24': { sqft: 4.0, perBox: 4, groutCov: 150 },
+    '3x6': { sqft: 0.125, perBox: 80, groutCov: 45 },
+  };
+  const TYPES: Record<string, Tier> = {
+    ceramic: [2.0, 3.5, 6.0],
+    porcelain: [3.5, 6.0, 10.0],
+    stone: [7.0, 11.5, 18.0],
+  };
+  const THINSET: Tier = [18, 24, 32];
+  const GROUT: Tier = [16, 22, 30];
+  const LABOR: Tier = [6.5, 9.5, 14.5];
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const waste = c.num('waste') / 100;
+    const sz = SIZES[c.str('tileSize')];
+    const tp = TYPES[c.str('tileType')];
+    const laborOn = c.bool('includeLabor');
+    if (!(area > 0 && waste >= 0 && sz && tp)) return null;
+
+    const tiles = Math.ceil((area * (1 + waste)) / sz.sqft - 1e-9);
+    const boxes = Math.ceil(tiles / sz.perBox - 1e-9);
+    const purchasedSqFt = boxes * sz.perBox * sz.sqft;
+    const thinsetBags = Math.ceil(area / 60 - 1e-9);
+    const groutBags = Math.ceil(area / sz.groutCov - 1e-9);
+
+    const tileCost: Tier = [purchasedSqFt * tp[0], purchasedSqFt * tp[1], purchasedSqFt * tp[2]];
+    const supCost: Tier = [
+      thinsetBags * THINSET[0] + groutBags * GROUT[0],
+      thinsetBags * THINSET[1] + groutBags * GROUT[1],
+      thinsetBags * THINSET[2] + groutBags * GROUT[2],
+    ];
+    const labCost: Tier = laborOn ? [area * LABOR[0], area * LABOR[1], area * LABOR[2]] : [0, 0, 0];
+    const tot: Tier = [
+      tileCost[0] + supCost[0] + labCost[0],
+      tileCost[1] + supCost[1] + labCost[1],
+      tileCost[2] + supCost[2] + labCost[2],
+    ];
+
+    return {
+      rows: [
+        { label: 'Boxes to buy', value: c.int(boxes), primary: true, note: `${c.qty(purchasedSqFt, 'sqft', 0)} total` },
+        { label: 'Tiles needed', value: c.int(tiles), primary: true, note: `incl. ${Math.round(waste * 100)}% waste` },
+        { label: laborOn ? 'Avg. installed cost' : 'Avg. materials cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Thinset & grout', value: `${c.int(thinsetBags)} thinset · ${c.int(groutBags)} grout bags` },
+        { label: 'Tile materials (range)', value: `${c.usd(tileCost[0])} – ${c.usd(tileCost[2])}` },
+        { label: 'Mortar & grout cost', value: `${c.usd(supCost[0])} – ${c.usd(supCost[2])}` },
+        { label: 'Pro installation labor', value: laborOn ? `${c.usd(labCost[0])} – ${c.usd(labCost[2])}` : `${c.usd(0)} (DIY)` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: laborOn ? '2026 US installed tile cost' : '2026 US DIY tile materials cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Straight lay / open floor' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Diagonal / complex cuts' },
+      },
+    };
+  });
+</script>

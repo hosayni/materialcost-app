@@ -1,0 +1,166 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('concrete', 'concrete-block-calculator');
+
+const blockSizes = [
+  { value: '8x8x16', label: '8×8×16 (standard)' },
+  { value: '6x8x16', label: '6×8×16 (6" wall)' },
+  { value: '12x8x16', label: '12×8×16 (heavy)' },
+  { value: '4x8x16', label: '4×8×16 (thin)' },
+];
+
+const mortarBags = [
+  { value: '80', label: '80 lb Type S' },
+  { value: '60', label: '60 lb Type S' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many 8×8×16 concrete blocks do I need per square foot?',
+    a: 'You need 1.125 standard 8×8×16 CMU blocks per square foot of wall face. Because nominal dimensions include a 3/8-inch mortar joint (actual block is 7-5/8 × 7-5/8 × 15-5/8 in), each block covers 128 sq in, or 8/9 sq ft.',
+  },
+  {
+    q: 'How many concrete blocks does an 80 lb bag of mortar lay?',
+    a: 'One 80 lb bag of Type S masonry mortar lays roughly 12 to 14 standard 8×8×16 concrete blocks with standard 3/8-inch bed and head joints (our calculator uses 13 blocks per 80 lb bag and 10 per 60 lb bag).',
+  },
+  {
+    q: 'How much waste should I add to a concrete block order?',
+    a: 'Add 10% waste for straight walls with corners and half-blocks, and 12% to 15% if your layout has multiple windows, doors, or stepped retaining wall sections.',
+  },
+  {
+    q: 'How much does a concrete block wall cost installed in 2026?',
+    a: 'DIY materials for 8×8×16 blocks and mortar average $4.25 to $6.25 per sq ft. Hiring a licensed mason with footings, rebar, and core fill typically brings total installed cost to $18 to $32 per sq ft.',
+  },
+  {
+    q: 'Do I also need concrete fill and rebar for a CMU block wall?',
+    a: 'Yes for structural, basement, or retaining walls over 3–4 ft tall. Most building codes require vertical #4 or #5 rebar spaced every 32–48 inches and concrete grout poured into those reinforced cells.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Wall length" unit="ft" value={40} />
+  <Field name="height" label="Wall height" unit="ft" value={8} />
+  <SelectField name="blockSize" label="CMU block size" options={blockSizes} selected="8x8x16" />
+  <Field name="waste" label="Waste %" value={10} step={1} min={0} max={30} />
+  <SelectField name="mortarBag" label="Mortar bag" options={mortarBags} selected="80" />
+
+  <Fragment slot="content">
+    <h2>How to calculate concrete blocks and mortar</h2>
+    <p>
+      Standard US concrete masonry units (CMUs) are sold by nominal dimensions: an 8×8×16 block actually measures 7-5/8 in × 7-5/8 in
+      × 15-5/8 in so that adding a 3/8-inch mortar joint gives an exact 8 in × 16 in modular face. That modular face equals
+      128 sq in (8/9 sq ft), meaning every square foot of wall requires exactly <strong>1.125 blocks</strong>.
+    </p>
+
+    <h3>Concrete block wall formula</h3>
+    <ol>
+      <li><code>Wall face area = length × height</code> (subtract large openings if applicable)</li>
+      <li><code>Exact blocks = wall area × 1.125</code></li>
+      <li><code>Blocks to buy = ⌈exact blocks × (1 + waste %)⌉</code> (default 10% waste)</li>
+      <li><code>Mortar bags = ⌈blocks ÷ blocks per bag⌉</code> (~13 std blocks per 80 lb Type S bag)</li>
+      <li><code>Material cost = (blocks × unit price) + (mortar bags × bag price)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example</h3>
+    <p>
+      Suppose you are building a <strong>40 ft long × 8 ft tall</strong> wall with standard <strong>8×8×16 CMU blocks</strong>,
+      <strong>10% waste</strong>, and <strong>80 lb Type S mortar</strong>:
+    </p>
+    <ul>
+      <li><strong>Wall face area:</strong> 40 × 8 = <strong>320 sq ft</strong>.</li>
+      <li><strong>Exact blocks:</strong> 320 × 1.125 = <strong>360 blocks</strong>.</li>
+      <li><strong>With 10% waste:</strong> ⌈360 × 1.10⌉ = <strong>396 blocks</strong>.</li>
+      <li><strong>Mortar needed:</strong> ⌈396 ÷ 13⌉ = <strong>31 bags</strong> of 80 lb Type S mortar.</li>
+      <li><strong>Blocks ($2.10–$3.90 ea):</strong> $832 low · $1,129 avg · $1,544 high; <strong>Mortar ($8.50–$15.00/bag):</strong> $264–$465.</li>
+      <li><strong>2026 material total:</strong> <strong>$1,095 low</strong> · <strong>$1,485 average</strong> · <strong>$2,009 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US CMU block &amp; wall cost factors</h3>
+    <table>
+      <thead>
+        <tr><th>CMU block size</th><th>2026 block price</th><th>Mortar usage</th><th>Typical application</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>4×8×16 (thin)</td><td>$1.50–$2.85</td><td>~17 blocks / 80 lb</td><td>Partition walls, veneer</td></tr>
+        <tr><td>6×8×16 (6" wall)</td><td>$1.85–$3.40</td><td>~14 blocks / 80 lb</td><td>Sheds, low garden walls</td></tr>
+        <tr><td>8×8×16 (standard)</td><td>$2.10–$3.90</td><td>~13 blocks / 80 lb</td><td>Foundations, garages</td></tr>
+        <tr><td>12×8×16 (heavy)</td><td>$2.90–$5.40</td><td>~10 blocks / 80 lb</td><td>Retaining, deep basements</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Additional materials &amp; mason labor considerations</h3>
+    <p>
+      CMU blocks and mortar bags cover the visible wall shell, but structural and retaining walls require three extra budget items: a
+      poured concrete footing below the local frost line, #4 or #5 vertical rebar spliced into the footing, and core-fill concrete grout
+      poured into reinforced cells (plus horizontal ladder wire every second course to prevent shrinkage cracking). Retaining walls also
+      need perforated drain pipe, filter fabric, and clean #57 crushed gravel backfill to relieve hydrostatic water pressure.
+    </p>
+    <p>
+      Material prices vary mainly by delivery distance and order size: buying by the full pallet (typically 72–90 standard 8×8×16 blocks
+      per pallet) keeps block costs near the low tier, while small-lot home-center purchases plus flatbed delivery fees ($100–$250) push
+      totals toward the high tier. Estimate your footing pour with our <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>,
+      browse all <a href="/concrete/">Concrete Calculators</a>, or price an adjacent perimeter using our
+      <a href="/fence/fence-calculator/">Fence Material Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const BLOCKS: Record<string, { price: Tier; mortarMult: number }> = {
+    '8x8x16': { price: [2.1, 2.85, 3.9], mortarMult: 1.0 },
+    '6x8x16': { price: [1.85, 2.5, 3.4], mortarMult: 0.9 },
+    '12x8x16': { price: [2.9, 3.95, 5.4], mortarMult: 1.25 },
+    '4x8x16': { price: [1.5, 2.05, 2.85], mortarMult: 0.75 },
+  };
+  const BAGS: Record<string, { price: Tier; blocksPerBag: number; label: string }> = {
+    '80': { price: [8.5, 11.5, 15.0], blocksPerBag: 13, label: '80 lb Type S' },
+    '60': { price: [6.5, 9.0, 12.0], blocksPerBag: 10, label: '60 lb Type S' },
+  };
+
+  initCalculator((c) => {
+    const length = c.num('length');
+    const height = c.num('height');
+    const waste = c.num('waste');
+    const blk = BLOCKS[c.str('blockSize')];
+    const bag = BAGS[c.str('mortarBag')];
+    if (!(length > 0 && height > 0 && waste >= 0 && blk && bag)) return null;
+
+    const wallArea = length * height;
+    const exactBlocks = wallArea * 1.125;
+    const blocks = Math.ceil(exactBlocks * (1 + waste / 100) - 1e-9);
+    const mortarBags = Math.ceil(blocks / (bag.blocksPerBag / blk.mortarMult) - 1e-9);
+
+    const blkCost: Tier = [blocks * blk.price[0], blocks * blk.price[1], blocks * blk.price[2]];
+    const bagCost: Tier = [mortarBags * bag.price[0], mortarBags * bag.price[1], mortarBags * bag.price[2]];
+    const tot: Tier = [blkCost[0] + bagCost[0], blkCost[1] + bagCost[1], blkCost[2] + bagCost[2]];
+
+    const installedLow = wallArea * 18;
+    const installedHigh = wallArea * 32;
+
+    return {
+      rows: [
+        { label: 'CMU blocks needed', value: c.int(blocks), primary: true, note: `incl. ${Math.round(waste)}% waste` },
+        { label: 'Mortar bags', value: c.int(mortarBags), primary: true, note: bag.label },
+        { label: 'Avg. material cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Wall face area', value: c.qty(wallArea, 'sqft', 0) },
+        { label: 'Exact blocks (no waste)', value: c.int(exactBlocks) },
+        { label: 'Blocks cost (range)', value: `${c.usd(blkCost[0])} – ${c.usd(blkCost[2])}` },
+        { label: 'Mortar cost (range)', value: `${c.usd(bagCost[0])} – ${c.usd(bagCost[2])}` },
+        { label: 'Installed wall ref. (incl. mason)', value: `${c.usd(installedLow)} – ${c.usd(installedHigh)}`, total: true },
+      ],
+      tiers: {
+        heading: '2026 US estimated material cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Bulk / pallet rate' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical home center' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Small-lot / delivery' },
+      },
+    };
+  });
+</script>

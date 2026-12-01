@@ -1,0 +1,116 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('concrete', 'slab-calculator');
+
+const faqs: Faq[] = [
+  {
+    q: 'How many 80 lb bags of concrete make a cubic yard?',
+    a: 'An 80 lb bag of premix yields about 0.60 cubic feet, so it takes roughly 45 bags to make one cubic yard (27 cubic feet). With 60 lb bags you need about 60, and with 40 lb bags about 90.',
+  },
+  {
+    q: 'How thick should a concrete slab be?',
+    a: 'Patios, walkways and shed bases are typically 4 inches (10 cm) thick. Driveways that carry cars should be 5–6 inches, and slabs for heavy vehicles or RVs 6 inches or more with reinforcement.',
+  },
+  {
+    q: 'Is it cheaper to use bags or ready-mix concrete?',
+    a: 'For pours under about one cubic yard, bags are usually cheaper and more practical. Above that, ready-mix delivery is typically more economical and gives a more consistent pour — although many suppliers charge a short-load fee for small orders.',
+  },
+  {
+    q: 'How much extra concrete should I order?',
+    a: 'Add 5–10% to account for uneven sub-grade, form deflection and spillage. Running short mid-pour creates a cold joint, so it is better to have a little left over.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Slab length" unit="ft" value={10} />
+  <Field name="width" label="Slab width" unit="ft" value={10} />
+  <Field name="thickness" label="Thickness" unit="in" value={4} />
+  <SelectField
+    name="waste"
+    label="Extra / waste"
+    options={[
+      { value: 0, label: '0%' },
+      { value: 5, label: '5%' },
+      { value: 10, label: '10% (typical)' },
+      { value: 15, label: '15%' },
+    ]}
+    selected={10}
+  />
+  <SelectField
+    name="bag"
+    label="Premix bag size"
+    options={[
+      { value: 0.3, label: '40 lb (18 kg)' },
+      { value: 0.45, label: '60 lb (27 kg)' },
+      { value: 0.6, label: '80 lb (36 kg)' },
+    ]}
+    selected={0.6}
+  />
+  <Field name="bagPrice" label="Price per bag" money value={6.5} />
+  <Field name="readyPrice" label="Ready-mix price" money unit="per-yd3" value={170} />
+
+  <Fragment slot="content">
+    <h2>How to calculate concrete for a slab</h2>
+    <p>
+      Concrete volume is simply length × width × thickness. Because thickness is usually measured in inches (or centimeters) while length
+      and width are in feet (or meters), the calculator converts everything to the same unit first, then reports the volume in cubic
+      yards or cubic meters — the units suppliers use to sell concrete.
+    </p>
+    <h3>Formula</h3>
+    <ol>
+      <li><code>Volume (cu ft) = length × width × (thickness ÷ 12)</code></li>
+      <li><code>Cubic yards = cu ft ÷ 27</code></li>
+      <li><code>Bags = ⌈cu ft × (1 + waste) ÷ bag yield⌉</code></li>
+    </ol>
+    <h3>Premix bag yields</h3>
+    <table>
+      <thead><tr><th>Bag size</th><th>Yield</th><th>Bags per cu yd</th></tr></thead>
+      <tbody>
+        <tr><td>40 lb (18 kg)</td><td>0.30 cu ft (8.5 L)</td><td>90</td></tr>
+        <tr><td>60 lb (27 kg)</td><td>0.45 cu ft (12.7 L)</td><td>60</td></tr>
+        <tr><td>80 lb (36 kg)</td><td>0.60 cu ft (17 L)</td><td>45</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Remember to budget for gravel base, rebar or wire mesh, forms and finishing tools. For driveways and structural slabs, a licensed
+      concrete contractor can advise on reinforcement, control joints and local code requirements. Looking for ready-mix truck pricing or
+      popular slab presets? Check our <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard Calculator</a>, estimate wall
+      blocks with the <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a>, or jump to size guides for
+      <a href="/concrete/10x10-concrete-slab-cost/">10×10</a>, <a href="/concrete/20x20-concrete-slab-cost/">20×20</a>, and
+      <a href="/concrete/30x40-concrete-slab-cost/">30×40</a> concrete slabs.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const T = c.num('thickness') / 12;
+    const waste = c.num('waste') / 100;
+    const bagYield = c.num('bag');
+    if (!(L > 0 && W > 0 && T > 0 && bagYield > 0)) return null;
+
+    const cuft = L * W * T * (1 + waste);
+    const yd3 = cuft / 27;
+    const bags = Math.ceil(cuft / bagYield);
+    const bagCost = bags * (c.num('bagPrice') || 0);
+    const readyCost = yd3 * (c.num('readyPrice') || 0);
+    const cheaper = bagCost <= readyCost ? 'Bags' : 'Ready-mix';
+
+    return [
+      { label: 'Concrete needed', value: c.qty(yd3, 'yd3', 2), primary: true, note: 'incl. waste' },
+      { label: 'Premix bags', value: c.int(bags), primary: true },
+      { label: 'Volume', value: c.metric ? `${c.fmt(cuft * 28.3168, 0)} L` : `${c.fmt(cuft, 1)} cu ft` },
+      { label: 'Cost using bags', value: c.money(bagCost) },
+      { label: 'Cost using ready-mix', value: c.money(readyCost), note: 'before delivery fees' },
+      { label: `Lower material cost: ${cheaper}`, value: c.money(Math.min(bagCost, readyCost)), total: true },
+    ];
+  });
+</script>

@@ -1,0 +1,214 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('roofing', 'metal-vs-shingles-cost');
+
+const steelTypes = [
+  { value: 'corrugated', label: 'Corrugated Steel' },
+  { value: 'standing-seam', label: 'Standing Seam' },
+  { value: 'steel-shingles', label: 'Steel Shingles' },
+];
+
+const shingleTypes = [
+  { value: 'three-tab', label: '3-Tab Asphalt' },
+  { value: 'architectural', label: 'Architectural' },
+  { value: 'designer', label: 'Premium Shingle' },
+];
+
+const horizons = [
+  { value: 15, label: '15 years' },
+  { value: 30, label: '30 years' },
+  { value: 50, label: '50 years' },
+];
+
+const inflations = [
+  { value: 0, label: "0% (today's $)" },
+  { value: 3, label: '3% / yr' },
+  { value: 5, label: '5% / yr' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the cost of a steel roof versus shingles upfront in 2026?',
+    a: 'On a 2,000 sq ft roof in 2026, architectural shingles average $12,000 installed ($4.50–$8.10/sq ft), while standing seam steel averages $24,400 ($9.00–$16.50/sq ft) and corrugated steel averages $15,800 ($5.80–$10.60/sq ft).',
+  },
+  {
+    q: 'Is a metal roof cheaper than shingles over 30 years?',
+    a: 'Over 30 years at 3% annual cost inflation, architectural shingles usually require one full replacement around year 23, pushing 30-year spend past $40,000 on a 2,000 sq ft roof compared with roughly $26,800 for standing seam steel.',
+  },
+  {
+    q: 'How long do steel roofs last compared to asphalt shingles?',
+    a: 'Standard 3-tab shingles last 15–18 years and architectural shingles last 20–25 years in most US climates. Corrugated steel lasts 35–40 years, and concealed-fastener standing seam steel routinely lasts 45–60 years.',
+  },
+  {
+    q: 'When do asphalt shingles make more financial sense than metal?',
+    a: 'If you plan to sell within 10 to 15 years, asphalt shingles keep upfront cash outlay roughly 50% lower and typically recover a similar percentage of cost at resale without waiting two decades to break even.',
+  },
+  {
+    q: 'Does a steel roof lower homeowner insurance or energy bills?',
+    a: 'In hail- and wildfire-prone states, Class 4 impact-rated steel roofs often qualify for 10% to 25% insurance discounts, and reflective metal coatings can trim summer cooling loads by 10% to 15%.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Roof area" unit="sqft" value={2000} step={50} />
+  <SelectField name="steelType" label="Steel roof type" options={steelTypes} selected="standing-seam" />
+  <SelectField name="shingleType" label="Shingle type" options={shingleTypes} selected="architectural" />
+  <SelectField name="horizon" label="Ownership period" options={horizons} selected={30} />
+  <SelectField name="inflation" label="Cost inflation" options={inflations} selected={3} class="col-span-2 sm:col-span-2" />
+
+  <Fragment slot="content">
+    <h2>Cost of steel roof versus shingles over 30 years</h2>
+    <p>
+      Comparing a steel roof to asphalt shingles on day-one quote alone misses half the story. Asphalt shingles win easily on initial
+      budget, while steel wins on service life. Over a 30-year mortgage, most shingle roofs require at least one complete tear-off and
+      re-roof at future labor and material prices, whereas standing seam steel typically outlasts the entire ownership period.
+    </p>
+
+    <h3>30-year lifecycle cost formula</h3>
+    <ol>
+      <li><code>Upfront cost = roof area × installed $/sq ft</code> (includes tear-off and standard trim)</li>
+      <li><code>Replacement count = ⌊(ownership years − 1) ÷ material lifespan⌋</code></li>
+      <li><code>Replacement spend = Σ upfront × (1 + inflation) ^ (k × lifespan)</code> for each cycle</li>
+      <li><code>Maintenance = roof area × annual upkeep $/sq ft × ownership years</code></li>
+      <li><code>Lifecycle total = upfront + replacement spend + maintenance</code></li>
+    </ol>
+
+    <h3>Worked 30-year example (2,000 sq ft roof, 3% inflation)</h3>
+    <p>
+      Compare <strong>Standing Seam Steel</strong> ($12.20/sq ft avg, 50-year life) against <strong>Architectural Shingles</strong>
+      ($6.00/sq ft avg, 23-year life) over <strong>30 years</strong>:
+    </p>
+    <ul>
+      <li><strong>Upfront installed cost:</strong> Steel is <strong>$24,400</strong> vs. Shingles at <strong>$12,000</strong> ($12,400 extra upfront).</li>
+      <li><strong>Replacements in 30 years:</strong> Steel needs <strong>0</strong> ($0); Shingles need <strong>1</strong> replacement at year 23 costing <strong>$23,683</strong> at 3% inflation.</li>
+      <li><strong>30-year upkeep:</strong> Steel totals <strong>$2,400</strong> ($0.04/sq ft/yr); Shingles total <strong>$4,800</strong> ($0.08/sq ft/yr).</li>
+      <li><strong>30-year total:</strong> Steel costs <strong>$26,800</strong> ($893/yr) vs. Shingles at <strong>$40,483</strong> ($1,349/yr) — steel saves <strong>$13,683</strong>.</li>
+    </ul>
+
+    <h3>2026 cost, lifespan &amp; value factors</h3>
+    <table>
+      <thead>
+        <tr><th>Roofing option</th><th>2026 installed / sq ft</th><th>Avg. lifespan</th><th>Upkeep &amp; perks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3-Tab Asphalt Shingles</td><td>$3.85–$6.80</td><td>16 years</td><td>Lowest upfront; wind-prone</td></tr>
+        <tr><td>Architectural Shingles</td><td>$4.50–$8.10</td><td>23 years</td><td>Best short-term resale value</td></tr>
+        <tr><td>Corrugated Steel</td><td>$5.80–$10.60</td><td>38 years</td><td>Screw washer check @ 15 yrs</td></tr>
+        <tr><td>Standing Seam Steel</td><td>$9.00–$16.50</td><td>50 years</td><td>Class 4 hail &amp; cool-roof perks</td></tr>
+      </tbody>
+    </table>
+
+    <h3>How to interpret the 30-year break-even</h3>
+    <p>
+      Your holding period and regional weather usually decide the winner. If you plan to move within 10 to 15 years, architectural
+      shingles leave $10,000 to $14,000 in your pocket today, and real estate resale comps rarely return 100% of a standing seam
+      upgrade on a short sale. Once you pass year 20—or if severe hailstorms force an early shingle replacement—steel pulls rapidly ahead
+      on total cash spent.
+    </p>
+    <p>
+      Two regional offsets can tilt the math even further toward steel: hail-prone states (such as Texas, Colorado, and Minnesota)
+      frequently grant 10% to 25% homeowner insurance discounts for UL 2218 Class 4 steel panels, while cool-roof reflective coatings cut
+      air-conditioning demand in southern summers. Conversely, investing the upfront difference elsewhere narrows metal's lead. Checking
+      local insurance credits alongside three written contractor bids is the fastest way to confirm your break-even year. Ready to
+      price your exact roof pitch and panel count? Visit our <a href="/roofing/metal-roof-cost-estimator/">Metal Roof Cost Estimator</a>,
+      check whole-home replacement bids with the <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>, or
+      compute bundles on our <a href="/roofing/shingle-calculator/">Roof Shingle Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  interface Spec {
+    label: string;
+    rate: Tier;
+    life: number;
+    maint: number;
+  }
+
+  const STEEL: Record<string, Spec> = {
+    corrugated: { label: 'Corrugated Steel', rate: [5.8, 7.9, 10.6], life: 38, maint: 0.08 },
+    'standing-seam': { label: 'Standing Seam', rate: [9.0, 12.2, 16.5], life: 50, maint: 0.04 },
+    'steel-shingles': { label: 'Steel Shingles', rate: [7.8, 10.5, 14.2], life: 45, maint: 0.05 },
+  };
+
+  const SHINGLES: Record<string, Spec> = {
+    'three-tab': { label: '3-Tab Asphalt', rate: [3.85, 5.1, 6.8], life: 16, maint: 0.1 },
+    architectural: { label: 'Architectural', rate: [4.5, 6.0, 8.1], life: 23, maint: 0.08 },
+    designer: { label: 'Premium Shingle', rate: [6.2, 8.2, 11.0], life: 30, maint: 0.07 },
+  };
+
+  function lifecycle(area: number, spec: Spec, horizon: number, infl: number) {
+    const upfrontAvg = area * spec.rate[1];
+    const replacements = Math.floor((horizon - 1) / spec.life);
+    let repSum = 0;
+    for (let k = 1; k <= replacements; k++) {
+      repSum += upfrontAvg * Math.pow(1 + infl, k * spec.life);
+    }
+    const maint = area * spec.maint * horizon;
+    const total = upfrontAvg + repSum + maint;
+    return {
+      upfrontLow: area * spec.rate[0],
+      upfrontAvg,
+      upfrontHigh: area * spec.rate[2],
+      replacements,
+      repSum,
+      maint,
+      total,
+      perYear: total / horizon,
+    };
+  }
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const steel = STEEL[c.str('steelType')];
+    const shingle = SHINGLES[c.str('shingleType')];
+    const horizon = c.num('horizon');
+    const infl = c.num('inflation') / 100;
+    if (!(area > 0 && steel && shingle && horizon > 0)) return null;
+
+    const s = lifecycle(area, steel, horizon, infl);
+    const a = lifecycle(area, shingle, horizon, infl);
+    const diff = a.total - s.total;
+    const winner = diff >= 0 ? steel.label : shingle.label;
+
+    return {
+      rows: [
+        { label: `Steel (${horizon}-yr avg)`, value: c.usd(s.total), primary: true, note: `${c.usd(s.perYear)}/yr` },
+        { label: `Shingles (${horizon}-yr avg)`, value: c.usd(a.total), primary: true, note: `${c.usd(a.perYear)}/yr` },
+        { label: 'Upfront price difference', value: `+${c.usd(s.upfrontAvg - a.upfrontAvg)} for steel` },
+        { label: `${steel.label} Low–High upfront`, value: `${c.usd(s.upfrontLow)} – ${c.usd(s.upfrontHigh)}` },
+        { label: `${shingle.label} Low–High upfront`, value: `${c.usd(a.upfrontLow)} – ${c.usd(a.upfrontHigh)}` },
+      ],
+      tiers: {
+        heading: `2026 US ${steel.label.toLowerCase()} upfront cost`,
+        low: { label: 'Low', value: c.usd(s.upfrontLow), note: `Shingles: ${c.usd(a.upfrontLow)}` },
+        avg: { label: 'Average', value: c.usd(s.upfrontAvg), note: `Shingles: ${c.usd(a.upfrontAvg)}` },
+        high: { label: 'High', value: c.usd(s.upfrontHigh), note: `Shingles: ${c.usd(a.upfrontHigh)}` },
+      },
+      compare: {
+        heading: `${horizon}-year side-by-side breakdown`,
+        headers: ['Cost factor', steel.label, shingle.label],
+        rows: [
+          { label: 'Upfront installed cost', colA: c.usd(s.upfrontAvg), colB: c.usd(a.upfrontAvg) },
+          { label: 'Expected lifespan', colA: `${steel.life} yrs`, colB: `${shingle.life} yrs` },
+          { label: `Replacements (${horizon} yrs)`, colA: String(s.replacements), colB: String(a.replacements) },
+          { label: 'Replacement spend', colA: c.usd(s.repSum), colB: c.usd(a.repSum) },
+          { label: `Maintenance (${horizon} yrs)`, colA: c.usd(s.maint), colB: c.usd(a.maint) },
+          { label: `Total ${horizon}-yr cost`, colA: c.usd(s.total), colB: c.usd(a.total), highlight: true },
+          { label: 'Avg. cost per year', colA: c.usd(s.perYear), colB: c.usd(a.perYear) },
+        ],
+        verdict:
+          Math.abs(diff) < 50
+            ? `${steel.label} and ${shingle.label} cost virtually the same over ${horizon} years.`
+            : `${winner} saves ${c.usd(Math.abs(diff))} over ${horizon} years.`,
+      },
+    };
+  });
+</script>

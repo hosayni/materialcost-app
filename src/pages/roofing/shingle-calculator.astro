@@ -1,0 +1,114 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('roofing', 'shingle-calculator');
+
+const pitches = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12].map((p) => ({
+  value: p,
+  label: `${p}/12 (${((Math.atan(p / 12) * 180) / Math.PI).toFixed(1)}°)`,
+}));
+
+const faqs: Faq[] = [
+  {
+    q: 'How many bundles of shingles are in a square?',
+    a: 'Most 3-tab and architectural asphalt shingles are packaged 3 bundles per square, and one square covers 100 square feet of roof. Some heavy designer shingles use 4 or 5 bundles per square — check the wrapper.',
+  },
+  {
+    q: 'How do I find my roof pitch?',
+    a: 'Pitch is the vertical rise per 12 inches of horizontal run. Place a level horizontally against a rafter or the roof surface, measure 12 inches along it, then measure straight up to the roof. A 6-inch rise means a 6/12 pitch.',
+  },
+  {
+    q: 'How much waste should I add for shingles?',
+    a: 'Use about 10% for a simple gable roof, 12–15% for hip roofs, and 15–20% for roofs with many valleys, dormers or skylights. Waste covers cutting at edges, starter rows and ridge caps.',
+  },
+  {
+    q: 'Does this include the ridge cap and starter strip?',
+    a: 'The waste allowance roughly covers starter and ridge shingles on simple roofs. For long ridges or hip roofs, buy dedicated ridge-cap bundles: one bundle typically covers 20–33 linear feet.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="House length" unit="ft" value={40} />
+  <Field name="width" label="House width" unit="ft" value={30} />
+  <Field name="overhang" label="Eave overhang" unit="in" value={12} />
+  <SelectField name="pitch" label="Roof pitch" options={pitches} selected={6} />
+  <SelectField
+    name="waste"
+    label="Waste allowance"
+    options={[
+      { value: 10, label: '10% (gable)' },
+      { value: 15, label: '15% (hip)' },
+      { value: 20, label: '20% (complex)' },
+    ]}
+    selected={10}
+  />
+  <Field name="bundlePrice" label="Price per bundle" money value={38} />
+  <Field name="rollPrice" label="Underlayment per roll" money value={95} hint="Synthetic, ~10 squares/roll" />
+
+  <Fragment slot="content">
+    <h2>How the roof shingle calculator works</h2>
+    <p>
+      The calculator starts with your home's footprint, adds the overhang on every side, and multiplies by a pitch factor to convert
+      flat ground area into true sloped roof area. That area is divided into <strong>squares</strong> (100 sq ft each), a waste
+      allowance is added, and the result is rounded up to whole bundles.
+    </p>
+    <h3>Formula</h3>
+    <ol>
+      <li><code>Footprint = (length + 2 × overhang) × (width + 2 × overhang)</code></li>
+      <li><code>Pitch factor = √(1 + (rise ÷ 12)²)</code></li>
+      <li><code>Roof area = footprint × pitch factor</code></li>
+      <li><code>Squares = roof area ÷ 100 × (1 + waste %)</code></li>
+      <li><code>Bundles = ⌈squares × 3⌉</code></li>
+    </ol>
+    <h3>Common pitch factors</h3>
+    <table>
+      <thead><tr><th>Pitch</th><th>Multiplier</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>4/12</td><td>1.054</td><td>Ranch homes, low slope</td></tr>
+        <tr><td>6/12</td><td>1.118</td><td>Most common residential</td></tr>
+        <tr><td>8/12</td><td>1.202</td><td>Colonial, two-storey</td></tr>
+        <tr><td>12/12</td><td>1.414</td><td>Steep, Tudor / A-frame</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Material cost shown covers shingles and synthetic underlayment only. A complete re-roof also includes drip edge, ice-and-water
+      shield, flashing, vents, nails, tear-off and disposal plus labor — which is why comparing local contractor quotes is the best way
+      to confirm a final price.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const oh = c.num('overhang') / 12;
+    const pitch = c.num('pitch');
+    const waste = c.num('waste') / 100;
+    if (!(L > 0 && W > 0 && oh >= 0)) return null;
+
+    const footprint = (L + 2 * oh) * (W + 2 * oh);
+    const factor = Math.sqrt(1 + (pitch / 12) ** 2);
+    const roofArea = footprint * factor;
+    const squares = (roofArea / 100) * (1 + waste);
+    const bundles = Math.ceil(squares * 3);
+    const rolls = Math.ceil(squares / 10);
+    const shingleCost = bundles * (c.num('bundlePrice') || 0);
+    const rollCost = rolls * (c.num('rollPrice') || 0);
+
+    return [
+      { label: 'Shingle bundles', value: c.int(bundles), primary: true },
+      { label: 'Roofing squares', value: c.fmt(squares, 1), primary: true, note: 'incl. waste' },
+      { label: 'Roof area', value: c.qty(roofArea, 'sqft', 0), note: `pitch × ${factor.toFixed(3)}` },
+      { label: 'Underlayment rolls', value: c.int(rolls) },
+      { label: 'Shingles', value: c.money(shingleCost) },
+      { label: 'Underlayment', value: c.money(rollCost) },
+      { label: 'Estimated material cost', value: c.money(shingleCost + rollCost), total: true },
+    ];
+  });
+</script>

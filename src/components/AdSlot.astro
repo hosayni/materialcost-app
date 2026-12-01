@@ -1,0 +1,47 @@
+---
+/**
+ * CLS-safe ad slot. Height is reserved up-front (min-height) so the page
+ * never shifts when the ad fills. Renders a real AdSense unit when enabled,
+ * otherwise a labelled placeholder (or nothing).
+ */
+import { ADSENSE } from '../config/site';
+
+type Format = 'leaderboard' | 'rectangle' | 'in-article';
+interface Props {
+  slot?: string;
+  format?: Format;
+  class?: string;
+}
+const { slot = '', format = 'rectangle', class: className = '' } = Astro.props;
+
+const sizes: Record<Format, string> = {
+  // mobile min-height / desktop min-height
+  leaderboard: 'min-h-[100px] md:min-h-[90px]',
+  rectangle: 'min-h-[280px] md:min-h-[250px]',
+  'in-article': 'min-h-[280px] md:min-h-[200px]',
+};
+
+const live = ADSENSE.enabled && ADSENSE.client && slot;
+const show = live || ADSENSE.showPlaceholders;
+---
+{show && (
+  <aside class:list={['my-8', className]} aria-label="Advertisement">
+    <p class="mb-1 text-center text-[10px] font-medium tracking-widest text-slate-400 uppercase">Advertisement</p>
+    <div class:list={['flex w-full items-center justify-center overflow-hidden', sizes[format], !live && 'rounded-lg border border-dashed border-slate-200 bg-slate-100/60']}>
+      {live ? (
+        <ins
+          class="adsbygoogle block w-full"
+          style="display:block"
+          data-ad-client={ADSENSE.client}
+          data-ad-slot={slot}
+          data-ad-format={format === 'in-article' ? 'fluid' : 'auto'}
+          data-ad-layout={format === 'in-article' ? 'in-article' : undefined}
+          data-full-width-responsive="true"
+        />
+      ) : (
+        <span class="text-xs text-slate-400">Ad space</span>
+      )}
+    </div>
+    {live && <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>}
+  </aside>
+)}

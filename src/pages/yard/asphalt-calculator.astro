@@ -1,0 +1,154 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('yard', 'asphalt-calculator');
+
+const baseOpts = [
+  { value: 'overlay', label: 'Resurface / Overlay ($0 base)' },
+  { value: 'standard', label: 'New 6" Gravel Base (+$2.25/sq ft)' },
+  { value: 'heavy', label: 'Old Tear-Out + Base (+$4.50/sq ft)' },
+];
+
+const wastes = [
+  { value: 5, label: '5% (straight driveway)' },
+  { value: 10, label: '10% (curved / apron)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many tons of asphalt do I need for a driveway?',
+    a: 'Multiply driveway area (sq ft) by compacted thickness in feet (inches ÷ 12), multiply by 145 lb per cubic foot, and divide by 2,000. A standard 40×12 ft (480 sq ft) driveway at 3 inches compacted needs about 9.14 tons including 5% waste.',
+  },
+  {
+    q: 'How much does an asphalt driveway cost in 2026?',
+    a: 'In 2026, hot-mix asphalt paving averages $5 to $11 per square foot installed depending on site prep. Paving a 40×12 ft driveway over a new 6-inch crushed gravel base averages $3,710 ($2,548 low to $5,227 high).',
+  },
+  {
+    q: 'How thick should a residential asphalt driveway be?',
+    a: 'Passenger car driveways need 2.5 to 3 inches of compacted hot-mix asphalt over 6 to 8 inches of compacted crushed stone base. Heavy RVs, boats, or work trucks should step up to 4 inches of asphalt.',
+  },
+  {
+    q: 'Is it cheaper to resurface an asphalt driveway than replace it?',
+    a: 'Yes. Applying a 1.5- to 2-inch asphalt overlay over sound, well-drained existing blacktop skips excavation and stone base prep, cutting project cost by roughly 35% to 45%.',
+  },
+  {
+    q: 'How long should I wait before driving on new asphalt?',
+    a: 'Wait at least 48 to 72 hours before parking passenger cars on freshly compacted asphalt, and avoid turning wheels while stationary or parking heavy trailers during the first 14 hot summer days while the binder cures.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Driveway length" unit="ft" value={40} step={2} />
+  <Field name="width" label="Driveway width" unit="ft" value={12} step={1} />
+  <Field name="thickness" label="Thickness" unit="in" value={3} step={0.5} min={1.5} max={8} />
+  <SelectField name="basePrep" label="Base prep & tear-out" options={baseOpts} selected="standard" class="col-span-2 sm:col-span-2" />
+  <SelectField name="waste" label="Compaction / waste" options={wastes} selected={5} />
+
+  <Fragment slot="content">
+    <h2>How the asphalt calculator estimates tonnage and driveway cost</h2>
+    <p>
+      Asphalt plants sell hot-mix blacktop by the short ton (2,000 lb), while paving contractors quote residential driveways per square
+      foot based on compacted thickness and sub-base preparation. Hot-mix asphalt compacts roughly 20% to 25% under a vibratory roller,
+      reaching a standard compacted density of <strong>145 lb per cubic foot</strong>.
+    </p>
+
+    <h3>Asphalt tonnage &amp; driveway cost formula</h3>
+    <ol>
+      <li><code>Driveway area = length × width</code></li>
+      <li><code>Compacted volume (cu ft) = area × (thickness in inches ÷ 12) × (1 + waste %)</code></li>
+      <li><code>Asphalt tons = (volume cu ft × 145 lb) ÷ 2,000</code> (about 1.0 ton per 55 sq ft at 3 in)</li>
+      <li><code>Installed total = (tons × hot-mix $/ton) + (area × paving labor) + (area × base prep)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (40×12 ft driveway, 3 in thick, new 6" gravel base, 5% waste)</h3>
+    <ul>
+      <li><strong>Driveway area &amp; volume:</strong> 40 × 12 = <strong>480 sq ft</strong> → 480 × 0.25 × 1.05 = <strong>126 cu ft</strong>.</li>
+      <li><strong>Hot-mix asphalt needed:</strong> (126 × 145) ÷ 2,000 = <strong>9.14 tons</strong> ($868 low · $1,142 avg · $1,507 high).</li>
+      <li><strong>Paving &amp; rolling labor ($2.00–$4.50/sq ft):</strong> $960 low · $1,488 average · $2,160 high.</li>
+      <li><strong>6" crushed gravel base prep ($1.50–$3.25/sq ft):</strong> $720 low · $1,080 average · $1,560 high.</li>
+      <li><strong>Total 2026 installed cost:</strong> <strong>$2,548 low</strong> · <strong>$3,710 average</strong> ($7.73/sq ft) · <strong>$5,227 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US asphalt driveway cost breakdown by scope</h3>
+    <table>
+      <thead>
+        <tr><th>Project scope</th><th>2026 installed / sq ft</th><th>Typical 480 sq ft total</th><th>When recommended</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2"–3" Overlay / Resurface</td><td>$3.50–$7.00</td><td>$1,800–$3,600</td><td>Existing base is solid, no drainage ruts</td></tr>
+        <tr><td>3" New Gravel Base + Paving</td><td>$5.30–$10.90</td><td>$2,548–$5,227</td><td>New gravel-to-asphalt conversion</td></tr>
+        <tr><td>Old Tear-Out + Base + 3" Paving</td><td>$7.50–$14.00</td><td>$3,600–$6,750</td><td>Heaved, alligator-cracked old slab</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Key factors behind your 2026 asphalt driveway estimate</h3>
+    <p>
+      Asphalt plant haul distance, tight cul-de-sac access, and curb edging or apron drainage culverts move bids toward the high end.
+      Small residential jobs under 500 sq ft also carry fixed crew mobilization minimums for pavers, skid steers, and vibratory rollers,
+      while wide straight driveways over 1,000 sq ft often unlock lower per-square-foot pricing.
+    </p>
+    <p>
+      In freeze-thaw northern states, spending upfront on a 6- to 8-inch compacted #57 or crusher-run stone base prevents frost heaving
+      and alligator cracking far better than laying thicker blacktop over soft clay. Ask contractors to confirm compacted thickness after
+      rolling, not loose screed depth, and apply coal-tar or asphalt-emulsion sealer 6 to 12 months after paving once surface oils
+      oxidize so winter snowmelt never penetrates pores. Comparing blacktop
+      against a poured slab or crushed stone? Estimate aggregate with our <a href="/yard/gravel-calculator/">Gravel Calculator</a>, price
+      concrete pads using our <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a> or
+      <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard Calculator</a>, or browse all
+      <a href="/yard/">Yard &amp; Landscaping Calculators</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const ASPHALT_TON: Tier = [95, 125, 165];
+  const PAVE_LABOR: Tier = [2.0, 3.1, 4.5];
+  const BASE_PREP: Record<string, Tier> = {
+    overlay: [0, 0, 0],
+    standard: [1.5, 2.25, 3.25],
+    heavy: [3.0, 4.5, 6.5],
+  };
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const T = c.num('thickness');
+    const waste = c.num('waste') / 100;
+    const prep = BASE_PREP[c.str('basePrep')];
+    if (!(L > 0 && W > 0 && T > 0 && prep)) return null;
+
+    const area = L * W;
+    const cuft = area * (T / 12) * (1 + waste);
+    const tons = (cuft * 145) / 2000;
+    const tFactor = T / 3;
+
+    const mat: Tier = [tons * ASPHALT_TON[0], tons * ASPHALT_TON[1], tons * ASPHALT_TON[2]];
+    const lab: Tier = [area * PAVE_LABOR[0] * tFactor, area * PAVE_LABOR[1] * tFactor, area * PAVE_LABOR[2] * tFactor];
+    const baseCost: Tier = [area * prep[0], area * prep[1], area * prep[2]];
+    const tot: Tier = [mat[0] + lab[0] + baseCost[0], mat[1] + lab[1] + baseCost[1], mat[2] + lab[2] + baseCost[2]];
+
+    return {
+      rows: [
+        { label: 'Asphalt needed', value: c.qty(tons, 'ton', 2), primary: true, note: `incl. ${Math.round(waste * 100)}% waste` },
+        { label: 'Driveway area', value: c.qty(area, 'sqft', 0), primary: true },
+        { label: 'Avg. installed cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Hot-mix asphalt (range)', value: `${c.usd(mat[0])} – ${c.usd(mat[2])}` },
+        { label: 'Paving & compaction labor', value: `${c.usd(lab[0])} – ${c.usd(lab[2])}` },
+        { label: 'Base prep & tear-out', value: baseCost[1] > 0 ? `${c.usd(baseCost[0])} – ${c.usd(baseCost[2])}` : `${c.usd(0)} (overlay)` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: '2026 US asphalt driveway cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Near plant / easy access' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Small lot / metro rate' },
+      },
+    };
+  });
+</script>

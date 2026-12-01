@@ -1,0 +1,186 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('paint-drywall', 'cost-to-paint-1500-sq-ft');
+
+const coatsOpts = [
+  { value: 1, label: '1 coat (refresh)' },
+  { value: 2, label: '2 coats (standard)' },
+];
+
+const qualities = [
+  { value: 'budget', label: 'Budget ($32/gal)' },
+  { value: 'mid', label: 'Mid-Grade ($48/gal)' },
+  { value: 'premium', label: 'Premium ($68/gal)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does it cost to paint a 1,500 sq ft house interior in 2026?',
+    a: 'Hiring professional painters for a 1,500 sq ft home (walls, ceilings, and trim with two wall coats) averages $5,850 in 2026 ($3,900 low to $8,400 high). Doing the work yourself costs roughly $1,680 in mid-grade paint and supplies.',
+  },
+  {
+    q: 'How many gallons of paint do I need for a 1,500 sq ft house?',
+    a: 'A typical 1,500 sq ft home has about 3,750 sq ft of paintable wall surface. Two wall coats at 350 sq ft per gallon take 22 gallons, plus roughly 5 gallons for ceilings and 3 gallons for trim and doors (30 gallons total).',
+  },
+  {
+    q: 'What makes professional interior painting quotes vary so much?',
+    a: 'Wall prep (patching nail pops, caulking baseboards, sanding), tall 10–14 ft foyers, dark-to-light color changes needing primer, and occupied vs. empty rooms account for most of the swing between $2.60 and $5.60 per floor sq ft.',
+  },
+  {
+    q: 'Are ceilings and trim included in standard painter bids?',
+    a: 'Many painters quote walls only first and price flat-white ceilings ($0.45–$1.05/sq ft) and semi-gloss baseboards, casing, and doors ($0.55–$1.25/sq ft) as separate line items. Always confirm scope in writing.',
+  },
+  {
+    q: 'Is premium $68/gallon paint worth it for a whole house?',
+    a: 'Mid-grade ($45–$55/gal) or premium ($65–$85/gal) paints offer higher solids and washability, often covering in two true coats where budget paint needs three—making mid-grade the sweet spot for cost and labor.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="sqft" label="Home floor area" unit="sqft" value={1500} step={50} />
+  <SelectField name="coats" label="Wall coats" options={coatsOpts} selected={2} />
+  <SelectField name="quality" label="Paint quality" options={qualities} selected="mid" />
+  <CheckboxField name="ceilings" label="Include ceilings" checked class="self-end" />
+  <CheckboxField name="trim" label="Include trim & doors" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>2026 cost to paint a 1,500 sq ft house interior</h2>
+    <p>
+      Professional painters rarely measure every closet wall on an initial walkthrough—instead, they estimate paintable wall surface from
+      your home's floor area. For an average 8- to 9-foot-ceiling layout, net wall area (after subtracting windows, doors, and cabinets)
+      typically equals <strong>2.5× your living square footage</strong>, or <strong>3,750 sq ft</strong> in a 1,500 sq ft home.
+    </p>
+
+    <h3>Whole-house interior painting formula</h3>
+    <ol>
+      <li><code>Paintable wall area = floor sq ft × 2.5</code> (use our room tool if ceilings exceed 10 ft)</li>
+      <li><code>Wall gallons = ⌈(wall area × coats) ÷ 350⌉</code> (+ ceilings ⌈sq ft ÷ 350⌉ + trim ⌈sq ft ÷ 650⌉)</li>
+      <li><code>DIY cost = (total gallons × paint $/gal) + rollers, tape &amp; drop cloths</code></li>
+      <li><code>Pro cost = floor sq ft × (walls + ceilings + trim rate) × quality multiplier</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (1,500 sq ft, 2 coats, Mid-Grade, ceilings &amp; trim)</h3>
+    <ul>
+      <li><strong>Paint needed:</strong> 22 gal wall paint + 5 gal ceiling flat + 3 gal trim semi-gloss = <strong>30 gallons</strong>.</li>
+      <li><strong>DIY total:</strong> 30 gal × $48/gal ($1,440) + $240 supplies = <strong>$1,680 average</strong> ($1,325–$2,095 range).</li>
+      <li><strong>Pro walls only:</strong> $2,400 low · <strong>$3,525 avg</strong> · $4,950 high.</li>
+      <li><strong>Pro with ceilings ($1,050 avg) &amp; trim ($1,275 avg):</strong> <strong>$3,900 low</strong> · <strong>$5,850 avg</strong> · <strong>$8,400 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US interior painting cost factors (per floor sq ft)</h3>
+    <table>
+      <thead>
+        <tr><th>Scope</th><th>DIY paint &amp; supplies</th><th>Pro installed / floor sq ft</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Walls only (2 coats)</td><td>$0.75–$1.20</td><td>$1.60–$3.30</td><td>Drop to 1 coat (~28% less) for same color</td></tr>
+        <tr><td>Ceilings (1 coat flat)</td><td>$0.12–$0.22</td><td>$0.45–$1.05</td><td>Popcorn or vaulted ceilings add 30%+</td></tr>
+        <tr><td>Trim, baseboards &amp; doors</td><td>$0.10–$0.20</td><td>$0.55–$1.25</td><td>High labor due to sanding &amp; cut-in</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What drives whole-house painting bids higher or lower</h3>
+    <p>
+      An empty house between owners or before move-in typically trims 10% to 15% off contractor bids because crews can spray ceilings and
+      roll walls rapidly without masking sofas, beds, and bookcases. On the flip side, textured popcorn ceiling scraping, heavy drywall
+      patching, dark-to-white color shifts requiring stain-blocking primer, and two-story foyers needing extension ladders push quotes
+      toward the high tier.
+    </p>
+    <p>
+      When comparing local painter estimates, verify the exact paint line (such as Sherwin-Williams SuperPaint or Benjamin Moore Regal
+      Select), number of coats, and whether closet interiors and interior doors are included. Asking for separate line pricing on accent
+      walls, vaulted stairwells, and drywall repair avoids surprise change orders midway through the project. Keeping one labeled quart of
+      leftover wall and trim paint for touch-ups also extends how long a fresh interior repaint stays showroom clean. Want exact measurements for one room at a
+      time? Use our <a href="/paint-drywall/paint-calculator/">Paint Calculator</a>, calculate sheetrock for a remodel with the
+      <a href="/paint-drywall/drywall-calculator/">Drywall Calculator</a>, or budget whole-project updates using our
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a> and
+      <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const QUALITIES: Record<string, { label: string; gal: Tier; proMult: number }> = {
+    budget: { label: 'Budget', gal: [26, 32, 40], proMult: 0.85 },
+    mid: { label: 'Mid-Grade', gal: [38, 48, 60], proMult: 1.0 },
+    premium: { label: 'Premium', gal: [55, 68, 85], proMult: 1.22 },
+  };
+  const WALL_PRO: Tier = [1.6, 2.35, 3.3];
+  const CEIL_PRO: Tier = [0.45, 0.7, 1.05];
+  const TRIM_PRO: Tier = [0.55, 0.85, 1.25];
+
+  initCalculator((c) => {
+    const sqft = c.num('sqft');
+    const coats = c.num('coats');
+    const q = QUALITIES[c.str('quality')];
+    const ceil = c.bool('ceilings');
+    const trim = c.bool('trim');
+    if (!(sqft > 0 && coats > 0 && q)) return null;
+
+    const wallArea = sqft * 2.5;
+    const wallGal = Math.ceil((wallArea * coats) / 350 - 1e-9);
+    const ceilGal = ceil ? Math.ceil(sqft / 350 - 1e-9) : 0;
+    const trimGal = trim ? Math.ceil(sqft / 650 - 1e-9) : 0;
+    const totGal = wallGal + ceilGal + trimGal;
+
+    const supplies: Tier = [140 + sqft * 0.03, 180 + sqft * 0.04, 220 + sqft * 0.05];
+    const diy: Tier = [
+      totGal * q.gal[0] + supplies[0],
+      totGal * q.gal[1] + supplies[1],
+      totGal * q.gal[2] + supplies[2],
+    ];
+
+    const coatMult = coats === 1 ? 0.72 : 1.0;
+    const proWalls: Tier = [
+      sqft * WALL_PRO[0] * coatMult * q.proMult,
+      sqft * WALL_PRO[1] * coatMult * q.proMult,
+      sqft * WALL_PRO[2] * coatMult * q.proMult,
+    ];
+    const proCeil: Tier = ceil ? [sqft * CEIL_PRO[0], sqft * CEIL_PRO[1], sqft * CEIL_PRO[2]] : [0, 0, 0];
+    const proTrim: Tier = trim ? [sqft * TRIM_PRO[0], sqft * TRIM_PRO[1], sqft * TRIM_PRO[2]] : [0, 0, 0];
+    const pro: Tier = [
+      proWalls[0] + proCeil[0] + proTrim[0],
+      proWalls[1] + proCeil[1] + proTrim[1],
+      proWalls[2] + proCeil[2] + proTrim[2],
+    ];
+
+    const savings = pro[1] - diy[1];
+
+    return {
+      rows: [
+        { label: 'Pro estimate (avg)', value: c.usd(pro[1]), primary: true, note: `${c.usd(pro[1] / c.conv(sqft, 'sqft'))}/${c.unit('sqft')}` },
+        { label: 'DIY estimate (avg)', value: c.usd(diy[1]), primary: true, note: 'paint + supplies' },
+        { label: 'Paint needed', value: c.qty(totGal, 'gal', 0), primary: true, note: `${coats} wall coat${coats > 1 ? 's' : ''}` },
+        { label: 'Est. wall area (2.5× floor)', value: c.qty(wallArea, 'sqft', 0) },
+        { label: 'Gallons breakdown', value: `${wallGal} wall${ceil ? ` · ${ceilGal} ceiling` : ''}${trim ? ` · ${trimGal} trim` : ''}` },
+      ],
+      tiers: {
+        heading: '2026 US professional interior paint quote',
+        low: { label: 'Low', value: c.usd(pro[0]), note: 'Empty / minimal prep' },
+        avg: { label: 'Average', value: c.usd(pro[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(pro[2]), note: 'High walls / heavy prep' },
+      },
+      compare: {
+        heading: 'DIY vs. Pro interior paint breakdown',
+        headers: ['Cost item', 'DIY', 'Pro painter'],
+        rows: [
+          { label: `Paint (${totGal} gal ${q.label})`, colA: c.usd(totGal * q.gal[1]), colB: 'Included' },
+          { label: 'Supplies (rollers, tape, drops)', colA: c.usd(supplies[1]), colB: 'Included' },
+          { label: `Walls labor & materials (${coats} coat${coats > 1 ? 's' : ''})`, colA: c.usd(0), colB: c.usd(proWalls[1]) },
+          ...(ceil ? [{ label: 'Ceilings', colA: c.usd(0), colB: c.usd(proCeil[1]) }] : []),
+          ...(trim ? [{ label: 'Trim, baseboards & doors', colA: c.usd(0), colB: c.usd(proTrim[1]) }] : []),
+          { label: 'Total average cost', colA: c.usd(diy[1]), colB: c.usd(pro[1]), highlight: true },
+        ],
+        verdict: `DIY saves about ${c.usd(savings)} compared with hiring a pro crew (avg).`,
+      },
+    };
+  });
+</script>

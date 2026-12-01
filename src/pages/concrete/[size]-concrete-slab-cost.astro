@@ -1,0 +1,236 @@
+---
+import type { GetStaticPaths } from 'astro';
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { CONCRETE_SIZES, slabSizeUrl, type ConcreteSize } from '../../data/concreteSizes';
+import type { Tool } from '../../data/tools';
+
+export const getStaticPaths = (() =>
+  CONCRETE_SIZES.map((s) => ({ params: { size: s.slug }, props: { spec: s } }))) satisfies GetStaticPaths;
+
+interface Props {
+  spec: ConcreteSize;
+}
+
+const { spec } = Astro.props;
+const area = spec.length * spec.width;
+
+const tool: Tool = {
+  slug: `${spec.slug}-concrete-slab-cost`,
+  pillar: 'concrete',
+  name: `${spec.label} Concrete Slab Cost Calculator`,
+  title: `${spec.label} Concrete Slab Cost (2026) — Yards, Bags & Pour Estimate`,
+  description: `Free 2026 ${spec.label} concrete slab cost calculator (${area} sq ft). Compare 4-inch and 6-inch cubic yards, 80 lb bags, and Low, Average, and High US installed costs.`,
+  summary: `Estimate cubic yards, 80 lb bags, and 2026 US 4-inch vs. 6-inch installed cost for a ${spec.label} slab.`,
+  cta: 'both',
+};
+
+function calcStats(thickness: 4 | 6) {
+  const exactCuFt = area * (thickness / 12);
+  const billCuFt = exactCuFt * 1.1;
+  const yd = billCuFt / 27;
+  const bags = Math.ceil(billCuFt / 0.6 - 1e-9);
+  const sl = yd < 5 ? [125, 175, 250] : [0, 0, 0];
+  const mix = [yd * 145 + sl[0] + 40, yd * 172 + sl[1] + 75, yd * 205 + sl[2] + 95];
+  const prep = [area * 1.25, area * 2.0, area * 3.0];
+  const labor = [area * 2.75, area * 4.0, area * 5.75];
+  const tot = [mix[0] + prep[0] + labor[0], mix[1] + prep[1] + labor[1], mix[2] + prep[2] + labor[2]];
+  return { yd, bags, tot };
+}
+
+const s4 = calcStats(4);
+const s6 = calcStats(6);
+const rec = spec.recommendedThickness === 6 ? s6 : s4;
+const fmtMoney = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+
+const siblings = CONCRETE_SIZES.filter((s) => s.slug !== spec.slug);
+
+const faqs: Faq[] = [
+  ...spec.extraFaqs,
+  {
+    q: `What is included in a 2026 installed ${spec.label} concrete slab estimate?`,
+    a: 'Our installed estimate covers 3,500 PSI ready-mix concrete (with 10% waste and any short-load fee), compacted gravel base and lumber forming, and professional placing and broom finishing labor.',
+  },
+  {
+    q: `How much extra cost does rebar or stamped concrete add to a ${spec.label} slab?`,
+    a: 'Welded wire mesh adds roughly $0.65/sq ft and #4 rebar grid adds about $1.40/sq ft. Upgrading from a broom finish to stamped and colored concrete typically adds $5.50/sq ft.',
+  },
+  {
+    q: 'Do I need a building permit for a concrete slab?',
+    a: `Simple detached patios under local size limits often avoid permits, while ${spec.label} garage, workshop, or structural slabs almost always require footing inspection and setback approval.`,
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <fieldset class="col-span-2 sm:col-span-3 inline-flex w-fit rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-sm font-medium">
+    <legend class="sr-only">Slab thickness</legend>
+    <label class="cursor-pointer">
+      <input type="radio" name="thickness" value="4" class="peer sr-only" checked={spec.recommendedThickness === 4} />
+      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">4 in (Standard)</span>
+    </label>
+    <label class="cursor-pointer">
+      <input type="radio" name="thickness" value="6" class="peer sr-only" checked={spec.recommendedThickness === 6} />
+      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">6 in (Heavy Duty)</span>
+    </label>
+  </fieldset>
+
+  <Field name="length" label="Slab length" unit="ft" value={spec.length} />
+  <Field name="width" label="Slab width" unit="ft" value={spec.width} />
+  <SelectField
+    name="waste"
+    label="Waste factor"
+    options={[
+      { value: 5, label: '5%' },
+      { value: 10, label: '10% (typical)' },
+      { value: 15, label: '15%' },
+    ]}
+    selected={10}
+  />
+  <SelectField
+    name="finish"
+    label="Surface finish"
+    options={[
+      { value: '0', label: 'Broom finish' },
+      { value: '0.75', label: 'Smooth trowel (+$0.75)' },
+      { value: '5.5', label: 'Stamped (+$5.50)' },
+    ]}
+    selected="0"
+  />
+  <SelectField
+    name="reinforcement"
+    label="Reinforcement"
+    options={[
+      { value: '0', label: 'None / fiber' },
+      { value: '0.65', label: 'Wire mesh (+$0.65)' },
+      { value: '1.4', label: '#4 Rebar (+$1.40)' },
+    ]}
+    selected="0"
+  />
+  <CheckboxField name="includePrep" label="Include gravel base & forming" checked class="col-span-2 sm:col-span-1 self-end" />
+
+  <Fragment slot="content">
+    <h2>2026 {spec.label} concrete slab cost &amp; material guide</h2>
+    <p>
+      A <strong>{spec.label} concrete slab</strong> covers <strong>{area.toLocaleString('en-US')} square feet</strong> and is most often
+      poured for {spec.useCase}. Because doubling slab depth from 4 inches to 6 inches increases concrete volume by 50%, switching
+      between standard and heavy-duty thickness above lets you weigh strength against your budget immediately.
+    </p>
+    <p>{spec.deliveryNote}</p>
+
+    <h3>Exact {spec.label} slab calculation formula</h3>
+    <ol>
+      <li><code>Area = {spec.length} × {spec.width} = {area.toLocaleString('en-US')} sq ft</code></li>
+      <li><code>Volume (cu yd) = area × (thickness ÷ 12) ÷ 27 × (1 + waste %)</code></li>
+      <li><code>80 lb bags = ⌈volume (cu ft) ÷ 0.60⌉</code> (0.60 cu ft yield per 80 lb bag)</li>
+      <li><code>Installed cost = delivered ready-mix + gravel base/forming + pour &amp; finish labor + add-ons</code></li>
+    </ol>
+
+    <h3>Worked 2026 example ({spec.label} at {spec.recommendedThickness} in, broom finish, 10% waste)</h3>
+    <ul>
+      <li><strong>4-inch pour:</strong> <strong>{s4.yd.toFixed(2)} cu yd</strong> (or <strong>{s4.bags}</strong> eighty-pound bags) · {fmtMoney(s4.tot[0])} low · <strong>{fmtMoney(s4.tot[1])} avg</strong> · {fmtMoney(s4.tot[2])} high.</li>
+      <li><strong>6-inch pour:</strong> <strong>{s6.yd.toFixed(2)} cu yd</strong> (or <strong>{s6.bags}</strong> eighty-pound bags) · {fmtMoney(s6.tot[0])} low · <strong>{fmtMoney(s6.tot[1])} avg</strong> · {fmtMoney(s6.tot[2])} high.</li>
+      <li><strong>Recommended baseline ({spec.recommendedThickness} in):</strong> budget roughly <strong>{fmtMoney(rec.tot[1])}</strong> ({fmtMoney(rec.tot[1] / area)}/sq ft) before rebar or stamped upgrades.</li>
+    </ul>
+
+    <h3>4-inch vs. 6-inch {spec.label} slab comparison</h3>
+    <table>
+      <thead>
+        <tr><th>Spec</th><th>4-inch standard</th><th>6-inch heavy duty</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Concrete needed (10% waste)</td><td>{s4.yd.toFixed(2)} cu yd</td><td>{s6.yd.toFixed(2)} cu yd</td></tr>
+        <tr><td>80 lb premix bags</td><td>{s4.bags} bags</td><td>{s6.bags} bags</td></tr>
+        <tr><td>2026 US installed range</td><td>{fmtMoney(s4.tot[0])}–{fmtMoney(s4.tot[2])}</td><td>{fmtMoney(s6.tot[0])}–{fmtMoney(s6.tot[2])}</td></tr>
+        <tr><td>Best suited for</td><td>Patios, light sheds, foot traffic</td><td>Vehicles, garages, workshops, RVs</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Site prep, drainage &amp; reinforcement notes</h3>
+    <p>{spec.sitePrepNote} {spec.reinforcementNote}</p>
+    <p>
+      Regional contractor labor, soil excavation depth, and concrete pump distance account for most of the swing between Low and High bids.
+      Before booking a crew, ask whether compacted gravel base, perimeter expansion felt where the slab meets an existing foundation, and
+      curing sealer are included in the written scope. Getting two or three itemized bids from local concrete finishers helps verify both
+      mix PSI and reinforcement spacing before work begins.
+    </p>
+    <p>
+      Comparing other pad sizes? Jump to{' '}
+      {siblings.map((s, idx) => (
+        <>
+          <a href={slabSizeUrl(s.slug)}>{s.label}</a>
+          {idx < siblings.length - 1 ? ', ' : '.'}
+        </>
+      ))}{' '}
+      You can also enter custom dimensions in our <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>, check local truck rates
+      in the <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard Calculator</a>, price masonry walls with our
+      <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a>, or budget perimeter fencing with our
+      <a href="/fence/fence-calculator/">Fence Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const READY_MIX: Tier = [145, 172, 205];
+  const SHORT_LOAD: Tier = [125, 175, 250];
+  const ENV_FEE: Tier = [40, 75, 95];
+  const PREP: Tier = [1.25, 2.0, 3.0];
+  const LABOR: Tier = [2.75, 4.0, 5.75];
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const thickIn = c.num('thickness');
+    const waste = c.num('waste') / 100;
+    const finishAdd = c.num('finish') || 0;
+    const rebarAdd = c.num('reinforcement') || 0;
+    const includePrep = c.bool('includePrep');
+    if (!(L > 0 && W > 0 && thickIn > 0)) return null;
+
+    const area = L * W;
+    const cuft = area * (thickIn / 12) * (1 + waste);
+    const yd3 = cuft / 27;
+    const bags = Math.ceil(cuft / 0.6 - 1e-9);
+    const diyBagsCost = bags * 6.5;
+
+    const sl: Tier = yd3 < 5 ? SHORT_LOAD : [0, 0, 0];
+    const mix: Tier = [
+      yd3 * READY_MIX[0] + sl[0] + ENV_FEE[0],
+      yd3 * READY_MIX[1] + sl[1] + ENV_FEE[1],
+      yd3 * READY_MIX[2] + sl[2] + ENV_FEE[2],
+    ];
+    const prep: Tier = includePrep ? [area * PREP[0], area * PREP[1], area * PREP[2]] : [0, 0, 0];
+    const labor: Tier = [area * LABOR[0], area * LABOR[1], area * LABOR[2]];
+    const addons = area * (finishAdd + rebarAdd);
+
+    const tot: Tier = [
+      mix[0] + prep[0] + labor[0] + addons,
+      mix[1] + prep[1] + labor[1] + addons,
+      mix[2] + prep[2] + labor[2] + addons,
+    ];
+
+    return {
+      rows: [
+        { label: 'Concrete needed', value: c.qty(yd3, 'yd3', 2), primary: true, note: `${thickIn} in · ${Math.round(waste * 100)}% waste` },
+        { label: '80 lb bags', value: c.int(bags), primary: true, note: `DIY ~${c.usd(diyBagsCost)}` },
+        { label: 'Avg. installed cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Slab area', value: c.qty(area, 'sqft', 0) },
+        { label: 'Delivered ready-mix (range)', value: `${c.usd(mix[0])} – ${c.usd(mix[2])}`, note: sl[1] > 0 ? 'incl. short-load' : undefined },
+        { label: 'Gravel base & forming', value: includePrep ? `${c.usd(prep[0])} – ${c.usd(prep[2])}` : `${c.usd(0)} (excluded)` },
+        { label: 'Pour & finish labor', value: `${c.usd(labor[0])} – ${c.usd(labor[2])}` },
+        ...(addons > 0 ? [{ label: 'Finish & reinforcement add-ons', value: c.usd(addons) }] : []),
+        { label: `Avg. installed per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: `2026 US ${thickIn}-inch installed slab cost`,
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Easy truck access' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Metro / pump access' },
+      },
+    };
+  });
+</script>

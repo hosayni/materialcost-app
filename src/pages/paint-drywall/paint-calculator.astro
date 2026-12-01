@@ -1,0 +1,110 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('paint-drywall', 'paint-calculator');
+
+const faqs: Faq[] = [
+  {
+    q: 'How much area does a gallon of paint cover?',
+    a: 'Most interior wall paints cover 350–400 square feet per gallon on smooth, primed surfaces — roughly 9–10 square meters per liter. Textured, porous or unprimed surfaces can cut coverage by a third.',
+  },
+  {
+    q: 'How many coats of paint do I need?',
+    a: 'Two coats is the standard recommendation for even color and durability. One coat may suffice when repainting the same color with a quality paint; dramatic color changes may need primer plus two coats.',
+  },
+  {
+    q: 'How much paint do I need for a 12×12 room?',
+    a: 'A 12×12 ft room with 8 ft walls, one door and two windows has about 333 sq ft of paintable wall. Two coats at 350 sq ft per gallon need about 1.9 gallons, so buy 2 gallons (or a gallon plus quarts).',
+  },
+  {
+    q: 'Should I include doors and windows?',
+    a: 'No — the calculator subtracts about 21 sq ft (2 m²) per standard door and 15 sq ft (1.4 m²) per window so you do not overbuy. Trim and doors are usually painted separately in a semi-gloss finish.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Room length" unit="ft" value={12} />
+  <Field name="width" label="Room width" unit="ft" value={12} />
+  <Field name="height" label="Wall height" unit="ft" value={8} />
+  <Field name="doors" label="Doors" value={1} step={1} />
+  <Field name="windows" label="Windows" value={2} step={1} />
+  <SelectField
+    name="coats"
+    label="Coats"
+    options={[
+      { value: 1, label: '1 coat' },
+      { value: 2, label: '2 coats' },
+      { value: 3, label: '3 coats' },
+    ]}
+    selected={2}
+  />
+  <Field name="coverage" label="Coverage" unit="sqft-per-gal" value={350} />
+  <Field name="price" label="Paint price" money unit="per-gal" value={42} />
+  <CheckboxField name="ceiling" label="Paint ceiling too" class="self-end" />
+
+  <Fragment slot="content">
+    <h2>How to calculate how much paint you need</h2>
+    <p>
+      Measure the perimeter of the room and multiply by the wall height to get the gross wall area. Subtract doors and windows, multiply
+      by the number of coats, and divide by the coverage rate listed on the paint can.
+    </p>
+    <h3>Formula</h3>
+    <ol>
+      <li><code>Wall area = 2 × (length + width) × height − doors × 21 − windows × 15</code></li>
+      <li><code>Ceiling area = length × width</code> (optional)</li>
+      <li><code>Paint = (wall + ceiling area) × coats ÷ coverage</code></li>
+    </ol>
+    <h3>Typical coverage rates</h3>
+    <table>
+      <thead><tr><th>Surface</th><th>Per gallon</th><th>Per liter</th></tr></thead>
+      <tbody>
+        <tr><td>Smooth primed drywall</td><td>350–400 sq ft</td><td>8.5–10 m²</td></tr>
+        <tr><td>New / unprimed drywall</td><td>250–300 sq ft</td><td>6–7.5 m²</td></tr>
+        <tr><td>Textured or masonry</td><td>200–250 sq ft</td><td>5–6 m²</td></tr>
+      </tbody>
+    </table>
+    <p>
+      In the US and Canada paint is sold in quarts, 1-gallon and 5-gallon containers; in the UK in 1 L, 2.5 L and 5 L tins. Buying one
+      slightly larger container is usually cheaper than several small ones.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const H = c.num('height');
+    const doors = Math.max(0, c.num('doors') || 0);
+    const windows = Math.max(0, c.num('windows') || 0);
+    const coats = c.num('coats');
+    const coverage = c.num('coverage');
+    if (!(L > 0 && W > 0 && H > 0 && coverage > 0)) return null;
+
+    const wall = Math.max(0, 2 * (L + W) * H - doors * 21 - windows * 15);
+    const ceiling = c.bool('ceiling') ? L * W : 0;
+    const area = wall + ceiling;
+    const gallons = (area * coats) / coverage;
+
+    // Round purchase up to whole containers in the active unit system.
+    const needed = c.conv(gallons, 'gal');
+    const buy = Math.ceil(needed);
+    const pricePerUnit = c.conv(c.num('price') || 0, 'per-gal');
+    const cost = buy * pricePerUnit;
+
+    return [
+      { label: 'Paint needed', value: c.qty(gallons, 'gal', 2), primary: true, note: `${coats} coat${coats > 1 ? 's' : ''}` },
+      { label: 'Buy', value: `${buy} ${c.metric ? 'L' : buy === 1 ? 'gallon' : 'gallons'}`, primary: true },
+      { label: 'Wall area', value: c.qty(wall, 'sqft', 0) },
+      ...(ceiling ? [{ label: 'Ceiling area', value: c.qty(ceiling, 'sqft', 0) }] : []),
+      { label: 'Total paintable area', value: c.qty(area, 'sqft', 0) },
+      { label: 'Estimated paint cost', value: c.money(cost), total: true },
+    ];
+  });
+</script>

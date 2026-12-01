@@ -1,0 +1,165 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('roofing', 'flat-roof-replacement-cost');
+
+const membranes = [
+  { value: 'tpo', label: 'TPO' },
+  { value: 'epdm', label: 'EPDM Rubber' },
+  { value: 'modbit', label: 'Modified Bitumen' },
+  { value: 'pvc', label: 'PVC' },
+];
+
+const insulations = [
+  { value: 'none', label: 'Membrane only' },
+  { value: 'standard', label: 'Polyiso board' },
+  { value: 'tapered', label: 'Tapered drainage' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the average cost to replace a flat roof in 2026?',
+    a: 'Most US flat roof replacements in 2026 cost $8 to $12 per sq ft installed with insulation and tear-off. A 1,500 sq ft TPO roof with polyiso insulation averages around $15,525, while a smaller 400 sq ft garage roof typically lands around $3,600 to $5,200.',
+  },
+  {
+    q: 'Which flat roof membrane lasts the longest: TPO, EPDM, or PVC?',
+    a: 'PVC and thicker 60–90 mil EPDM membranes routinely last 25 to 30+ years when properly detailed. Heat-welded TPO lasts 20 to 28 years, and torch-down or self-adhered modified bitumen averages 15 to 22 years.',
+  },
+  {
+    q: 'Should I remove the old flat roof or install a layover?',
+    a: 'If wet insulation or rotten decking is trapped underneath, old roof removal ($1.25–$2.75/sq ft) is essential. A clean, dry single-layer roof can sometimes receive a recover board and new membrane if local codes allow.',
+  },
+  {
+    q: 'Why does tapered insulation raise flat roof cost?',
+    a: 'Tapered polyiso boards are sloped to guide water toward scuppers or interior drains, eliminating ponding water that shortens membrane life. Custom tapered layouts add roughly $2.00 to $4.25 per sq ft.',
+  },
+  {
+    q: 'Do flat roofs need parapet flashing and edge metal?',
+    a: 'Yes. Perimeter termination bars, coping caps, scuppers, and pipe boots account for the 10% seam/flashing allowance and are the most common leak points if reused.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Flat roof area" unit="sqft" value={1500} step={50} />
+  <SelectField name="membrane" label="Membrane type" options={membranes} selected="tpo" />
+  <SelectField name="insulation" label="Insulation layer" options={insulations} selected="standard" />
+  <CheckboxField name="removal" label="Old roof removal & disposal" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <Fragment slot="content">
+    <h2>How flat roof replacement cost is calculated</h2>
+    <p>
+      Unlike pitched shingle homes, low-slope and flat roofs require continuous waterproof membranes with heat-welded, glued, or
+      self-adhered seams. Because water drains slowly on flat surfaces, insulation boards, cover boards, and perimeter flashing play a
+      much bigger role in the final price than the membrane roll alone.
+    </p>
+
+    <h3>Flat roof replacement formula</h3>
+    <ol>
+      <li><code>Material squares = (flat area × 1.10) ÷ 100</code> (allows 10% for seams &amp; parapet turn-ups)</li>
+      <li><code>Membrane + labor = flat area × (material $/sq ft + labor $/sq ft)</code></li>
+      <li><code>Insulation add-on = flat area × board $/sq ft</code> ($0 none, $1.50 avg polyiso, $3.00 avg tapered)</li>
+      <li><code>Removal = flat area × $1.85 avg</code> ($1.25–$2.75/sq ft when stripping old layers)</li>
+      <li><code>Total cost = membrane + labor + insulation + removal</code></li>
+    </ol>
+
+    <h3>Worked 2026 example</h3>
+    <p>
+      Suppose you are replacing a <strong>1,500 sq ft</strong> flat roof with white <strong>60-mil TPO</strong>, standard
+      <strong>polyiso insulation board</strong>, and <strong>old roof removal</strong>:
+    </p>
+    <ul>
+      <li><strong>Membrane materials ($2.20–$4.20/sq ft):</strong> $3,300 low · $4,650 average · $6,300 high.</li>
+      <li><strong>Installation labor ($2.80–$5.30/sq ft):</strong> $4,200 low · $5,850 average · $7,950 high.</li>
+      <li><strong>Polyiso insulation ($1.00–$2.25/sq ft):</strong> $1,500 low · $2,250 average · $3,375 high.</li>
+      <li><strong>Old roof removal ($1.25–$2.75/sq ft):</strong> $1,875 low · $2,775 average · $4,125 high.</li>
+      <li><strong>Total 2026 replacement cost:</strong> <strong>$10,875 low</strong> · <strong>$15,525 average</strong> · <strong>$21,750 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US flat roof cost by membrane type</h3>
+    <table>
+      <thead>
+        <tr><th>Membrane</th><th>Membrane + labor / sq ft</th><th>Lifespan</th><th>Best suited for</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>TPO (White/Reflective)</td><td>$5.00–$9.50</td><td>20–28 yrs</td><td>Sunny climates, energy savings</td></tr>
+        <tr><td>EPDM Rubber</td><td>$4.50–$8.50</td><td>25–30 yrs</td><td>Cold climates, simple layouts</td></tr>
+        <tr><td>Modified Bitumen</td><td>$4.50–$8.70</td><td>15–22 yrs</td><td>Foot traffic, multi-ply toughness</td></tr>
+        <tr><td>PVC Membrane</td><td>$6.00–$11.30</td><td>25–32 yrs</td><td>Grease/chemical resistance, decks</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Cost drivers unique to low-slope &amp; flat roofs</h3>
+    <p>
+      Small garages, porches, and rowhouse roofs under 500 sq ft often carry minimum crew mobilization charges ($1,200–$2,000) that push
+      effective per-square-foot prices toward the high tier. Rooftop HVAC curbs, skylights, plumbing stacks, and brick parapet walls also
+      require hand-welded boots, termination bars, and sheet-metal coping caps, which take skilled labor hours even on compact roofs.
+    </p>
+    <p>
+      Energy codes in many US jurisdictions now require higher R-value polyiso insulation (often two staggered 2-inch layers) during a
+      full tear-off replacement, raising material totals while lowering summer cooling bills. If standing water lingers 48 hours after
+      rain, upgrading to tapered insulation protects seams and keeps manufacturer warranties valid. Getting itemized quotes that break out
+      plywood or OSB deck repair per sheet ($75–$120), perimeter coping metal, scupper replacement, and drainage upgrades ensures an
+      apples-to-apples comparison across local commercial and residential flat-roof contractors, while confirming manufacturer warranty coverage.
+      Planning a pitched section as well? Run our <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>,
+      inspect standing seam pricing with the <a href="/roofing/metal-roof-cost-estimator/">Metal Roof Cost Estimator</a>, or estimate
+      shingles on the <a href="/roofing/shingle-calculator/">Roof Shingle Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const MEMBRANES: Record<string, { mat: Tier; lab: Tier }> = {
+    tpo: { mat: [2.2, 3.1, 4.2], lab: [2.8, 3.9, 5.3] },
+    epdm: { mat: [1.9, 2.7, 3.7], lab: [2.6, 3.6, 4.8] },
+    modbit: { mat: [2.0, 2.85, 3.9], lab: [2.5, 3.55, 4.8] },
+    pvc: { mat: [2.8, 3.9, 5.4], lab: [3.2, 4.4, 5.9] },
+  };
+  const INSULATION: Record<string, Tier> = {
+    none: [0, 0, 0],
+    standard: [1.0, 1.5, 2.25],
+    tapered: [2.0, 3.0, 4.25],
+  };
+  const REMOVAL: Tier = [1.25, 1.85, 2.75];
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const mem = MEMBRANES[c.str('membrane')];
+    const insRate = INSULATION[c.str('insulation')];
+    const remove = c.bool('removal');
+    if (!(area > 0 && mem && insRate)) return null;
+
+    const mat: Tier = [area * mem.mat[0], area * mem.mat[1], area * mem.mat[2]];
+    const lab: Tier = [area * mem.lab[0], area * mem.lab[1], area * mem.lab[2]];
+    const ins: Tier = [area * insRate[0], area * insRate[1], area * insRate[2]];
+    const rem: Tier = remove ? [area * REMOVAL[0], area * REMOVAL[1], area * REMOVAL[2]] : [0, 0, 0];
+    const tot: Tier = [mat[0] + lab[0] + ins[0] + rem[0], mat[1] + lab[1] + ins[1] + rem[1], mat[2] + lab[2] + ins[2] + rem[2]];
+
+    const squares = (area * 1.1) / 100;
+
+    return {
+      rows: [
+        { label: 'Roof area', value: c.qty(area, 'sqft', 0), primary: true },
+        { label: 'Average total', value: c.usd(tot[1]), primary: true, note: remove ? 'incl. removal' : 'recover install' },
+        { label: 'Membrane materials (range)', value: `${c.usd(mat[0])} – ${c.usd(mat[2])}` },
+        { label: 'Installation labor (range)', value: `${c.usd(lab[0])} – ${c.usd(lab[2])}` },
+        { label: 'Insulation / cover board', value: ins[1] > 0 ? `${c.usd(ins[0])} – ${c.usd(ins[2])}` : `${c.usd(0)} (none)` },
+        { label: 'Old roof removal & disposal', value: remove ? `${c.usd(rem[0])} – ${c.usd(rem[2])}` : `${c.usd(0)} (recover)` },
+        { label: 'Material squares (incl. 10% overlap)', value: `${c.fmt(squares, 1)} sq` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: '2026 US flat roof replacement cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Open roof / mild region' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US bid' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Parapets / tight access' },
+      },
+    };
+  });
+</script>

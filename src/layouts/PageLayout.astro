@@ -1,0 +1,37 @@
+---
+/** Simple prose page shell for About / Contact / Legal pages. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absUrl } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+  updated?: string;
+  noindex?: boolean;
+}
+const { title, description, heading = title, updated, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: heading, href: path },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absUrl(c.href) })),
+  },
+];
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd} noindex={noindex}>
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{heading}</h1>
+    {updated && <p class="mt-1 text-sm text-slate-500">Last updated: {updated}</p>}
+    <div class="prose-mc mt-6">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

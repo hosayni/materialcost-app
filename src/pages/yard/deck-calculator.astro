@@ -1,0 +1,165 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('yard', 'deck-calculator');
+
+const boardWidths = [
+  { value: 5.5, label: '5.5 in (5/4×6 deck)' },
+  { value: 3.5, label: '3.5 in (2×4 deck)' },
+];
+
+const boardLengths = [
+  { value: 12, label: '12 ft boards' },
+  { value: 16, label: '16 ft boards' },
+];
+
+const materials = [
+  { value: 'pt', label: 'Pressure-Treated Pine' },
+  { value: 'cedar', label: 'Western Red Cedar' },
+  { value: 'composite', label: 'Composite (Trex/TimberTech)' },
+];
+
+const modes = [
+  { value: 'pro', label: 'Pro Installed' },
+  { value: 'diy', label: 'DIY Materials Only' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many deck boards do I need for a 16×12 deck?',
+    a: 'A 16×12 ft deck (192 sq ft) using standard 5.5-inch (5/4×6) deck boards with a 1/8-inch gap and 10% waste requires 38 boards at 12 ft long (or 29 boards at 16 ft long).',
+  },
+  {
+    q: 'How much does a deck cost to build in 2026?',
+    a: 'In 2026, a pro-built 192 sq ft ground-level deck averages $6,528 ($34/sq ft) for pressure-treated pine, $8,448 ($44/sq ft) for cedar, and $11,136 ($58/sq ft) for composite decking including framing and fasteners.',
+  },
+  {
+    q: 'What spacing gap should I leave between deck boards?',
+    a: 'Leave a 1/8-inch drainage gap on composite and kiln-dried cedar boards. Green pressure-treated pine boards shrink as they dry, so butt them tightly or leave no more than 1/16 to 1/8 inch.',
+  },
+  {
+    q: 'How many deck screws do I need per square foot?',
+    a: 'With joists spaced 16 inches on center and two #10 deck screws per joist crossing, budget roughly 3.5 screws per square foot—about 672 screws (~4 lb box) for a 16×12 deck.',
+  },
+  {
+    q: 'Is composite decking worth the extra cost over pressure-treated wood?',
+    a: 'Composite costs roughly 70% more upfront than pressure-treated pine, but eliminates staining every 2 to 3 years ($300–$600 per cycle) and lasts 25 to 35+ years without splintering or rot.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Deck length" unit="ft" value={16} step={1} />
+  <Field name="width" label="Deck width" unit="ft" value={12} step={1} />
+  <SelectField name="material" label="Decking material" options={materials} selected="pt" />
+  <SelectField name="boardWidth" label="Board width" options={boardWidths} selected={5.5} />
+  <SelectField name="boardLength" label="Board length" options={boardLengths} selected={12} />
+  <SelectField name="mode" label="Estimate type" options={modes} selected="pro" />
+
+  <Fragment slot="content">
+    <h2>How the deck board &amp; cost calculator works</h2>
+    <p>
+      Whether you are re-decking an existing frame or pricing a brand-new backyard platform, accurate board counts depend on actual milled
+      board width (5.5 inches for a nominal 5/4×6 board), a 1/8-inch drainage gap, and 10% cutting waste. Total project budgets also
+      reflect structural joists spaced 16 inches on center, concrete pier footings, and hardware.
+    </p>
+
+    <h3>Deck board &amp; cost formula</h3>
+    <ol>
+      <li><code>Deck area = length × width</code></li>
+      <li><code>Effective board width (ft) = (board width in + 0.125 in gap) ÷ 12</code></li>
+      <li><code>Boards needed = ⌈(area ÷ effective width × 1.10 waste) ÷ board length⌉</code></li>
+      <li><code>Joists (16" OC) = ⌈(length × 12) ÷ 16⌉ + 1</code> · <code>Screws ≈ area × 3.5</code></li>
+      <li><code>Total cost = deck area × material/install $/sq ft</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (16×12 ft Pressure-Treated deck, 5.5" × 12 ft boards)</h3>
+    <ul>
+      <li><strong>Deck area:</strong> 16 × 12 = <strong>192 sq ft</strong>.</li>
+      <li><strong>Deck boards:</strong> ⌈(192 ÷ 0.46875 × 1.10) ÷ 12⌉ = <strong>38 boards</strong> (12 ft length).</li>
+      <li><strong>Framing &amp; fasteners:</strong> <strong>13 joists</strong> (16" OC) and <strong>672 deck screws</strong> (~4 lb).</li>
+      <li><strong>DIY materials total ($10–$19/sq ft):</strong> $1,920 low · <strong>$2,688 average</strong> · $3,648 high.</li>
+      <li><strong>Pro installed 2026 total ($24–$48/sq ft):</strong> <strong>$4,608 low</strong> · <strong>$6,528 average</strong> ($34/sq ft) · <strong>$9,216 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US deck build cost by material</h3>
+    <table>
+      <thead>
+        <tr><th>Decking material</th><th>DIY materials / sq ft</th><th>Pro installed / sq ft</th><th>Lifespan &amp; upkeep</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pressure-Treated Pine</td><td>$10–$19</td><td>$24–$48</td><td>15–20 yrs; stain every 2–3 yrs</td></tr>
+        <tr><td>Western Red Cedar</td><td>$16–$30</td><td>$32–$60</td><td>20–25 yrs; seal every 2 yrs</td></tr>
+        <tr><td>Capped Composite</td><td>$22–$42</td><td>$42–$78</td><td>25–35+ yrs; soap &amp; water rinse</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Framing, footings &amp; permit factors for 2026 deck budgets</h3>
+    <p>
+      Elevated second-story decks, multi-step stair stringers, aluminum balusters ($35–$65/linear ft), and helical pier footings push
+      quotes well above simple ground-level rectangles. Even on a low 16×12 platform, switching from face-screwed planks to hidden
+      cam-fastener clips on grooved composite boards adds $2 to $4 per sq ft in hardware and labor while leaving a clean, barefoot-safe
+      surface.
+    </p>
+    <p>
+      Before buying lumber, check municipal permit thresholds: most US cities require stamped plans and frost-depth concrete piers
+      (typically 36–48 inches deep in northern states) if a deck stands over 30 inches above grade or bolts to your home's rim joist
+      ledger. Remember to budget joist hanger flashing tape ($25–$40 per roll) to protect pressure-treated framing beneath composite
+      boards so the substructure lasts as long as the decking, and always double-check joist span tables when upgrading heavy composite
+      planks that require 12-inch joist spacing on diagonal runs or heavy hot-tub loads. Ordering 14 ft or 16 ft boards to span cleanly
+      reduces mid-deck butt joints where moisture tends to collect. Comparing a timber deck with a poured backyard patio? Run our
+      <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>, estimate concrete piers in
+      <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard</a>, or plan a privacy screen around your patio with our
+      <a href="/fence/fence-calculator/">Fence Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const MATS: Record<string, { diy: Tier; pro: Tier }> = {
+    pt: { diy: [10, 14, 19], pro: [24, 34, 48] },
+    cedar: { diy: [16, 22, 30], pro: [32, 44, 60] },
+    composite: { diy: [22, 30, 42], pro: [42, 58, 78] },
+  };
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const bw = c.num('boardWidth');
+    const bl = c.num('boardLength');
+    const mat = MATS[c.str('material')];
+    const isPro = c.str('mode') !== 'diy';
+    if (!(L > 0 && W > 0 && bw > 0 && bl > 0 && mat)) return null;
+
+    const area = L * W;
+    const effW = (bw + 0.125) / 12;
+    const boards = Math.ceil(((area / effW) * 1.1) / bl - 1e-9);
+    const joists = Math.ceil((L * 12) / 16 - 1e-9) + 1;
+    const screws = Math.ceil(area * 3.5 - 1e-9);
+
+    const rate = isPro ? mat.pro : mat.diy;
+    const tot: Tier = [area * rate[0], area * rate[1], area * rate[2]];
+
+    return {
+      rows: [
+        { label: 'Deck boards needed', value: c.int(boards), primary: true, note: `${bl} ft · incl. 10% waste` },
+        { label: 'Deck area', value: c.qty(area, 'sqft', 0), primary: true },
+        { label: isPro ? 'Avg. installed cost' : 'Avg. DIY materials', value: c.usd(tot[1]), primary: true },
+        { label: 'Framing joists (16" OC)', value: `${c.int(joists)} joists` },
+        { label: 'Deck screws / fasteners', value: `${c.int(screws)} screws` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: isPro ? '2026 US installed deck cost' : '2026 US DIY deck materials cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Ground-level / simple' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: isPro ? 'Typical US quote' : 'Framing + boards' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Elevated / railings' },
+      },
+    };
+  });
+</script>

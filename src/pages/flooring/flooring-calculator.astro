@@ -1,0 +1,104 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('flooring', 'flooring-calculator');
+
+const faqs: Faq[] = [
+  {
+    q: 'How much extra flooring should I buy?',
+    a: 'Add 5–7% for a straight lay in a simple rectangular room, 10% as a safe default for most rooms, and 15% or more for diagonal, herringbone or rooms with many corners and obstacles.',
+  },
+  {
+    q: 'How do I measure a room for flooring?',
+    a: 'Measure the length and width at the widest points, including closets and alcoves that will be floored. For L-shaped rooms, split the space into rectangles, calculate each one and add them together.',
+  },
+  {
+    q: 'Do I need underlayment for laminate or vinyl plank?',
+    a: 'Laminate almost always needs a foam or cork underlayment unless it has one pre-attached. Many luxury vinyl planks include an attached pad; check the manufacturer instructions to avoid voiding the warranty.',
+  },
+  {
+    q: 'How many square feet are in a box of flooring?',
+    a: 'It varies by product: laminate boxes commonly cover 18–25 sq ft, vinyl plank 20–30 sq ft and engineered hardwood 20–35 sq ft. The exact coverage is printed on the box and product page.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Room length" unit="ft" value={15} />
+  <Field name="width" label="Room width" unit="ft" value={12} />
+  <SelectField
+    name="waste"
+    label="Waste allowance"
+    options={[
+      { value: 5, label: '5% (straight)' },
+      { value: 10, label: '10% (standard)' },
+      { value: 15, label: '15% (diagonal)' },
+    ]}
+    selected={10}
+  />
+  <Field name="box" label="Coverage per box" unit="sqft" value={20} />
+  <Field name="price" label="Flooring price" money unit="per-sqft" value={3.5} />
+  <Field name="underPrice" label="Underlayment price" money unit="per-sqft" value={0.5} />
+  <CheckboxField name="under" label="Include underlayment" checked class="self-end" />
+
+  <Fragment slot="content">
+    <h2>How to calculate flooring</h2>
+    <p>
+      Multiply room length by width to get the floor area, add a waste allowance for cuts and mistakes, then divide by the coverage of
+      one box and round up. Because you can only buy whole boxes, the material cost is based on the boxes you actually purchase.
+    </p>
+    <h3>Formula</h3>
+    <ol>
+      <li><code>Area = length × width</code></li>
+      <li><code>Area with waste = area × (1 + waste %)</code></li>
+      <li><code>Boxes = ⌈area with waste ÷ coverage per box⌉</code></li>
+      <li><code>Cost = boxes × coverage per box × price</code></li>
+    </ol>
+    <h3>Typical waste by layout</h3>
+    <table>
+      <thead><tr><th>Layout</th><th>Waste</th></tr></thead>
+      <tbody>
+        <tr><td>Straight / parallel</td><td>5–7%</td></tr>
+        <tr><td>Standard room with doorways</td><td>10%</td></tr>
+        <tr><td>Diagonal</td><td>15%</td></tr>
+        <tr><td>Herringbone / chevron</td><td>15–20%</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Don't forget transition strips, baseboard or quarter-round, and moisture barrier for concrete sub-floors. Professional
+      installation pricing varies widely by region and floor type, so request a few local quotes before deciding.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const waste = c.num('waste') / 100;
+    const box = c.num('box');
+    if (!(L > 0 && W > 0 && box > 0)) return null;
+
+    const area = L * W;
+    const withWaste = area * (1 + waste);
+    const boxes = Math.ceil(withWaste / box);
+    const purchased = boxes * box;
+    const floorCost = purchased * (c.num('price') || 0);
+    const underCost = c.bool('under') ? area * (c.num('underPrice') || 0) : 0;
+
+    return [
+      { label: 'Boxes to buy', value: c.int(boxes), primary: true },
+      { label: 'Area with waste', value: c.qty(withWaste, 'sqft', 1), primary: true },
+      { label: 'Room area', value: c.qty(area, 'sqft', 1) },
+      { label: 'Flooring purchased', value: c.qty(purchased, 'sqft', 1) },
+      { label: 'Flooring cost', value: c.money(floorCost) },
+      ...(underCost ? [{ label: 'Underlayment cost', value: c.money(underCost) }] : []),
+      { label: 'Estimated material cost', value: c.money(floorCost + underCost), total: true },
+    ];
+  });
+</script>

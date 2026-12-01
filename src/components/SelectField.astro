@@ -1,0 +1,23 @@
+---
+interface Option {
+  value: string | number;
+  label: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  options: Option[];
+  selected?: string | number;
+  hint?: string;
+  class?: string;
+}
+const { name, label, options, selected, hint, class: className = '' } = Astro.props;
+const id = `f-${name}`;
+---
+<div class={className}>
+  <label for={id} class="mc-label">{label}</label>
+  <select id={id} name={name} class="mc-select" aria-describedby={hint ? `${id}-hint` : undefined}>
+    {options.map((o) => <option value={o.value} selected={String(o.value) === String(selected)}>{o.label}</option>)}
+  </select>
+  {hint && <p id={`${id}-hint`} class="mt-1 hidden text-xs text-slate-500 sm:block">{hint}</p>}
+</div>

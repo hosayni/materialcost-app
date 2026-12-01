@@ -1,0 +1,166 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('flooring', 'carpet-cost-calculator');
+
+const grades = [
+  { value: 'polyester', label: 'Polyester / PET ($2.60/sq ft)' },
+  { value: 'nylon', label: 'Stain-Resistant Nylon ($4.75/sq ft)' },
+  { value: 'wool', label: 'Natural Wool ($8.50/sq ft)' },
+];
+
+const paddings = [
+  { value: 'standard', label: 'Standard 6–8 lb Foam ($0.75)' },
+  { value: 'upgrade', label: 'Memory / Moisture Pad ($1.25)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How do I convert carpet square feet to square yards?',
+    a: 'Divide square feet by 9 (since 1 square yard equals 3 ft × 3 ft = 9 sq ft). A 15×12 ft room is 180 sq ft, or 22 square yards when a standard 10% roll-seam allowance is added.',
+  },
+  {
+    q: 'How much does new carpet cost installed in 2026?',
+    a: 'In 2026, installed residential carpet averages $4.50 to $12.25 per sq ft including pad, labor, and old carpet removal. A 15×12 ft bedroom with mid-grade nylon carpet and pad averages $1,553 ($1,049 low to $2,196 high).',
+  },
+  {
+    q: 'Why does carpet require 10% extra roll waste?',
+    a: 'Carpet ships in fixed 12-foot or 15-foot roll widths. Unless your room matches the roll width exactly, installers must trim side strips and align pile nap direction across seams.',
+  },
+  {
+    q: 'Is nylon carpet better than polyester?',
+    a: 'Nylon resists crushing in bedrooms, hallways, and stairs far better than polyester and lasts 10 to 15 years. Polyester offers great stain resistance and lower upfront cost for guest bedrooms.',
+  },
+  {
+    q: 'How much extra does carpet installation on stairs cost?',
+    a: 'Boxed stairs typically add $20 to $35 per step ($260–$450 per flight), while open-spindle wrapped stairs add $40 to $75 per step due to extra tucking and tack-strip labor.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="length" label="Room length" unit="ft" value={15} step={1} />
+  <Field name="width" label="Room width" unit="ft" value={12} step={1} />
+  <SelectField name="grade" label="Carpet fiber" options={grades} selected="nylon" class="col-span-2 sm:col-span-1" />
+  <SelectField name="padding" label="Carpet padding" options={paddings} selected="standard" class="col-span-2 sm:col-span-2" />
+  <CheckboxField name="removal" label="Include old carpet removal & haul-away" checked class="col-span-2 sm:col-span-1 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the carpet cost calculator works</h2>
+    <p>
+      Retailers advertise carpet either by the square foot or by the traditional square yard (9 sq ft), yet roll seams, cushion padding,
+      tack-strip installation, and old carpet disposal all appear on the final invoice. Entering room dimensions here shows both square
+      feet and square yards alongside a complete 2026 US Low, Average, and High installed breakdown.
+    </p>
+
+    <h3>Carpet square yard &amp; cost formula</h3>
+    <ol>
+      <li><code>Room area = length × width</code></li>
+      <li><code>Billable carpet = room area × 1.10</code> (10% allowance for 12 ft roll seams)</li>
+      <li><code>Square yards = billable carpet sq ft ÷ 9</code></li>
+      <li><code>Installed total = (billable sq ft × carpet $/sq ft) + room area × (pad + labor + removal)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (15×12 ft bedroom, Stain-Resistant Nylon, standard pad, removal)</h3>
+    <ul>
+      <li><strong>Area &amp; square yards:</strong> 15 × 12 = <strong>180 sq ft</strong> → 180 × 1.10 = 198 sq ft = <strong>22.0 sq yd</strong>.</li>
+      <li><strong>Nylon carpet ($3.25–$6.50/sq ft):</strong> $644 low · $941 average · $1,287 high.</li>
+      <li><strong>Padding ($0.50–$1.05/sq ft) + install ($1.00–$2.25/sq ft):</strong> $270 low · $405 average · $594 high.</li>
+      <li><strong>Old carpet tear-out ($0.75–$1.75/sq ft):</strong> $135 low · $207 average · $315 high.</li>
+      <li><strong>Total 2026 installed cost:</strong> <strong>$1,049 low</strong> · <strong>$1,553 average</strong> ($8.63/sq ft) · <strong>$2,196 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US carpet cost by fiber &amp; cushion</h3>
+    <table>
+      <thead>
+        <tr><th>Carpet fiber</th><th>Carpet only / sq ft</th><th>Carpet only / sq yd</th><th>Installed avg / sq ft</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Polyester / PET</td><td>$1.75–$3.60</td><td>$16–$32</td><td>$6.25 (incl. pad &amp; tear-out)</td></tr>
+        <tr><td>Stain-Resistant Nylon</td><td>$3.25–$6.50</td><td>$29–$59</td><td>$8.63 (incl. pad &amp; tear-out)</td></tr>
+        <tr><td>Natural Wool Berber/Plush</td><td>$6.00–$12.00</td><td>$54–$108</td><td>$12.75 (incl. pad &amp; tear-out)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Padding, seam placement &amp; furniture moving tips</h3>
+    <p>
+      Moving heavy bedroom furniture ($1–$2/sq ft), replacing pet-damaged subfloor tack strips, or wrapping open stairs pushes totals
+      toward the high tier. Pulling up old carpet, removing staples, and vacuuming the subfloor yourself before installation day saves
+      roughly $135 to $315 per room and lets installers inspect squeaky OSB panels before laying cushion.
+    </p>
+    <p>
+      Pay attention to carpet pad density rather than thickness alone: an 8 lb rebond foam or memory-foam pad with a spill-barrier top
+      film (7/16 in thick) extends carpet pile life noticeably better than spongy 5 lb builder foam while blocking pet accidents from
+      soaking the subfloor. Also ask installers where roll seams will land so high-traffic doorways avoid obvious seam lines, and verify
+      that power-stretching (not just knee-kicking) is included so wall-to-wall tension never ripples within a year or two, and check
+      whether door-clearance trimming, metal transition bars at tile hallways, or closet shelving clearance adjustments are part of the
+      written bid before installation day. Comparing
+      hard floors instead? Run our <a href="/flooring/laminate-flooring-cost-calculator/">Laminate Flooring Cost Calculator</a>,
+      <a href="/flooring/tile-sq-ft-calculator/">Tile Sq Ft Calculator</a>, or
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a>, and refresh bedroom walls with our
+      <a href="/paint-drywall/paint-calculator/">Paint Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const GRADES: Record<string, Tier> = {
+    polyester: [1.75, 2.6, 3.6],
+    nylon: [3.25, 4.75, 6.5],
+    wool: [6.0, 8.5, 12.0],
+  };
+  const PADS: Record<string, Tier> = {
+    standard: [0.5, 0.75, 1.05],
+    upgrade: [0.9, 1.25, 1.75],
+  };
+  const LABOR: Tier = [1.0, 1.5, 2.25];
+  const REMOVAL: Tier = [0.75, 1.15, 1.75];
+
+  initCalculator((c) => {
+    const L = c.num('length');
+    const W = c.num('width');
+    const grade = GRADES[c.str('grade')];
+    const pad = PADS[c.str('padding')];
+    const remOn = c.bool('removal');
+    if (!(L > 0 && W > 0 && grade && pad)) return null;
+
+    const area = L * W;
+    const billArea = area * 1.1;
+    const sqYd = billArea / 9;
+
+    const carp: Tier = [billArea * grade[0], billArea * grade[1], billArea * grade[2]];
+    const padCost: Tier = [area * pad[0], area * pad[1], area * pad[2]];
+    const labCost: Tier = [area * LABOR[0], area * LABOR[1], area * LABOR[2]];
+    const remCost: Tier = remOn ? [area * REMOVAL[0], area * REMOVAL[1], area * REMOVAL[2]] : [0, 0, 0];
+    const tot: Tier = [
+      carp[0] + padCost[0] + labCost[0] + remCost[0],
+      carp[1] + padCost[1] + labCost[1] + remCost[1],
+      carp[2] + padCost[2] + labCost[2] + remCost[2],
+    ];
+
+    return {
+      rows: [
+        { label: 'Room area', value: c.qty(area, 'sqft', 0), primary: true, note: `${c.qty(billArea, 'sqft', 0)} w/ 10% roll` },
+        { label: 'Square yards', value: c.qty(sqYd, 'sqyd', 1), primary: true },
+        { label: 'Avg. installed cost', value: c.usd(tot[1]), primary: true },
+        { label: 'Carpet material (range)', value: `${c.usd(carp[0])} – ${c.usd(carp[2])}` },
+        { label: 'Carpet padding', value: `${c.usd(padCost[0])} – ${c.usd(padCost[2])}` },
+        { label: 'Installation labor', value: `${c.usd(labCost[0])} – ${c.usd(labCost[2])}` },
+        { label: 'Old carpet removal', value: remOn ? `${c.usd(remCost[0])} – ${c.usd(remCost[2])}` : `${c.usd(0)} (excluded)` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: '2026 US installed carpet cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Empty square room' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Closets / seams' },
+      },
+    };
+  });
+</script>

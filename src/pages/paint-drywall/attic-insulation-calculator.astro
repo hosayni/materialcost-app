@@ -1,0 +1,207 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('paint-drywall', 'attic-insulation-calculator');
+
+const rValues = [
+  { value: 30, label: 'R-30 (Mild / South)' },
+  { value: 38, label: 'R-38 (Mid-Zone)' },
+  { value: 49, label: 'R-49 (DOE Standard)' },
+  { value: 60, label: 'R-60 (Cold / North)' },
+];
+
+const types = [
+  { value: 'fiberglass', label: 'Blown-In Fiberglass' },
+  { value: 'cellulose', label: 'Blown-In Cellulose' },
+  { value: 'open-foam', label: 'Open-Cell Spray Foam' },
+  { value: 'closed-foam', label: 'Closed-Cell Spray Foam' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many bags of blown-in insulation do I need for 1,200 sq ft?',
+    a: 'To reach DOE-recommended R-49 (~17.5 inches deep) across 1,200 sq ft, blown-in fiberglass requires 53 bags (at ~23 sq ft/bag) and denser blown-in cellulose requires 67 bags (at ~18 sq ft/bag).',
+  },
+  {
+    q: 'How much does attic insulation cost in 2026?',
+    a: 'In 2026, pro-installed blown-in R-49 attic insulation with air sealing averages $3,480 for 1,200 sq ft ($2,460–$4,980 range). Open-cell spray foam averages $12,180 and closed-cell spray foam runs around $15,540.',
+  },
+  {
+    q: 'Is blown-in cellulose or fiberglass better for an attic?',
+    a: 'Both deliver reliable R-value at low cost. Cellulose packs denser, blocks convective air leaks slightly better, and works well over existing insulation, while fiberglass does not settle over time and weighs less on drywall ceilings.',
+  },
+  {
+    q: 'When is spray foam insulation worth the higher cost?',
+    a: 'Spray foam is primarily used along the roof deck (conditioned attics) when HVAC ducts, air handlers, or finished rooms sit inside the attic space—eliminating conductive duct losses and sealing roof lines airtight.',
+  },
+  {
+    q: 'Should I air seal my attic before blowing new insulation?',
+    a: 'Yes. Sealing top plates, plumbing chases, and recessed light boxes with expanding foam ($0.35–$0.85/sq ft) before blowing fiberglass or cellulose stops warm indoor air from bypassing the insulation.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Attic floor area" unit="sqft" value={1200} step={50} />
+  <SelectField name="rValue" label="Target R-value" options={rValues} selected={49} />
+  <SelectField name="type" label="Insulation type" options={types} selected="fiberglass" class="col-span-2 sm:col-span-1" />
+  <CheckboxField name="airSeal" label="Include attic air sealing (recommended)" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the attic &amp; spray foam insulation calculator works</h2>
+    <p>
+      Attic insulation pricing splits cleanly into two methods: budget-friendly loose-fill (blown-in fiberglass or cellulose bags on the
+      attic floor) and airtight spray polyurethane foam (measured in 1-inch-thick board feet along roof rafters). Choosing your target
+      DOE R-value calculates exact bag counts or spray depth alongside 2026 US Low, Average, and High installed quotes.
+    </p>
+
+    <h3>Insulation bags, board feet &amp; cost formula</h3>
+    <ol>
+      <li><code>Blown-in bags = ⌈attic sq ft ÷ bag coverage at target R-value⌉</code></li>
+      <li><code>Spray foam thickness (in) = ⌈target R-value ÷ R per inch⌉</code> (R-3.7 open-cell, R-6.5 closed-cell)</li>
+      <li><code>Spray foam board feet = attic sq ft × spray thickness (in)</code></li>
+      <li><code>Pro total = (attic sq ft × material/install $/sq ft) + air sealing ($0.35–$0.85/sq ft)</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (1,200 sq ft attic, R-49 Blown-In Fiberglass, air sealed)</h3>
+    <ul>
+      <li><strong>Target depth &amp; bags:</strong> R-49 blown fiberglass needs <strong>17.5 in</strong> depth → ⌈1,200 ÷ 23⌉ = <strong>53 bags</strong>.</li>
+      <li><strong>DIY blown-in bags ($18–$30/bag):</strong> $954 low · <strong>$1,219 average</strong> · $1,590 high (blower rental often free w/ 20+ bags).</li>
+      <li><strong>Pro insulation ($1.70–$3.30/sq ft):</strong> $2,040 low · $2,820 average · $3,960 high.</li>
+      <li><strong>Air sealing ($0.35–$0.85/sq ft):</strong> $420 low · $660 average · $1,020 high.</li>
+      <li><strong>Total 2026 pro installed cost:</strong> <strong>$2,460 low</strong> · <strong>$3,480 average</strong> ($2.90/sq ft) · <strong>$4,980 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US attic insulation cost comparison (R-49 target)</h3>
+    <table>
+      <thead>
+        <tr><th>Insulation type</th><th>R / inch</th><th>Pro installed / sq ft</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blown-In Fiberglass</td><td>R-2.8</td><td>$1.70–$3.30</td><td>Lightweight, zero settling, fast DIY</td></tr>
+        <tr><td>Blown-In Cellulose</td><td>R-3.6</td><td>$1.85–$3.55</td><td>Dense recycled fiber; blocks drafts</td></tr>
+        <tr><td>Open-Cell Spray Foam</td><td>R-3.7</td><td>$7.00–$14.00</td><td>~14 in depth; roof-deck air seal</td></tr>
+        <tr><td>Closed-Cell Spray Foam</td><td>R-6.5</td><td>$9.20–$17.20</td><td>~8 in depth; vapor barrier + rigid</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Rebates, air sealing &amp; installation prep tips</h3>
+    <p>
+      Under the federal Inflation Reduction Act (Section 25C), qualifying attic insulation and air sealing upgrades remain eligible for
+      a 30% tax credit (up to $1,200/year), and many regional electric and gas utilities add $300 to $1,000 in weatherization rebates when
+      you upgrade from R-19 or lower to R-49.
+    </p>
+    <p>
+      Before blowing new loose-fill over joists, install rigid foam soffit baffles ($2–$4 per rafter bay) along perimeter eaves so roof
+      ventilation stays clear, build a dam around the attic pull-down hatch, and keep at least 3 inches of clearance—or install metal
+      IC-rated covers—around non-IC recessed lights and furnace flues. Removing wet or rodent-damaged old batts adds $1.00 to $2.00 per
+      sq ft before fresh insulation goes in, and installing depth ruler markers across attic joists helps verify final settled thickness.
+      Finishing an attic bonus room or drywall ceiling underneath? Estimate panels with our
+      <a href="/paint-drywall/drywall-calculator/">Drywall Calculator</a>, price interior walls with our
+      <a href="/paint-drywall/paint-calculator/">Paint Calculator</a> or
+      <a href="/paint-drywall/cost-to-paint-1500-sq-ft/">Cost to Paint 1,500 Sq Ft House</a> tool, or check roof deck upgrades on our
+      <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  interface BlownSpec {
+    kind: 'blown';
+    bagPrice: Tier;
+    cov: Record<number, number>;
+    depth: Record<number, number>;
+    pro: Record<number, Tier>;
+  }
+  interface FoamSpec {
+    kind: 'foam';
+    rPerIn: number;
+    ratePerBdFt: Tier;
+  }
+
+  const SPECS: Record<string, BlownSpec | FoamSpec> = {
+    fiberglass: {
+      kind: 'blown',
+      bagPrice: [18, 23, 30],
+      cov: { 30: 42, 38: 31, 49: 23, 60: 18 },
+      depth: { 30: 10.5, 38: 13.5, 49: 17.5, 60: 21.5 },
+      pro: { 30: [1.1, 1.55, 2.2], 38: [1.35, 1.9, 2.7], 49: [1.7, 2.35, 3.3], 60: [2.1, 2.9, 4.1] },
+    },
+    cellulose: {
+      kind: 'blown',
+      bagPrice: [13, 17, 22],
+      cov: { 30: 32, 38: 25, 49: 18, 60: 14 },
+      depth: { 30: 8.5, 38: 10.5, 49: 13.5, 60: 16.5 },
+      pro: { 30: [1.2, 1.65, 2.35], 38: [1.45, 2.05, 2.9], 49: [1.85, 2.55, 3.55], 60: [2.25, 3.1, 4.35] },
+    },
+    'open-foam': { kind: 'foam', rPerIn: 3.7, ratePerBdFt: [0.5, 0.7, 1.0] },
+    'closed-foam': { kind: 'foam', rPerIn: 6.5, ratePerBdFt: [1.15, 1.55, 2.15] },
+  };
+  const AIR_SEAL: Tier = [0.35, 0.55, 0.85];
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const rVal = c.num('rValue');
+    const spec = SPECS[c.str('type')];
+    const seal = c.bool('airSeal');
+    if (!(area > 0 && rVal > 0 && spec)) return null;
+
+    const sealCost: Tier = seal ? [area * AIR_SEAL[0], area * AIR_SEAL[1], area * AIR_SEAL[2]] : [0, 0, 0];
+
+    if (spec.kind === 'blown') {
+      const cov = spec.cov[rVal] ?? 23;
+      const depth = spec.depth[rVal] ?? 17.5;
+      const proRate = spec.pro[rVal] ?? spec.pro[49];
+      const bags = Math.ceil(area / cov - 1e-9);
+      const diyBags: Tier = [bags * spec.bagPrice[0], bags * spec.bagPrice[1], bags * spec.bagPrice[2]];
+      const proIns: Tier = [area * proRate[0], area * proRate[1], area * proRate[2]];
+      const tot: Tier = [proIns[0] + sealCost[0], proIns[1] + sealCost[1], proIns[2] + sealCost[2]];
+
+      return {
+        rows: [
+          { label: 'Bags needed', value: `${c.int(bags)} bags`, primary: true, note: `R-${rVal} (~${cov} sq ft/bag)` },
+          { label: 'Target depth', value: c.qty(depth, 'in', 1), primary: true },
+          { label: 'Pro installed (avg)', value: c.usd(tot[1]), primary: true },
+          { label: 'DIY bags cost (range)', value: `${c.usd(diyBags[0])} – ${c.usd(diyBags[2])}`, note: `avg ${c.usd(diyBags[1])}` },
+          { label: 'Pro insulation (range)', value: `${c.usd(proIns[0])} – ${c.usd(proIns[2])}` },
+          { label: 'Attic air sealing', value: seal ? `${c.usd(sealCost[0])} – ${c.usd(sealCost[2])}` : `${c.usd(0)} (excluded)` },
+          { label: `Avg. pro per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+        ],
+        tiers: {
+          heading: '2026 US pro-installed insulation cost',
+          low: { label: 'Low', value: c.usd(tot[0]), note: 'Open attic / easy access' },
+          avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+          high: { label: 'High', value: c.usd(tot[2]), note: 'Low clearance / baffles' },
+        },
+      };
+    }
+
+    const depthIn = Math.ceil(rVal / spec.rPerIn);
+    const boardFt = area * depthIn;
+    const proIns: Tier = [boardFt * spec.ratePerBdFt[0], boardFt * spec.ratePerBdFt[1], boardFt * spec.ratePerBdFt[2]];
+    const tot: Tier = [proIns[0] + sealCost[0], proIns[1] + sealCost[1], proIns[2] + sealCost[2]];
+
+    return {
+      rows: [
+        { label: 'Board feet needed', value: `${c.int(boardFt)} bd ft`, primary: true, note: `${depthIn} in depth` },
+        { label: 'Spray depth', value: c.qty(depthIn, 'in', 0), primary: true, note: `target R-${rVal}` },
+        { label: 'Pro installed (avg)', value: c.usd(tot[1]), primary: true },
+        { label: 'Spray foam (range)', value: `${c.usd(proIns[0])} – ${c.usd(proIns[2])}` },
+        { label: 'Prep & air sealing', value: seal ? `${c.usd(sealCost[0])} – ${c.usd(sealCost[2])}` : `${c.usd(0)} (excluded)` },
+        { label: `Avg. pro per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: '2026 US pro spray foam cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Open rafters' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Tight roof deck' },
+      },
+    };
+  });
+</script>

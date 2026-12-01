@@ -1,0 +1,49 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
+import { PILLARS, pillarUrl } from '../data/tools';
+---
+<PageLayout
+  title={`About ${SITE_NAME}`}
+  heading={`About ${SITE_NAME}`}
+  description={`${SITE_NAME} builds free, fast and private home improvement calculators that help homeowners and DIYers estimate materials and costs before they buy.`}
+>
+  <p>
+    {SITE_NAME} is a free collection of home improvement and DIY calculators for homeowners, renters, landlords and weekend builders in
+    the United States, the United Kingdom and Canada. Our goal is simple: help you figure out <strong>how much material to buy</strong> and
+    <strong>roughly what it will cost</strong> — in seconds, without spreadsheets or sign-ups.
+  </p>
+
+  <h2>What we offer</h2>
+  <ul>
+    {PILLARS.map((p) => <li><a href={pillarUrl(p.slug)}>{p.name} calculators</a></li>)}
+  </ul>
+
+  <h2>How our calculators work</h2>
+  <p>
+    Each tool uses standard industry formulas and widely published rules of thumb — such as shingle bundles per roofing square, premix
+    concrete bag yields, and typical paint coverage rates. Every calculator page explains its formula so you can check the math
+    yourself. All calculations run locally in your web browser; we never receive the measurements you enter.
+  </p>
+
+  <h2>Accuracy and limitations</h2>
+  <p>
+    Our results are planning estimates. Real-world quantities depend on site conditions, product specifications, local building codes
+    and installation methods, and prices vary by region, supplier and season. Always confirm quantities with your supplier and get
+    written quotes from licensed, insured contractors for professional work.
+  </p>
+
+  <h2 id="disclosure">How we keep the site free</h2>
+  <p>
+    {SITE_NAME} is supported by display advertising (including Google AdSense) and by affiliate or referral partnerships. When you click
+    a "Compare Free Contractor Quotes" or "Shop Materials" link we may earn a commission at no extra cost to you. These relationships
+    never change the results of our calculators. Read our full <a href="/terms/#affiliate-disclosure">affiliate disclosure</a> and
+    <a href="/privacy-policy/">privacy policy</a>.
+  </p>
+
+  <h2>Get in touch</h2>
+  <p>
+    Spotted an error or have an idea for a new calculator? We'd love to hear from you — email
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or visit our <a href="/contact/">contact page</a>.
+  </p>
+</PageLayout>

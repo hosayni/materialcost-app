@@ -1,0 +1,44 @@
+---
+import { DISCLAIMER, SITE_NAME, SITE_TAGLINE } from '../config/site';
+import { PILLARS, featuredTools, pillarUrl, toolUrl } from '../data/tools';
+
+const year = new Date().getFullYear();
+---
+<footer class="mt-16 border-t border-slate-200 bg-white text-sm text-slate-600">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <p class="mb-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900" role="note">
+      <strong class="font-semibold">Disclaimer:</strong> {DISCLAIMER}
+    </p>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="text-base font-extrabold text-slate-900">Material<span class="text-brand-700">Cost</span></p>
+        <p class="mt-2">{SITE_TAGLINE}. Built for homeowners and DIYers in the US, UK and Canada.</p>
+      </div>
+      <div>
+        <p class="mb-2 font-semibold text-slate-900">Categories</p>
+        <ul class="space-y-1.5">
+          {PILLARS.map((p) => <li><a class="hover:text-brand-700" href={pillarUrl(p.slug)}>{p.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="mb-2 font-semibold text-slate-900">Popular tools</p>
+        <ul class="space-y-1.5">
+          {featuredTools().map((t) => <li><a class="hover:text-brand-700" href={toolUrl(t)}>{t.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="mb-2 font-semibold text-slate-900">Company</p>
+        <ul class="space-y-1.5">
+          <li><a class="hover:text-brand-700" href="/about/">About</a></li>
+          <li><a class="hover:text-brand-700" href="/contact/">Contact</a></li>
+          <li><a class="hover:text-brand-700" href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a class="hover:text-brand-700" href="/terms/">Terms of Use</a></li>
+          <li><a class="hover:text-brand-700" href="/terms/#affiliate-disclosure">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-10 border-t border-slate-100 pt-6 text-xs text-slate-500">
+      © {year} {SITE_NAME}. All calculations run privately in your browser — nothing you enter is sent to our servers.
+    </p>
+  </div>
+</footer>

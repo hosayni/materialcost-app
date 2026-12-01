@@ -1,0 +1,155 @@
+---
+import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
+import Field from '../../components/Field.astro';
+import SelectField from '../../components/SelectField.astro';
+import CheckboxField from '../../components/CheckboxField.astro';
+import { getTool } from '../../data/tools';
+
+const tool = getTool('yard', 'gravel-calculator');
+
+const gravelTypes = [
+  { value: 'crushed', label: '#57 Crushed Stone ($50/ton)' },
+  { value: 'roadbase', label: 'Crusher Run / Road Base ($42/ton)' },
+  { value: 'pea', label: 'Pea Gravel ($58/ton)' },
+  { value: 'river', label: 'River Rock ($95/ton)' },
+];
+
+const wastes = [
+  { value: 5, label: '5%' },
+  { value: 10, label: '10% (typical)' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many tons are in a cubic yard of gravel?',
+    a: 'Most crushed stone and pea gravel weighs 1.35 to 1.45 tons (2,700 to 2,900 lb) per cubic yard depending on stone type and moisture. Crushed #57 limestone averages 1.40 tons per cubic yard.',
+  },
+  {
+    q: 'How deep should a gravel driveway be?',
+    a: 'New gravel driveways over soil need 6 to 8 inches total—usually a 4-inch base layer of compactable crusher run topped with 3 to 4 inches of clean #57 crushed stone. Topping up an existing driveway typically takes 2 to 4 inches.',
+  },
+  {
+    q: 'How much does a gravel driveway cost in 2026?',
+    a: 'Bulk #57 crushed stone runs $35 to $70 per ton plus $100 to $225 for dump-truck delivery. Including spreading, grading, and compaction labor, a 600 sq ft driveway at 4 inches deep averages $1,710 ($1,099 low to $2,524 high).',
+  },
+  {
+    q: 'What is the best gravel for a driveway that will not rut?',
+    a: 'Angular crushed stone (#57 limestone, granite, or crusher run with fines) locks together under vehicle tires. Avoid rounded pea gravel or river rock on driveways because smooth pebbles roll and scatter easily.',
+  },
+  {
+    q: 'Should I put landscape fabric under driveway gravel?',
+    a: 'Use woven geotextile stabilization fabric—not thin weed cloth—over clay or soft soil before laying driveway stone so heavy vehicles do not press the aggregate down into mud.',
+  },
+];
+---
+<CalculatorLayout tool={tool} faqs={faqs}>
+  <Field name="area" label="Area to cover" unit="sqft" value={600} step={25} />
+  <Field name="depth" label="Depth" unit="in" value={4} step={0.5} min={1} max={18} />
+  <SelectField name="gravelType" label="Gravel type" options={gravelTypes} selected="crushed" class="col-span-2 sm:col-span-1" />
+  <SelectField name="waste" label="Compaction / waste" options={wastes} selected={10} />
+  <CheckboxField name="includeInstall" label="Include grading & compaction labor" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Fragment slot="content">
+    <h2>How the gravel calculator estimates cubic yards, tons, and cost</h2>
+    <p>
+      Quarries and landscape yards measure stone by volume (cubic yards) when loading dump trucks, then weigh and bill the order by the
+      ton. Because different aggregates have different void spaces and rock densities, converting volume cleanly to tonnage prevents
+      shortages or surprise dump-truck overweight charges.
+    </p>
+
+    <h3>Gravel volume &amp; tonnage formula</h3>
+    <ol>
+      <li><code>Volume (cu ft) = area (sq ft) × (depth in inches ÷ 12) × (1 + waste %)</code></li>
+      <li><code>Cubic yards = volume cu ft ÷ 27</code></li>
+      <li><code>Tons needed = cubic yards × stone density</code> (1.35 to 1.45 tons/cu yd)</li>
+      <li><code>Total cost = (tons × stone $/ton) + delivery fee ($100–$225) + grading labor</code></li>
+    </ol>
+
+    <h3>Worked 2026 example (600 sq ft driveway, 4 in deep, #57 Crushed Stone, 10% waste)</h3>
+    <ul>
+      <li><strong>Volume:</strong> 600 × (4 ÷ 12) × 1.10 = 220 cu ft → 220 ÷ 27 = <strong>8.15 cubic yards</strong>.</li>
+      <li><strong>Weight (1.40 tons/cu yd):</strong> 8.15 × 1.40 = <strong>11.41 tons</strong>.</li>
+      <li><strong>Stone materials ($35–$70/ton):</strong> $399 low · $570 average · $799 high (plus $100–$225 dump delivery).</li>
+      <li><strong>Grading &amp; compaction labor ($1.00–$2.50/sq ft):</strong> $600 low · $990 average · $1,500 high.</li>
+      <li><strong>Total 2026 installed cost:</strong> <strong>$1,099 low</strong> · <strong>$1,710 average</strong> ($2.85/sq ft) · <strong>$2,524 high</strong>.</li>
+    </ul>
+
+    <h3>2026 US gravel prices &amp; weights by stone type</h3>
+    <table>
+      <thead>
+        <tr><th>Aggregate type</th><th>Tons / cu yd</th><th>2026 price / ton</th><th>Best project use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Crusher Run / Road Base</td><td>1.45</td><td>$28–$60</td><td>Compacted base under asphalt or pavers</td></tr>
+        <tr><td>#57 Crushed Stone</td><td>1.40</td><td>$35–$70</td><td>Driveway top coat, French drains, shed pads</td></tr>
+        <tr><td>Pea Gravel (3/8 in)</td><td>1.42</td><td>$40–$82</td><td>Walkways, patios, play areas, dog runs</td></tr>
+        <tr><td>Decorative River Rock</td><td>1.35</td><td>$65–$135</td><td>Garden borders, dry creek beds, drainage swales</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Delivery, fabric &amp; site prep tips for gravel driveways</h3>
+    <p>
+      Dump-truck haul fees scale rapidly with mileage from the local quarry, while spreading gravel yourself with a wheelbarrow or
+      rented compact track loader saves roughly $600 to $1,500 on mid-size driveways. Single-axle residential dump trucks typically haul
+      10 to 15 tons per load; if your driveway requires 20+ tons, ordering one tandem-axle truck avoids paying two separate delivery fees.
+    </p>
+    <p>
+      For long-lasting driveways, always crown the center slightly (about 2% slope) so rainwater sheds off the stone instead of pooling in
+      tire tracks, and lay non-rotting woven geotextile fabric over muddy subgrades before dumping. Installing steel or timber driveway
+      edging also keeps loose pea gravel or #57 stone from migrating into adjacent lawn turf, reducing annual top-up refills and string-trimmer
+      stone hazards along borders, walkways, and planted beds. Requesting clean washed stone instead of dusty quarry fines also prevents
+      muddy tracking onto garage floors. Upgrading to blacktop or concrete? Compare
+      costs with our <a href="/yard/asphalt-calculator/">Asphalt Calculator</a>, <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>, or
+      estimate soil and mulch beds using our <a href="/yard/topsoil-calculator/">Topsoil Calculator</a>.
+    </p>
+  </Fragment>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../scripts/calculator';
+
+  type Tier = [number, number, number];
+  const GRAVELS: Record<string, { density: number; price: Tier }> = {
+    crushed: { density: 1.4, price: [35, 50, 70] },
+    roadbase: { density: 1.45, price: [28, 42, 60] },
+    pea: { density: 1.42, price: [40, 58, 82] },
+    river: { density: 1.35, price: [65, 95, 135] },
+  };
+  const DELIVERY: Tier = [100, 150, 225];
+  const INSTALL: Tier = [1.0, 1.65, 2.5];
+
+  initCalculator((c) => {
+    const area = c.num('area');
+    const depth = c.num('depth');
+    const waste = c.num('waste') / 100;
+    const g = GRAVELS[c.str('gravelType')];
+    const install = c.bool('includeInstall');
+    if (!(area > 0 && depth > 0 && g)) return null;
+
+    const cuft = area * (depth / 12) * (1 + waste);
+    const yd3 = cuft / 27;
+    const tons = yd3 * g.density;
+
+    const mat: Tier = [tons * g.price[0], tons * g.price[1], tons * g.price[2]];
+    const lab: Tier = install ? [area * INSTALL[0], area * INSTALL[1], area * INSTALL[2]] : [0, 0, 0];
+    const tot: Tier = [mat[0] + DELIVERY[0] + lab[0], mat[1] + DELIVERY[1] + lab[1], mat[2] + DELIVERY[2] + lab[2]];
+
+    return {
+      rows: [
+        { label: 'Gravel volume', value: c.qty(yd3, 'yd3', 2), primary: true, note: `incl. ${Math.round(waste * 100)}% waste` },
+        { label: 'Weight needed', value: c.qty(tons, 'ton', 2), primary: true },
+        { label: 'Avg. total cost', value: c.usd(tot[1]), primary: true, note: install ? 'incl. grading' : 'materials + delivery' },
+        { label: 'Gravel materials (range)', value: `${c.usd(mat[0])} – ${c.usd(mat[2])}` },
+        { label: 'Dump-truck delivery', value: `${c.usd(DELIVERY[0])} – ${c.usd(DELIVERY[2])}` },
+        { label: 'Grading & compaction', value: install ? `${c.usd(lab[0])} – ${c.usd(lab[2])}` : `${c.usd(0)} (DIY spread)` },
+        { label: `Avg. cost per ${c.unit('sqft')}`, value: c.usd(tot[1] / c.conv(area, 'sqft')), total: true },
+      ],
+      tiers: {
+        heading: install ? '2026 US installed gravel cost' : '2026 US delivered gravel cost',
+        low: { label: 'Low', value: c.usd(tot[0]), note: 'Local quarry / flat' },
+        avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
+        high: { label: 'High', value: c.usd(tot[2]), note: 'Long haul / fabric' },
+      },
+    };
+  });
+</script>
