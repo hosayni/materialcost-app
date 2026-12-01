@@ -7,12 +7,7 @@ const current = Astro.url.pathname;
 <header class="sticky top-0 z-40 border-b border-rule bg-surface">
   <div class="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
     <a href="/" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-ink" aria-label={`${SITE_NAME} home`}>
-      <span class="grid h-7 w-7 place-items-center rounded-md bg-blueprint text-white" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
-          <path d="M5 4v15h15v-4H9V4H5Z" />
-          <path d="M5 9h2M5 13h2M13 19v-2M17 19v-2" stroke-linecap="round" />
-        </svg>
-      </span>
+      <img src="/brand-icon.png" alt="" width="28" height="28" class="h-7 w-7 shrink-0" decoding="async" />
       <span class="text-base sm:text-lg">Material<span class="text-rust">Cost</span></span>
     </a>
     <nav aria-label="Calculator categories" class="ml-auto hidden md:block">

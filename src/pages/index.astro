@@ -11,6 +11,20 @@ const totalCount = TOOLS.length + CONCRETE_SIZES.length + ROOF_SIZES.length;
 const pillarCount = (slug: (typeof PILLARS)[number]['slug']) =>
   toolsInPillar(slug).length + (slug === 'concrete' ? CONCRETE_SIZES.length : slug === 'roofing' ? ROOF_SIZES.length : 0);
 
+const logoObject = {
+  '@type': 'ImageObject',
+  url: absUrl('/favicon-192x192.png'),
+  width: 192,
+  height: 192,
+};
+
+const organization = {
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: absUrl('/'),
+  logo: logoObject,
+};
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -19,13 +33,11 @@ const jsonLd = [
     url: absUrl('/'),
     description: SITE_DESCRIPTION,
     inLanguage: 'en',
+    publisher: organization,
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: absUrl('/'),
-    logo: absUrl('/favicon.svg'),
+    ...organization,
   },
 ];
 ---
