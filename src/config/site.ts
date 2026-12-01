@@ -12,7 +12,7 @@ export const SITE_TAGLINE = 'Free Home & DIY Material and Cost Estimators';
 export const SITE_DESCRIPTION =
   'Fast, free material and cost calculators for roofing, concrete, fencing, paint & drywall, flooring and yard projects. Imperial & metric, USD, GBP and CAD.';
 export const SITE_LOCALE = 'en';
-export const THEME_COLOR = '#0f766e';
+export const THEME_COLOR = '#1E3A5F';
 
 /** Derived — do not edit. */
 export const SITE_DOMAIN = new URL(SITE_URL).hostname;

@@ -4,13 +4,16 @@ import { PILLARS, pillarUrl } from '../data/tools';
 
 const current = Astro.url.pathname;
 ---
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-  <div class="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-    <a href="/" class="flex shrink-0 items-center gap-2 font-extrabold tracking-tight text-slate-900" aria-label={`${SITE_NAME} home`}>
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-700 text-white" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-5h4v5" /></svg>
+<header class="sticky top-0 z-40 border-b border-rule bg-surface">
+  <div class="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
+    <a href="/" class="flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-ink" aria-label={`${SITE_NAME} home`}>
+      <span class="grid h-7 w-7 place-items-center rounded-md bg-blueprint text-white" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+          <path d="M5 4v15h15v-4H9V4H5Z" />
+          <path d="M5 9h2M5 13h2M13 19v-2M17 19v-2" stroke-linecap="round" />
+        </svg>
       </span>
-      <span class="text-lg">Material<span class="text-brand-700">Cost</span></span>
+      <span class="text-base sm:text-lg">Material<span class="text-rust">Cost</span></span>
     </a>
     <nav aria-label="Calculator categories" class="ml-auto hidden md:block">
       <ul class="flex items-center gap-1 text-sm font-medium">
@@ -19,8 +22,15 @@ const current = Astro.url.pathname;
           const active = current.startsWith(href);
           return (
             <li>
-              <a href={href} class:list={['rounded-md px-2.5 py-1.5 transition-colors', active ? 'bg-brand-50 text-brand-800' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900']} aria-current={active ? 'page' : undefined}>
-                {p.name}
+              <a
+                href={href}
+                class:list={[
+                  'rounded-md px-2.5 py-1.5 transition-colors',
+                  active ? 'border border-rule bg-paper-alt font-semibold text-rust' : 'text-ink-2 hover:bg-paper hover:text-ink',
+                ]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {p.shortName ?? p.name}
               </a>
             </li>
           );
@@ -28,15 +38,22 @@ const current = Astro.url.pathname;
       </ul>
     </nav>
   </div>
-  <nav aria-label="Calculator categories (mobile)" class="border-t border-slate-100 md:hidden">
-    <ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-1.5 text-sm font-medium whitespace-nowrap [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_85%,transparent)]">
+  <nav aria-label="Calculator categories (mobile)" class="border-t border-rule bg-surface md:hidden">
+    <ul class="mx-auto flex max-w-5xl gap-1.5 overflow-x-auto px-4 py-1.5 text-xs font-medium whitespace-nowrap [scrollbar-width:none]">
       {PILLARS.map((p) => {
         const href = pillarUrl(p.slug);
         const active = current.startsWith(href);
         return (
           <li>
-            <a href={href} class:list={['inline-block rounded-full px-3 py-1', active ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700']} aria-current={active ? 'page' : undefined}>
-              {p.name}
+            <a
+              href={href}
+              class:list={[
+                'inline-block rounded-md px-2.5 py-1 transition-colors',
+                active ? 'bg-blueprint font-semibold text-white' : 'border border-rule bg-paper-alt text-ink-2',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {p.shortName ?? p.name}
             </a>
           </li>
         );

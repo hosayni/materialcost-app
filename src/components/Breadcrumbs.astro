@@ -8,15 +8,15 @@ interface Props {
 }
 const { items } = Astro.props;
 ---
-<nav aria-label="Breadcrumb" class="text-xs text-slate-500 sm:text-sm">
-  <ol class="flex flex-wrap items-center gap-1">
+<nav aria-label="Breadcrumb" class="font-mono text-xs text-muted">
+  <ol class="flex flex-wrap items-center gap-1.5">
     {items.map((c, i) => (
-      <li class="flex items-center gap-1">
-        {i > 0 && <span aria-hidden="true" class="text-slate-300">/</span>}
+      <li class="flex items-center gap-1.5">
+        {i > 0 && <span aria-hidden="true" class="text-rule-strong">/</span>}
         {i === items.length - 1 ? (
-          <span aria-current="page" class="text-slate-700">{c.name}</span>
+          <span aria-current="page" class="text-ink">{c.name}</span>
         ) : (
-          <a href={c.href} class="hover:text-brand-700 hover:underline">{c.name}</a>
+          <a href={c.href} class="transition-colors hover:text-rust hover:underline">{c.name}</a>
         )}
       </li>
     ))}

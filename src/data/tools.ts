@@ -3,6 +3,7 @@ import type { PillarKey } from '../config/site';
 export interface Pillar {
   slug: PillarKey;
   name: string;
+  shortName?: string;
   title: string;
   description: string;
   /** SVG path data (24×24, stroke-based). */
@@ -114,6 +115,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'yard',
     name: 'Yard & Landscaping',
+    shortName: 'Yard',
     title: 'Yard & Landscaping Calculators — Asphalt, Gravel, Topsoil & Decks',
     description:
       'Free yard and outdoor calculators: estimate asphalt driveway tonnage, gravel, topsoil and mulch cubic yards, deck lumber boards, and 2026 US project costs.',

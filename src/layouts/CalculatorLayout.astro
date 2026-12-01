@@ -1,23 +1,20 @@
 ---
 /**
- * CalculatorLayout — enforces the MaterialCost tool page contract:
- *  1. Calculator ABOVE THE FOLD (compact header → H1 → form, no hero).
- *  2. Result panel with reserved height (no CLS) + contextual CTA and FTC
- *     disclosure directly beneath it.
- *  3. CLS-safe ad slots (below calculator, mid-content, end of content).
+ * CalculatorLayout — enforces the MaterialCost workbench layout:
+ *  1. Compact left-aligned spec header (Breadcrumb → H1 → mono metadata → 2-sentence answer-first summary).
+ *  2. 2-Column Workbench above the fold:
+ *     - Left (7 cols): Inputs panel with unit & currency controls.
+ *     - Right (5 cols, sticky): Live Estimated Project Specs + Copy Specs button.
+ *  3. Editorial guide, "How We Estimate These Numbers" methodology box, hairline FAQ accordion,
+ *     and 3-column Related Tools strip.
  *  4. JSON-LD: WebApplication + FAQPage + BreadcrumbList.
- *  5. Mandatory disclaimer on every tool.
- *
- * Slots:
- *  - default  → calculator inputs (Field / SelectField / CheckboxField)
- *  - content  → long-form explainer article (H2s, formulas, tables)
  */
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import CtaBox from '../components/CtaBox.astro';
 import ToolCard from '../components/ToolCard.astro';
-import { ADSENSE, DISCLAIMER, ENABLE_MONETIZATION, LAST_UPDATED, SITE_NAME, absUrl } from '../config/site';
+import { ADSENSE, ENABLE_MONETIZATION, LAST_UPDATED, SITE_NAME, absUrl } from '../config/site';
 import { TOOLS, getPillar, pillarUrl, toolUrl, type Tool } from '../data/tools';
 
 export interface Faq {
@@ -44,7 +41,7 @@ const crumbs = [
 const related = [
   ...TOOLS.filter((t) => t.pillar === tool.pillar && t.slug !== tool.slug),
   ...TOOLS.filter((t) => t.pillar !== tool.pillar && t.featured),
-].slice(0, 4);
+].slice(0, 6);
 
 const jsonLd = [
   {
@@ -85,103 +82,198 @@ const jsonLd = [
 ];
 ---
 <BaseLayout title={tool.title} description={tool.description} path={path} jsonLd={jsonLd}>
-  <div class="mx-auto max-w-6xl px-4 pt-3 pb-4 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8">
-    <div class="min-w-0">
+  <div class="mx-auto max-w-5xl px-4 pt-5 pb-10">
+    <!-- ===== Compact Spec Header ===== -->
+    <header>
       <Breadcrumbs items={crumbs} />
-      <h1 class="mt-1.5 text-2xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-3xl">{tool.name}</h1>
-      <p class="mt-1 text-sm text-slate-600 sm:text-base">{tool.summary}</p>
+      <h1 class="mt-2 text-2xl leading-tight font-bold tracking-tight text-ink md:text-3xl">{tool.name}</h1>
+      <p class="mt-1.5 font-mono text-xs text-muted">
+        U.S. national ranges · Updated 2026 · 100% browser-based, no signup
+      </p>
+      <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-ink-2 sm:text-[15px]">{tool.summary}</p>
+    </header>
 
-      <!-- ===== Calculator (above the fold) ===== -->
-      <section aria-labelledby="calc-heading" class="mt-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5">
-        <h2 id="calc-heading" class="sr-only">{tool.name}</h2>
-        <form data-calc-form novalidate autocomplete="off">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <fieldset class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-sm font-medium">
+    <!-- ===== 2-Column Workbench (above the fold) ===== -->
+    <section aria-labelledby="calc-heading" class="mt-5 grid gap-5 lg:grid-cols-12 lg:items-start">
+      <h2 id="calc-heading" class="sr-only">{tool.name} inputs and estimated specs</h2>
+
+      <!-- Left Column: Inputs -->
+      <form
+        data-calc-form
+        novalidate
+        autocomplete="off"
+        class="overflow-hidden rounded-md border border-rule bg-surface lg:col-span-7"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule bg-paper-alt px-4 py-2.5">
+          <span class="font-mono text-[11px] font-semibold tracking-wider text-muted uppercase">Project Inputs</span>
+          <div class="flex items-center gap-2">
+            <fieldset class="inline-flex rounded-md border border-rule bg-paper p-0.5 font-mono text-xs">
               <legend class="sr-only">Units</legend>
               <label class="cursor-pointer">
                 <input type="radio" name="mc-units" value="imperial" class="peer sr-only" checked />
-                <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">Imperial</span>
+                <span class="block rounded px-2.5 py-1 text-muted transition-colors peer-checked:bg-surface peer-checked:font-semibold peer-checked:text-rust peer-focus-visible:ring-2 peer-focus-visible:ring-rust">
+                  Imperial
+                </span>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="mc-units" value="metric" class="peer sr-only" />
-                <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">Metric</span>
+                <span class="block rounded px-2.5 py-1 text-muted transition-colors peer-checked:bg-surface peer-checked:font-semibold peer-checked:text-rust peer-focus-visible:ring-2 peer-focus-visible:ring-rust">
+                  Metric
+                </span>
               </label>
             </fieldset>
-            <label class="flex items-center gap-2 text-sm text-slate-600">
-              <span class="sr-only sm:not-sr-only">Currency</span>
-              <select name="mc-currency" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm font-medium text-slate-800">
+            <label class="flex items-center">
+              <span class="sr-only">Currency</span>
+              <select
+                name="mc-currency"
+                class="rounded-md border border-rule bg-surface px-2 py-1 font-mono text-xs font-medium text-ink focus:border-rust focus:outline-none"
+              >
                 <option value="USD">USD $</option>
                 <option value="GBP">GBP £</option>
                 <option value="CAD">CAD C$</option>
               </select>
             </label>
           </div>
+        </div>
 
-          <div class="grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-3 sm:gap-y-3">
+        <div class="p-4 sm:p-5">
+          <div class="grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3">
             <slot />
           </div>
 
-          <div class="mt-3 flex gap-2 sm:mt-4">
-            <button type="submit" class="flex-1 rounded-lg bg-brand-700 px-4 py-2 font-semibold text-white sm:py-2.5 shadow-sm transition-colors hover:bg-brand-800 sm:flex-none sm:px-6">Calculate</button>
-            <button type="reset" class="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 sm:py-2.5 hover:bg-slate-50">Reset</button>
+          <div class="mt-4 flex items-center gap-2 border-t border-rule pt-4">
+            <button
+              type="submit"
+              class="rounded-md bg-rust px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rust-dark"
+            >
+              Calculate
+            </button>
+            <button
+              type="reset"
+              class="rounded-md border border-rule-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors hover:bg-paper"
+            >
+              Reset
+            </button>
           </div>
-        </form>
+        </div>
+      </form>
 
-        <!-- ===== Result (reserved height → zero CLS) ===== -->
-        <div class="mt-4 border-t border-slate-100 pt-3 sm:mt-5 sm:pt-4">
-          <h2 class="mb-2 text-sm font-semibold tracking-wide text-slate-500 uppercase">Your estimate</h2>
-          <div data-calc-result aria-live="polite" class="min-h-[168px]">
-            <noscript><p class="py-6 text-center text-sm text-slate-500">Please enable JavaScript to use this calculator.</p></noscript>
+      <!-- Right Column: Sticky Live Spec Sheet -->
+      <div class="overflow-hidden rounded-md border border-rule bg-surface lg:sticky lg:top-20 lg:col-span-5">
+        <div class="flex items-center justify-between gap-2 border-b border-rule bg-paper-alt px-4 py-2.5">
+          <h2 class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">Estimated Project Specs</h2>
+          <button
+            type="button"
+            data-copy-specs
+            class="inline-flex items-center gap-1 rounded border border-rule-strong bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:border-rust hover:text-rust"
+          >
+            Copy Specs
+          </button>
+        </div>
+
+        <div class="p-4">
+          <div data-calc-result aria-live="polite" class="min-h-[196px]">
+            <noscript>
+              <p class="py-8 text-center font-mono text-xs text-muted">Please enable JavaScript to calculate project specs.</p>
+            </noscript>
           </div>
         </div>
 
-        {/* Contextual CTA + FTC disclosure */}
-        {ENABLE_MONETIZATION && <CtaBox pillar={tool.pillar} type={tool.cta} />}
-      </section>
+        <p class="border-t border-rule bg-paper-alt px-4 py-2.5 text-[11px] leading-snug text-muted">
+          Planning estimate only — verify material counts &amp; contractor quotes locally.
+        </p>
 
-      {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.belowCalculator} format="rectangle" />}
-
-      <!-- ===== Long-form content ===== -->
-      <article class:list={['prose-mc', !ENABLE_MONETIZATION && 'mt-8']}>
-        <slot name="content" />
-      </article>
-
-      {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.inContent} format="in-article" />}
-
-      <!-- ===== FAQ ===== -->
-      {faqs.length > 0 && (
-        <section aria-labelledby="faq-heading" class="mt-8">
-          <h2 id="faq-heading" class="mb-3 text-xl font-bold text-slate-900 sm:text-2xl">Frequently asked questions</h2>
-          <div class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-            {faqs.map((f, i) => (
-              <details class="group p-4" open={i === 0}>
-                <summary class="flex cursor-pointer list-none items-start justify-between gap-3 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span class="mt-0.5 text-slate-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                </summary>
-                <p class="mt-2 text-slate-700">{f.a}</p>
-              </details>
-            ))}
+        {ENABLE_MONETIZATION && (
+          <div class="border-t border-rule px-4 pb-4">
+            <CtaBox pillar={tool.pillar} type={tool.cta} />
           </div>
-        </section>
-      )}
-
-      <p class="mt-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="note">
-        <strong>Disclaimer:</strong> {DISCLAIMER}
-      </p>
-      <p class="mt-3 text-xs text-slate-500">Last updated: <time datetime={updated}>{new Date(updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>
-    </div>
-
-    <!-- ===== Sidebar ===== -->
-    <aside class="mt-10 lg:mt-0" aria-label="Related calculators">
-      <div class="lg:sticky lg:top-20">
-        <h2 class="mb-3 text-base font-bold text-slate-900">Related calculators</h2>
-        <ul class="space-y-3">
-          {related.map((t) => <li><ToolCard tool={t} /></li>)}
-        </ul>
-        <a href={pillarUrl(pillar.slug)} class="mt-3 inline-block text-sm font-medium text-brand-700 hover:underline">All {pillar.name} calculators →</a>
-        {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.sidebar} format="rectangle" class="hidden lg:block" />}
+        )}
       </div>
-    </aside>
+    </section>
+
+    {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.belowCalculator} format="rectangle" />}
+
+    <!-- ===== Editorial Guide ===== -->
+    <article class:list={['prose-mc max-w-4xl', !ENABLE_MONETIZATION && 'mt-10']}>
+      <slot name="content" />
+    </article>
+
+    {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.inContent} format="in-article" />}
+
+    <!-- ===== Methodology Note (E-E-A-T) ===== -->
+    <section
+      aria-labelledby="methodology-heading"
+      class="mt-10 max-w-4xl rounded-md border border-rule border-l-[3px] border-l-blueprint bg-surface p-4 sm:p-5"
+    >
+      <h2 id="methodology-heading" class="font-mono text-xs font-semibold tracking-wider text-blueprint uppercase">
+        How We Estimate These Numbers
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-2">
+        Material quantities are derived from manufacturer coverage ratings, nominal vs. actual lumber and sheet sizes, and standard trade
+        cut-waste allowances. Calculations execute directly in your browser using deterministic formulas so you can verify every line
+        item before ordering supplies.
+      </p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-2">
+        Installed <strong class="font-semibold text-ink">Low</strong>, <strong class="font-semibold text-ink">Average</strong>, and{' '}
+        <strong class="font-semibold text-ink">High</strong> ranges reflect 2026 U.S. supply pricing combined with typical regional crew
+        rates, tear-out disposal, and site access premiums—spanning lower-cost rural markets on the low end to high-rate metro markets on
+        the high end.
+      </p>
+    </section>
+
+    <!-- ===== FAQ Accordion ===== -->
+    {faqs.length > 0 && (
+      <section aria-labelledby="faq-heading" class="mt-10 max-w-4xl">
+        <h2 id="faq-heading" class="mb-3 text-xl font-bold tracking-tight text-ink sm:text-[22px]">
+          Frequently asked questions
+        </h2>
+        <div class="divide-y divide-rule rounded-md border border-rule bg-surface">
+          {faqs.map((f, i) => (
+            <details class="group px-4 py-3.5" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-semibold text-ink sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                <span>{f.q}</span>
+                <span class="mt-0.5 shrink-0 font-mono text-base leading-none text-muted group-open:hidden" aria-hidden="true">
+                  +
+                </span>
+                <span class="mt-0.5 hidden shrink-0 font-mono text-base leading-none text-rust group-open:inline" aria-hidden="true">
+                  −
+                </span>
+              </summary>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- ===== Related Tools Strip (3 columns) ===== -->
+    <section aria-labelledby="related-heading" class="mt-10 border-t border-rule pt-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="related-heading" class="text-lg font-bold tracking-tight text-ink">Related tools</h2>
+        <a href={pillarUrl(pillar.slug)} class="font-mono text-xs font-medium text-rust hover:underline">
+          All {pillar.name} calculators →
+        </a>
+      </div>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((t) => (
+          <li>
+            <ToolCard tool={t} />
+          </li>
+        ))}
+      </ul>
+      {ENABLE_MONETIZATION && <AdSlot slot={ADSENSE.slots.sidebar} format="rectangle" class="mt-8" />}
+    </section>
+
+    <p class="mt-8 font-mono text-xs text-muted">
+      Last updated:{' '}
+      <time datetime={updated}>
+        {new Date(updated + 'T00:00:00Z').toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC',
+        })}
+      </time>
+    </p>
   </div>
 </BaseLayout>

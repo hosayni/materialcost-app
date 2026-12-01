@@ -1,15 +1,26 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-accent-500: #f97316;
-  --color-accent-600: #ea580c;
-  --color-accent-700: #c2410c;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: #F7F6F2;
+  --color-paper-alt: #FAFAF8;
+  --color-paper-thead: #F1EFEA;
+  --color-surface: #FFFFFF;
+  --color-rule: #E2DFD7;
+  --color-rule-strong: #CFCBC0;
+  --color-ink: #1C1917;
+  --color-ink-2: #44403C;
+  --color-muted: #78716C;
+  --color-rust: #C2410C;
+  --color-rust-dark: #9A3412;
+  --color-rust-tint: #FFF7ED;
+  --color-blueprint: #1E3A5F;
+  --color-blueprint-tint: #EFF4F9;
+
+  --color-accent-600: #C2410C;
+  --color-accent-700: #9A3412;
 }
 
 @layer base {
@@ -18,10 +29,10 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-700;
+    @apply outline-2 outline-offset-2 outline-rust;
   }
   input[type='number'] {
     -moz-appearance: textfield;
@@ -36,47 +47,46 @@
 
 @layer components {
   .prose-mc {
-    @apply text-slate-700 leading-relaxed;
+    @apply text-ink-2 leading-relaxed;
   }
   .prose-mc h2 {
-    @apply mt-8 mb-3 text-xl font-bold text-slate-900 sm:text-2xl;
+    @apply mt-9 mb-3 border-b border-rule pb-2 text-xl font-bold tracking-tight text-ink sm:text-[22px];
   }
   .prose-mc h3 {
-    @apply mt-6 mb-2 text-lg font-semibold text-slate-900;
+    @apply mt-6 mb-2 text-base font-semibold tracking-tight text-ink sm:text-lg;
   }
   .prose-mc p {
     @apply mb-4;
   }
   .prose-mc ul {
-    @apply mb-4 list-disc space-y-1 pl-5;
+    @apply mb-4 list-disc space-y-1.5 pl-5;
   }
   .prose-mc ol {
-    @apply mb-4 list-decimal space-y-1 pl-5;
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
   }
   .prose-mc a {
-    @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800;
+    @apply font-medium text-rust underline decoration-rust/40 underline-offset-2 hover:text-rust-dark;
   }
   .prose-mc table {
-    @apply mb-4 w-full border-collapse text-sm;
+    @apply mb-5 w-full border-collapse text-sm;
   }
-  .prose-mc th,
-  .prose-mc td {
-    @apply border border-slate-200 px-3 py-2 text-left;
+  .prose-mc thead th {
+    @apply border-y border-rule bg-paper-thead px-3 py-2 text-left font-mono text-[11px] font-semibold tracking-wider text-ink uppercase;
   }
-  .prose-mc th {
-    @apply bg-slate-100 font-semibold text-slate-900;
+  .prose-mc tbody td {
+    @apply border-b border-rule px-3 py-2.5 text-ink-2 tabular-nums;
   }
   .prose-mc code {
-    @apply rounded bg-slate-100 px-1 py-0.5 text-sm;
+    @apply rounded border border-rule bg-paper-alt px-1.5 py-0.5 font-mono text-[13px] text-ink;
   }
 
   .mc-input {
-    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm transition-colors placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none sm:py-2.5;
+    @apply block w-full rounded-md border border-rule-strong bg-surface px-3 py-2 font-mono text-sm font-medium text-ink tabular-nums transition-colors placeholder:text-muted focus:border-rust focus:ring-2 focus:ring-rust/15 focus:outline-none sm:text-[15px];
   }
   .mc-select {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 shadow-sm transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none sm:py-2.5;
+    @apply w-full rounded-md border border-rule-strong bg-surface px-2.5 py-2 text-sm font-medium text-ink transition-colors focus:border-rust focus:ring-2 focus:ring-rust/15 focus:outline-none sm:text-[15px];
   }
   .mc-label {
-    @apply mb-0.5 block truncate text-xs font-medium text-slate-700 sm:mb-1 sm:text-sm;
+    @apply mb-1 block truncate font-mono text-[11px] font-semibold tracking-wider text-muted uppercase;
   }
 }

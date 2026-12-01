@@ -4,41 +4,41 @@ import { PILLARS, featuredTools, pillarUrl, toolUrl } from '../data/tools';
 
 const year = new Date().getFullYear();
 ---
-<footer class="mt-16 border-t border-slate-200 bg-white text-sm text-slate-600">
-  <div class="mx-auto max-w-6xl px-4 py-10">
-    <p class="mb-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900" role="note">
-      <strong class="font-semibold">Disclaimer:</strong> {DISCLAIMER}
+<footer class="mt-14 border-t border-rule bg-surface text-sm text-ink-2">
+  <div class="mx-auto max-w-5xl px-4 py-10">
+    <p class="mb-8 rounded-md border border-rule bg-paper-alt px-4 py-3 text-xs leading-relaxed text-ink-2" role="note">
+      <strong class="font-mono font-semibold tracking-wide text-ink uppercase">Planning note:</strong> {DISCLAIMER}
     </p>
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <p class="text-base font-extrabold text-slate-900">Material<span class="text-brand-700">Cost</span></p>
-        <p class="mt-2">{SITE_TAGLINE}. Built for homeowners and DIYers in the US, UK and Canada.</p>
+        <p class="text-base font-bold tracking-tight text-ink">Material<span class="text-rust">Cost</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-muted">{SITE_TAGLINE}. Built for homeowners, DIYers, and tradespeople in the US, UK, and Canada.</p>
       </div>
       <div>
-        <p class="mb-2 font-semibold text-slate-900">Categories</p>
-        <ul class="space-y-1.5">
-          {PILLARS.map((p) => <li><a class="hover:text-brand-700" href={pillarUrl(p.slug)}>{p.name}</a></li>)}
+        <p class="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-muted uppercase">Categories</p>
+        <ul class="space-y-1.5 text-sm">
+          {PILLARS.map((p) => <li><a class="transition-colors hover:text-rust" href={pillarUrl(p.slug)}>{p.name}</a></li>)}
         </ul>
       </div>
       <div>
-        <p class="mb-2 font-semibold text-slate-900">Popular tools</p>
-        <ul class="space-y-1.5">
-          {featuredTools().map((t) => <li><a class="hover:text-brand-700" href={toolUrl(t)}>{t.name}</a></li>)}
+        <p class="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-muted uppercase">Popular tools</p>
+        <ul class="space-y-1.5 text-sm">
+          {featuredTools().map((t) => <li><a class="transition-colors hover:text-rust" href={toolUrl(t)}>{t.name}</a></li>)}
         </ul>
       </div>
       <div>
-        <p class="mb-2 font-semibold text-slate-900">Company</p>
-        <ul class="space-y-1.5">
-          <li><a class="hover:text-brand-700" href="/about/">About</a></li>
-          <li><a class="hover:text-brand-700" href="/contact/">Contact</a></li>
-          <li><a class="hover:text-brand-700" href="/privacy-policy/">Privacy Policy</a></li>
-          <li><a class="hover:text-brand-700" href="/terms/">Terms of Use</a></li>
-          {ENABLE_MONETIZATION && <li><a class="hover:text-brand-700" href="/terms/#affiliate-disclosure">Affiliate Disclosure</a></li>}
+        <p class="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-muted uppercase">Company</p>
+        <ul class="space-y-1.5 text-sm">
+          <li><a class="transition-colors hover:text-rust" href="/about/">About</a></li>
+          <li><a class="transition-colors hover:text-rust" href="/contact/">Contact</a></li>
+          <li><a class="transition-colors hover:text-rust" href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a class="transition-colors hover:text-rust" href="/terms/">Terms of Use</a></li>
+          {ENABLE_MONETIZATION && <li><a class="transition-colors hover:text-rust" href="/terms/#affiliate-disclosure">Affiliate Disclosure</a></li>}
         </ul>
       </div>
     </div>
-    <p class="mt-10 border-t border-slate-100 pt-6 text-xs text-slate-500">
-      © {year} {SITE_NAME}. All calculations run privately in your browser — nothing you enter is sent to our servers.
+    <p class="mt-10 border-t border-rule pt-6 font-mono text-xs text-muted">
+      © {year} {SITE_NAME}. All calculations run locally in your browser — no inputs leave your device.
     </p>
   </div>
 </footer>

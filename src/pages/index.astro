@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ToolCard from '../components/ToolCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Icon from '../components/Icon.astro';
 import { ADSENSE, ENABLE_MONETIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absUrl } from '../config/site';
-import { PILLARS, featuredTools, pillarUrl, toolsInPillar } from '../data/tools';
+import { PILLARS, TOOLS, pillarUrl, toolUrl, toolsInPillar } from '../data/tools';
 import { CONCRETE_SIZES, slabSizeUrl } from '../data/concreteSizes';
 import { ROOF_SIZES, roofSizeUrl } from '../data/roofSizes';
 
-const featured = featuredTools();
+const totalCount = TOOLS.length + CONCRETE_SIZES.length + ROOF_SIZES.length;
 const pillarCount = (slug: (typeof PILLARS)[number]['slug']) =>
   toolsInPillar(slug).length + (slug === 'concrete' ? CONCRETE_SIZES.length : slug === 'roofing' ? ROOF_SIZES.length : 0);
 
@@ -31,94 +30,232 @@ const jsonLd = [
 ];
 ---
 <BaseLayout title={`${SITE_NAME} — ${SITE_TAGLINE}`} description={SITE_DESCRIPTION} path="/" jsonLd={jsonLd}>
-  <!-- Hero -->
-  <section class="border-b border-slate-200 bg-gradient-to-b from-brand-50 to-white">
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <p class="text-sm font-semibold tracking-wide text-brand-700 uppercase">US · UK · Canada</p>
-      <h1 class="mt-2 max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-        Know exactly what to buy — and what it will cost.
-      </h1>
-      <p class="mt-4 max-w-2xl text-lg text-slate-600">
-        Free, instant material and cost calculators for roofing, concrete, fencing, paint, flooring and yard projects. Imperial or
-        metric, priced in $, £ or C$. No sign-up, no data leaves your browser.
+  <!-- Compact Left-Aligned Header + Quick Search -->
+  <section class="border-b border-rule bg-surface">
+    <div class="mx-auto max-w-5xl px-4 py-7 sm:py-9">
+      <p class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">
+        U.S. Construction &amp; Trade Estimators · 2026 Rates
       </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="#tools" class="rounded-lg bg-brand-700 px-5 py-3 font-semibold text-white shadow-sm hover:bg-brand-800">Browse calculators</a>
-        <a href="/concrete/slab-calculator/" class="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50">Try the concrete calculator</a>
+      <h1 class="mt-1.5 text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+        Construction Material &amp; Cost Calculators
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2 sm:text-[15px]">
+        Instant quantity takeoffs and 2026 U.S. cost ranges across roofing, concrete, fencing, paint &amp; drywall, flooring, and yard
+        work. Imperial or metric, priced in USD, GBP, or CAD—no sign-up, zero tracking.
+      </p>
+
+      <div class="mt-4 max-w-xl">
+        <label for="tool-filter" class="sr-only">Filter calculators</label>
+        <div class="relative">
+          <svg
+            viewBox="0 0 24 24"
+            class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="tool-filter"
+            type="search"
+            data-tool-filter
+            autocomplete="off"
+            placeholder={`Filter ${totalCount} tools & size guides (e.g. 20x20 slab, metal roof, drywall, gravel)...`}
+            class="w-full rounded-md border border-rule-strong bg-paper-alt py-2.5 pr-20 pl-9 text-sm text-ink placeholder:text-muted focus:border-rust focus:bg-surface focus:ring-2 focus:ring-rust/15 focus:outline-none"
+          />
+          <span
+            data-filter-count
+            class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[11px] text-muted"
+          >
+            {totalCount} tools
+          </span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Pillars -->
-  <section id="tools" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-10" aria-labelledby="cat-heading">
-    <h2 id="cat-heading" class="text-2xl font-bold text-slate-900">Calculators by project</h2>
-    <ul class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-      {PILLARS.map((p) => (
-        <li>
-          <a href={pillarUrl(p.slug)} class="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-600 hover:shadow-md sm:p-5">
-            <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand-50 text-brand-700 group-hover:bg-brand-700 group-hover:text-white">
-              <Icon path={p.icon} />
-            </span>
-            <span class="mt-3 font-semibold text-slate-900">{p.name}</span>
-            <span class="mt-1 text-xs text-slate-500 sm:text-sm">{pillarCount(p.slug)} calculator{pillarCount(p.slug) === 1 ? '' : 's'}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   {ENABLE_MONETIZATION && (
-    <div class="mx-auto max-w-6xl px-4">
+    <div class="mx-auto max-w-5xl px-4">
       <AdSlot slot={ADSENSE.slots.inContent} format="leaderboard" class="my-2" />
     </div>
   )}
 
-  <!-- Featured -->
-  <section class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="feat-heading">
-    <h2 id="feat-heading" class="text-2xl font-bold text-slate-900">Featured tools</h2>
-    <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {featured.map((t) => <li><ToolCard tool={t} /></li>)}
-    </ul>
+  <!-- 6-Pillar Directory Grid (1-click access to all tools & size guides) -->
+  <section id="tools" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-8" aria-labelledby="dir-heading">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="dir-heading" class="font-mono text-xs font-semibold tracking-wider text-muted uppercase">
+        All Calculators by Trade Category
+      </h2>
+      <span class="font-mono text-xs text-muted">Click any tool to open workbench</span>
+    </div>
+
+    <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-directory-grid>
+      {PILLARS.map((p) => {
+        const items = toolsInPillar(p.slug);
+        return (
+          <section
+            data-pillar-card
+            aria-labelledby={`cat-${p.slug}`}
+            class="flex flex-col overflow-hidden rounded-md border border-rule bg-surface"
+          >
+            <div class="flex items-center justify-between border-b border-rule bg-paper-alt px-4 py-2.5">
+              <h3 id={`cat-${p.slug}`} class="text-sm font-semibold text-ink">
+                <a href={pillarUrl(p.slug)} class="inline-flex items-center gap-2 transition-colors hover:text-rust">
+                  <Icon path={p.icon} class="h-4 w-4 text-blueprint" />
+                  <span>{p.name}</span>
+                </a>
+              </h3>
+              <span class="font-mono text-[11px] text-muted">{pillarCount(p.slug)}</span>
+            </div>
+
+            <div class="flex flex-1 flex-col px-4 py-2">
+              <ul class="divide-y divide-rule/70">
+                {items.map((t) => (
+                  <li data-tool-item data-search={`${p.name} ${t.name} ${t.summary}`.toLowerCase()}>
+                    <a
+                      href={toolUrl(t)}
+                      class="group flex items-center justify-between gap-2 py-2 text-sm text-ink-2 transition-colors hover:text-rust"
+                    >
+                      <span>{t.name}</span>
+                      <span class="shrink-0 font-mono text-xs text-muted transition-colors group-hover:text-rust" aria-hidden="true">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {p.slug === 'concrete' && (
+                <div class="mt-auto border-t border-rule pt-3 pb-1.5" data-size-group>
+                  <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-muted uppercase">
+                    Slab Size Cost Guides (4″ &amp; 6″)
+                  </p>
+                  <ul class="grid grid-cols-3 gap-1.5">
+                    {CONCRETE_SIZES.map((s) => (
+                      <li
+                        data-tool-item
+                        data-search={`concrete slab size cost ${s.label} ${s.slug} ${s.length * s.width} sq ft`.toLowerCase()}
+                      >
+                        <a
+                          href={slabSizeUrl(s.slug)}
+                          class="block rounded border border-rule bg-paper-alt px-2 py-1 text-center font-mono text-xs font-medium text-ink-2 transition-colors hover:border-rust hover:bg-rust-tint hover:text-rust"
+                        >
+                          {s.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {p.slug === 'roofing' && (
+                <div class="mt-auto border-t border-rule pt-3 pb-1.5" data-size-group>
+                  <p class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-muted uppercase">
+                    Metal Roof Size Guides
+                  </p>
+                  <ul class="grid grid-cols-2 gap-1.5">
+                    {ROOF_SIZES.map((r) => (
+                      <li data-tool-item data-search={`metal roof cost ${r.label} ${r.slug} sq ft`.toLowerCase()}>
+                        <a
+                          href={roofSizeUrl(r.slug)}
+                          class="block rounded border border-rule bg-paper-alt px-2 py-1 text-center font-mono text-xs font-medium text-ink-2 transition-colors hover:border-rust hover:bg-rust-tint hover:text-rust"
+                        >
+                          {r.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <div data-filter-empty class="mt-4 hidden rounded-md border border-rule bg-surface p-6 text-center">
+      <p class="text-sm text-ink-2">No calculators match your search.</p>
+      <button
+        type="button"
+        data-filter-clear
+        class="mt-3 rounded-md border border-rule-strong bg-paper-alt px-3.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-rust hover:text-rust"
+      >
+        Clear filter
+      </button>
+    </div>
   </section>
 
-  <!-- Popular Size Cost Guides -->
-  <section class="mx-auto max-w-6xl px-4 pb-10" aria-labelledby="size-guides-heading">
-    <h2 id="size-guides-heading" class="text-xl font-bold text-slate-900">Popular 2026 size cost guides</h2>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2">
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
-        <p class="text-sm font-semibold text-slate-900">Concrete slab sizes (4″ &amp; 6″)</p>
-        <div class="mt-2.5 flex flex-wrap gap-2">
-          {CONCRETE_SIZES.map((s) => (
-            <a href={slabSizeUrl(s.slug)} class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800">{s.label} Slab</a>
-          ))}
-        </div>
+  <!-- Compact 3-Column Utility Spec Strip -->
+  <section class="mx-auto max-w-5xl px-4 pb-6" aria-label="Estimator standards">
+    <div class="grid gap-4 border-t border-rule pt-8 sm:grid-cols-3">
+      <div class="rounded-md border border-rule bg-surface p-4">
+        <p class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">Client-Side Math</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">
+          Every calculator runs locally in your browser with zero account walls and zero server logging.
+        </p>
       </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-4">
-        <p class="text-sm font-semibold text-slate-900">Metal roof footprints</p>
-        <div class="mt-2.5 flex flex-wrap gap-2">
-          {ROOF_SIZES.map((r) => (
-            <a href={roofSizeUrl(r.slug)} class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800">{r.label} Roof</a>
-          ))}
-        </div>
+      <div class="rounded-md border border-rule bg-surface p-4">
+        <p class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">Imperial &amp; Metric</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">
+          Toggle feet/meters, sq ft/m², or USD/GBP/CAD dynamically without losing precision or retyping inputs.
+        </p>
+      </div>
+      <div class="rounded-md border border-rule bg-surface p-4">
+        <p class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">Show-Your-Work Specs</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-2">
+          Each tool exposes its formula, waste allowance, worked example, and 2026 Low/Avg/High contractor range.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Why -->
-  <section class="border-y border-slate-200 bg-white">
-    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-3">
-      <div>
-        <h3 class="font-semibold text-slate-900">Instant & private</h3>
-        <p class="mt-1 text-sm text-slate-600">Every calculation runs in your browser. Nothing you type is uploaded or stored on our servers.</p>
-      </div>
-      <div>
-        <h3 class="font-semibold text-slate-900">Imperial or metric</h3>
-        <p class="mt-1 text-sm text-slate-600">Switch between feet and meters, gallons and liters, and price in USD, GBP or CAD with one tap.</p>
-      </div>
-      <div>
-        <h3 class="font-semibold text-slate-900">Show-your-work formulas</h3>
-        <p class="mt-1 text-sm text-slate-600">Each tool explains the math and industry rules of thumb so you can double-check before you buy.</p>
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    (() => {
+      const input = document.querySelector('[data-tool-filter]');
+      const countEl = document.querySelector('[data-filter-count]');
+      const cards = Array.from(document.querySelectorAll('[data-pillar-card]'));
+      const items = Array.from(document.querySelectorAll('[data-tool-item]'));
+      const emptyBox = document.querySelector('[data-filter-empty]');
+      const clearBtn = document.querySelector('[data-filter-clear]');
+      if (!input || !cards.length) return;
+
+      const applyFilter = () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+
+        items.forEach((el) => {
+          const hay = el.getAttribute('data-search') || '';
+          const match = !q || hay.includes(q);
+          el.classList.toggle('hidden', !match);
+          if (match) visible++;
+        });
+
+        cards.forEach((card) => {
+          const cardItems = Array.from(card.querySelectorAll('[data-tool-item]'));
+          const anyVisible = cardItems.some((el) => !el.classList.contains('hidden'));
+          card.classList.toggle('hidden', !anyVisible);
+
+          card.querySelectorAll('[data-size-group]').forEach((grp) => {
+            const grpItems = Array.from(grp.querySelectorAll('[data-tool-item]'));
+            grp.classList.toggle('hidden', !grpItems.some((el) => !el.classList.contains('hidden')));
+          });
+        });
+
+        if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+        if (emptyBox) emptyBox.classList.toggle('hidden', visible > 0);
+      };
+
+      input.addEventListener('input', applyFilter);
+      clearBtn?.addEventListener('click', () => {
+        input.value = '';
+        applyFilter();
+        input.focus();
+      });
+    })();
+  </script>
 </BaseLayout>

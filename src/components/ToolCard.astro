@@ -8,12 +8,12 @@ interface Props {
 const { tool } = Astro.props;
 const pillar = getPillar(tool.pillar);
 ---
-<a href={toolUrl(tool)} class="group flex h-full gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand-600 hover:shadow-md">
-  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
-    <Icon path={pillar.icon} class="h-5 w-5" />
+<a href={toolUrl(tool)} class="group flex h-full gap-3 rounded-md border border-rule bg-surface p-3.5 transition-colors hover:border-rust">
+  <span class="grid h-8 w-8 shrink-0 place-items-center rounded border border-rule bg-paper-alt text-blueprint transition-colors group-hover:border-rust/30 group-hover:text-rust">
+    <Icon path={pillar.icon} class="h-4 w-4" />
   </span>
-  <span>
-    <span class="block font-semibold text-slate-900 group-hover:text-brand-700">{tool.name}</span>
-    <span class="mt-0.5 block text-sm text-slate-600">{tool.summary}</span>
+  <span class="min-w-0">
+    <span class="block text-sm font-semibold leading-snug text-ink transition-colors group-hover:text-rust">{tool.name}</span>
+    <span class="mt-1 block text-xs leading-relaxed text-muted">{tool.summary}</span>
   </span>
 </a>

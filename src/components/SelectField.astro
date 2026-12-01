@@ -19,5 +19,5 @@ const id = `f-${name}`;
   <select id={id} name={name} class="mc-select" aria-describedby={hint ? `${id}-hint` : undefined}>
     {options.map((o) => <option value={o.value} selected={String(o.value) === String(selected)}>{o.label}</option>)}
   </select>
-  {hint && <p id={`${id}-hint`} class="mt-1 hidden text-xs text-slate-500 sm:block">{hint}</p>}
+  {hint && <p id={`${id}-hint`} class="mt-1 hidden text-[11px] leading-snug text-muted sm:block">{hint}</p>}
 </div>

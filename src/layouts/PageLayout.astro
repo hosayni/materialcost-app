@@ -28,8 +28,8 @@ const jsonLd = [
 <BaseLayout title={title} description={description} jsonLd={jsonLd} noindex={noindex}>
   <div class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs items={crumbs} />
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">{heading}</h1>
-    {updated && <p class="mt-1 text-sm text-slate-500">Last updated: {updated}</p>}
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{heading}</h1>
+    {updated && <p class="mt-1 font-mono text-xs text-muted">Last updated: {updated}</p>}
     <div class="prose-mc mt-6">
       <slot />
     </div>

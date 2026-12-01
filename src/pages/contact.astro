@@ -12,10 +12,15 @@ import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
     within 2 business days.
   </p>
 
-  <div class="not-prose my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-slate-500">Email</p>
-    <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 block text-xl font-bold text-brand-700 hover:underline">{CONTACT_EMAIL}</a>
-    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} feedback`)}`} class="mt-4 inline-flex rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-brand-800">Send us an email</a>
+  <div class="not-prose my-6 rounded-md border border-rule bg-surface p-5">
+    <p class="font-mono text-xs font-semibold tracking-wider text-muted uppercase">Email</p>
+    <a href={`mailto:${CONTACT_EMAIL}`} class="mt-1 block font-mono text-lg font-semibold text-rust hover:underline">{CONTACT_EMAIL}</a>
+    <a
+      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} feedback`)}`}
+      class="mt-4 inline-flex rounded-md bg-rust px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-rust-dark"
+    >
+      Send us an email
+    </a>
   </div>
 
   <h2>Helpful details to include</h2>
@@ -25,13 +30,13 @@ import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
     <li>What result you expected and why</li>
   </ul>
 
-  <h2>Partnerships & advertising</h2>
+  <h2>Partnerships &amp; advertising</h2>
   <p>
     Suppliers, manufacturers and contractor networks interested in working with {SITE_NAME} can reach us at the same address with
     "Partnership" in the subject line.
   </p>
 
-  <p class="text-sm text-slate-500">
+  <p class="text-sm text-muted">
     Please note: we can't provide project-specific engineering, structural or legal advice. For those questions, consult a licensed
     professional in your area.
   </p>

@@ -44,15 +44,15 @@ const faqs: Faq[] = [
 ];
 ---
 <CalculatorLayout tool={tool} faqs={faqs}>
-  <fieldset class="col-span-2 sm:col-span-3 inline-flex w-fit rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-sm font-medium">
+  <fieldset class="col-span-2 sm:col-span-3 inline-flex w-fit rounded-md border border-rule bg-paper p-0.5 font-mono text-xs font-medium">
     <legend class="sr-only">Estimate input mode</legend>
     <label class="cursor-pointer">
       <input type="radio" name="mode" value="yards" class="peer sr-only" checked />
-      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">By Cubic Yards</span>
+      <span class="block rounded px-3 py-1.5 text-muted transition-colors peer-checked:bg-surface peer-checked:font-semibold peer-checked:text-rust peer-focus-visible:ring-2 peer-focus-visible:ring-rust">By Cubic Yards</span>
     </label>
     <label class="cursor-pointer">
       <input type="radio" name="mode" value="slab" class="peer sr-only" />
-      <span class="block rounded-md px-3 py-1.5 text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">By Slab Dimensions</span>
+      <span class="block rounded px-3 py-1.5 text-muted transition-colors peer-checked:bg-surface peer-checked:font-semibold peer-checked:text-rust peer-focus-visible:ring-2 peer-focus-visible:ring-rust">By Slab Dimensions</span>
     </label>
   </fieldset>
 

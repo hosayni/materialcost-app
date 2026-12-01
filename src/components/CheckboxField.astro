@@ -7,7 +7,7 @@ interface Props {
 }
 const { name, label, checked = false, class: className = '' } = Astro.props;
 ---
-<label class:list={['flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 select-none', className]}>
-  <input type="checkbox" name={name} checked={checked} class="h-4 w-4 rounded border-slate-300 accent-brand-700" />
+<label class:list={['flex cursor-pointer items-center gap-2 rounded-md border border-rule bg-paper-alt px-3 py-2 text-xs font-medium leading-snug text-ink select-none transition-colors hover:border-rule-strong sm:text-[13px]', className]}>
+  <input type="checkbox" name={name} checked={checked} class="h-4 w-4 shrink-0 rounded border-rule-strong accent-rust" />
   {label}
 </label>
