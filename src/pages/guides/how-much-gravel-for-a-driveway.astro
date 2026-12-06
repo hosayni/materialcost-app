@@ -1,0 +1,99 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('how-much-gravel-for-a-driveway');
+
+const toc: TocItem[] = [
+  { id: 'depth-layers', label: 'New Driveway vs. Top-Off Depth (4" vs. 8")' },
+  { id: 'tons-chart', label: 'Gravel Tons & Cost by Driveway Size (2026)' },
+  { id: 'stone-types', label: 'Which Crushed Stone Size Works Best?' },
+  { id: 'compaction-delivery', label: 'Compaction Factor & Dump Truck Delivery Fees' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many tons of gravel do I need for a 12×40 driveway?',
+    a: 'For a 4-inch top-off on a 480 sq ft driveway, you need about 5.9 cubic yards—roughly 8.3 to 8.5 tons of crushed limestone. A brand-new 8-inch two-layer driveway on bare dirt needs 16.5 to 17 tons.',
+  },
+  {
+    q: 'Should I order gravel by the cubic yard or by the ton?',
+    a: 'Most quarries and landscape yards sell crushed stone by the ton and mulch by the cubic yard. Standard crushed limestone or granite weighs about 1.4 tons (2,800 lb) per loose cubic yard, though wet stone can reach 1.5 tons.',
+  },
+  {
+    q: 'What is the best gravel size for a driveway top layer?',
+    a: '#57 crushed stone (roughly 3/4-inch angular rock) or #411 crusher run locks together well under tires without kicking up into the lawn. Avoid round pea gravel on driveways—cars sink and spin in round stone.',
+  },
+  {
+    q: 'How much extra gravel should I add for compaction?',
+    a: 'Add 10% to 15% when ordering loose stone for a compacted base. Loose crusher run settles roughly 15% once rolled with a plate compactor or driven over.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Ordering gravel for a driveway looks like simple box math—length × width × depth—until you get to the quarry scale and find out
+      aggregate is priced by the <strong>ton</strong>, settles when compacted, and needs different stone sizes for the base versus the
+      driving surface.
+    </p>
+    <p>
+      In 2026, bulk crushed limestone averages <strong>$35 to $65 per ton</strong> before delivery, plus <strong>$75 to $150</strong>
+      for a dump truck drop. Getting your depth and stone grade right on the first truckload prevents expensive second-trip delivery fees.
+    </p>
+  </Fragment>
+
+  <h2 id="depth-layers">New Driveway vs. Top-Off Depth (4" vs. 8")</h2>
+  <p>
+    How deep you spread depends entirely on whether you are refreshing an existing packed drive or building over raw soil:
+  </p>
+  <ul>
+    <li><strong>Existing driveway refresh (2"–4"):</strong> If your base is already firm and rut-free, 2 to 3 inches of fresh #57 stone or crusher run restores crown and drainage.</li>
+    <li><strong>New light-duty driveway (6"–8" total):</strong> Scrape off organic topsoil, lay geotextile fabric over soft clay, compact a 4-inch base of coarse #3 or #4 stone, then top with 3 to 4 inches of finer #57 or crusher run.</li>
+    <li><strong>RV, boat, or heavy truck pad (10"–12"):</strong> Step up the coarse base layer to 6–8 inches so heavy axle loads do not punch into wet subsoil.</li>
+  </ul>
+
+  <h2 id="tons-chart">Gravel Tons &amp; Cost by Driveway Size (2026)</h2>
+  <p>
+    Figures below use standard crushed stone at <strong>1.4 tons per cubic yard</strong> and include a 10% compaction allowance (material
+    only at ~$50/ton; add $75–$150 for local dump truck delivery):
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Driveway Footprint</th>
+          <th>Area</th>
+          <th>4" Top-Off (Tons)</th>
+          <th>8" New Build (Tons)</th>
+          <th>Est. Material Cost (4"–8")</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>10×30 ft (1-car short)</td><td>300 sq ft</td><td>5.7 tons</td><td>11.4 tons</td><td>$285 – $570</td></tr>
+        <tr><td>12×40 ft (1-car long)</td><td>480 sq ft</td><td>9.1 tons</td><td>18.3 tons</td><td>$455 – $915</td></tr>
+        <tr><td>20×30 ft (2-car pad)</td><td>600 sq ft</td><td>11.4 tons</td><td>22.8 tons</td><td>$570 – $1,140</td></tr>
+        <tr><td>12×100 ft (rural lane)</td><td>1,200 sq ft</td><td>22.8 tons</td><td>45.6 tons</td><td>$1,140 – $2,280</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="stone-types">Which Crushed Stone Size Works Best?</h2>
+  <ul>
+    <li><strong>#3 / #4 Stone (1.5"–2.5" angular):</strong> Ideal bottom drainage base on clay or sloped drives; too bumpy for a finished surface.</li>
+    <li><strong>Crusher Run / #411 (stone + stone dust):</strong> Packs rock-hard like soft concrete once dampened and rolled; great single-layer budget choice.</li>
+    <li><strong>#57 Crushed Stone (3/4" clean):</strong> Clean, low-dust top layer that drains fast and stays neat near garages.</li>
+    <li><strong>Pea Gravel (avoid for drives):</strong> Smooth, round pebbles never lock together and roll out under car tires.</li>
+  </ul>
+
+  <h2 id="compaction-delivery">Compaction Factor &amp; Dump Truck Delivery Fees</h2>
+  <p>
+    A standard single-axle dump truck holds roughly <strong>10 to 12 tons</strong>, while a tandem-axle truck hauls <strong>18 to 22
+    tons</strong>. Because delivery is usually a flat fee per truckload within 15–20 miles, ordering 9 tons costs almost the same in
+    freight as 12 tons. Ask the driver if they can <em>tailgate-spread</em> down the lane—it saves hours with a rake and wheelbarrow.
+  </p>
+  <p>
+    Planning a permanent hard surface later? Compare your crushed stone estimate against <a href="/guides/asphalt-vs-concrete-driveway-cost/">asphalt vs. concrete driveway costs</a> or check <a href="/concrete/slab-calculator/">concrete slab yardage</a>.
+  </p>
+</GuideLayout>

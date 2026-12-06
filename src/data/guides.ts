@@ -226,6 +226,203 @@ export const GUIDES: Guide[] = [
       '/paint-drywall/paint-calculator/',
     ],
   },
+  {
+    slug: 'how-much-gravel-for-a-driveway',
+    pillar: 'yard',
+    title: 'How Much Gravel Do You Need for a Driveway? (Depth, Tons & 2026 Cost)',
+    seoTitle: 'How Much Gravel for a Driveway? (2026 Depth, Tons & Cost Guide)',
+    description:
+      'Calculate exact cubic yards and tons of crushed stone for a gravel driveway, including 4-inch vs. 8-inch layered depth, compaction factor, and 2026 delivery prices.',
+    summary:
+      'A standard 12×40 ft driveway at 4 inches deep takes about 6 cubic yards (roughly 8.4 tons) of crushed stone—or 16 to 17 tons for a full 8-inch two-layer build.',
+    readTime: '5 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/yard/gravel-calculator/',
+        name: 'Gravel Calculator',
+        kicker: 'Size your driveway load',
+        cta: 'Open Gravel Calculator',
+        summary: 'Convert driveway length, width, and compacted depth into cubic yards, tons, and 2026 delivered cost.',
+      },
+      {
+        href: '/yard/asphalt-calculator/',
+        name: 'Asphalt Calculator',
+        kicker: 'Comparing gravel vs. paved?',
+        cta: 'Open Asphalt Calculator',
+        summary: 'Estimate hot-mix asphalt tonnage and installed driveway cost for the same footprint.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/yard/gravel-calculator/',
+      '/yard/asphalt-calculator/',
+    ],
+  },
+  {
+    slug: 'how-much-does-a-yard-of-topsoil-or-mulch-cover',
+    pillar: 'yard',
+    title: 'How Much Does a Cubic Yard of Topsoil or Mulch Cover? (Sq Ft & Weight)',
+    seoTitle: 'How Much Does a Yard of Topsoil or Mulch Cover? (2026 Chart)',
+    description:
+      'Exact square-foot coverage chart for 1 cubic yard of topsoil or mulch from 1 to 6 inches deep, plus bulk vs. bagged break-even and pickup truck weight limits.',
+    summary:
+      'One cubic yard (27 cubic feet) covers 324 sq ft at 1 inch deep, 162 sq ft at 2 inches, and 108 sq ft at 3 inches—but topsoil weighs nearly 3× as much as shredded bark mulch.',
+    readTime: '4 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/yard/topsoil-calculator/',
+        name: 'Topsoil Calculator',
+        kicker: 'Plan lawn grading & raised beds',
+        cta: 'Open Topsoil Calculator',
+        summary: 'Calculate cubic yards, weight in tons, and 2026 bulk vs. bagged topsoil cost.',
+      },
+      {
+        href: '/yard/mulch-calculator/',
+        name: 'Mulch Calculator',
+        kicker: 'Sizing flower beds?',
+        cta: 'Open Mulch Calculator',
+        summary: 'Convert bed square footage and depth into cubic yards and 2 cu ft retail bags.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/yard/topsoil-calculator/',
+      '/yard/mulch-calculator/',
+    ],
+  },
+  {
+    slug: 'asphalt-vs-concrete-driveway-cost',
+    pillar: 'yard',
+    title: 'Asphalt vs. Concrete Driveway Cost in 2026: 20-Year Breakdown',
+    seoTitle: 'Asphalt vs. Concrete Driveway Cost (2026 Upfront & 20-Year Math)',
+    description:
+      'Compare 2026 installed prices, climate durability, sealing maintenance, and 20-year lifecycle cost for asphalt vs. concrete driveways on standard 2-car footprints.',
+    summary:
+      'In 2026, a standard 600 sq ft two-car driveway averages $3,000–$5,400 in asphalt vs. $5,400–$8,400 in concrete, but sealing every 3–5 years narrows the 20-year gap.',
+    readTime: '5 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/yard/asphalt-calculator/',
+        name: 'Asphalt Calculator',
+        kicker: 'Price an asphalt driveway',
+        cta: 'Open Asphalt Calculator',
+        summary: 'Estimate compacted hot-mix tonnage and 2026 installed paving cost.',
+      },
+      {
+        href: '/concrete/slab-calculator/',
+        name: 'Concrete Slab Calculator',
+        kicker: 'Price a concrete pour instead',
+        cta: 'Open Concrete Slab Calculator',
+        summary: 'Calculate cubic yards and ready-mix vs. bagged cost for any driveway thickness.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/yard/asphalt-calculator/',
+      '/concrete/slab-calculator/',
+      '/concrete/concrete-price-per-yard/',
+    ],
+  },
+  {
+    slug: 'laminate-vs-lvp-vs-tile-flooring-cost',
+    pillar: 'flooring',
+    title: 'Laminate vs. LVP vs. Tile Cost Per Sq Ft (2026 Installed Prices)',
+    seoTitle: 'Laminate vs. LVP vs. Tile Cost Per Sq Ft (2026 Breakdown)',
+    description:
+      'Side-by-side 2026 material and installation cost comparison for laminate, luxury vinyl plank (LVP), ceramic tile, and carpet, including underlayment and subfloor prep.',
+    summary:
+      'Installed in 2026, laminate averages $4.50–$9.00/sq ft, waterproof LVP runs $5.00–$11.00/sq ft, and porcelain tile lands at $9.00–$20.00/sq ft once thinset and grout are included.',
+    readTime: '5 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/flooring/flooring-calculator/',
+        name: 'Flooring Calculator',
+        kicker: 'Estimate total room cost',
+        cta: 'Open Flooring Calculator',
+        summary: 'Calculate square footage, waste allowance, boxes, and installed budget across rooms.',
+      },
+      {
+        href: '/flooring/laminate-flooring-cost-calculator/',
+        name: 'Laminate Flooring Cost Calculator',
+        kicker: 'Sizing a laminate project?',
+        cta: 'Open Laminate Cost Estimator',
+        summary: 'Include underlayment, baseboards, old-floor removal, and waste factor.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/flooring/flooring-calculator/',
+      '/flooring/laminate-flooring-cost-calculator/',
+      '/flooring/tile-sq-ft-calculator/',
+      '/flooring/carpet-cost-calculator/',
+    ],
+  },
+  {
+    slug: 'how-much-extra-flooring-and-tile-for-waste',
+    pillar: 'flooring',
+    title: 'How Much Extra Flooring or Tile Should You Buy for Waste? (5%–15% Rule)',
+    seoTitle: 'How Much Extra Flooring & Tile to Buy for Waste (2026 Guide)',
+    description:
+      'Avoid mid-project dye-lot shortages with exact waste percentages for straight-lay planks, diagonal tile, herringbone patterns, and stairways.',
+    summary:
+      'Order 5%–7% extra for simple square rooms with straight plank runs, 10% for standard rooms with closets or tile cuts, and 15% for diagonal or herringbone layouts.',
+    readTime: '4 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/flooring/tile-sq-ft-calculator/',
+        name: 'Tile Sq Ft Calculator',
+        kicker: 'Count boxes & spare tiles',
+        cta: 'Open Tile Sq Ft Calculator',
+        summary: 'Convert room dimensions and tile size into box counts with adjustable waste %.',
+      },
+      {
+        href: '/flooring/flooring-calculator/',
+        name: 'Flooring Calculator',
+        kicker: 'Planning plank or hardwood?',
+        cta: 'Open Flooring Calculator',
+        summary: 'Estimate net area, waste allowance, and total material + installation cost.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/flooring/tile-sq-ft-calculator/',
+      '/flooring/flooring-calculator/',
+      '/flooring/laminate-flooring-cost-calculator/',
+      '/flooring/carpet-cost-calculator/',
+    ],
+  },
+  {
+    slug: 'blown-in-vs-batt-vs-spray-foam-insulation-cost',
+    pillar: 'paint-drywall',
+    title: 'Blown-In vs. Batt vs. Spray Foam Attic Insulation Cost (2026)',
+    seoTitle: 'Blown-In vs. Batt vs. Spray Foam Insulation Cost (2026 Guide)',
+    description:
+      'Compare 2026 cost per sq ft, R-value per inch, air-sealing performance, and DIY feasibility for blown-in cellulose, fiberglass batts, and closed-cell spray foam.',
+    summary:
+      'In 2026, fiberglass batts cost $1.00–$2.00/sq ft, blown-in cellulose runs $1.30–$2.50/sq ft (with free blower rental on bulk bag buys), and spray foam ranges from $2.50–$6.00/sq ft.',
+    readTime: '5 min read',
+    updated: LAST_UPDATED,
+    calculators: [
+      {
+        href: '/paint-drywall/attic-insulation-calculator/',
+        name: 'Attic Insulation Calculator',
+        kicker: 'Size bags or batts for your R-value',
+        cta: 'Open Attic Insulation Calculator',
+        summary: 'Calculate required depth, bag/batt count, and 2026 installed vs. DIY cost.',
+      },
+      {
+        href: '/paint-drywall/drywall-calculator/',
+        name: 'Drywall Calculator',
+        kicker: 'Finishing walls or ceilings too?',
+        cta: 'Open Drywall Calculator',
+        summary: 'Estimate 4×8 or 4×12 drywall sheets, joint compound, tape, and screws.',
+      },
+    ],
+    relatedCalculatorPaths: [
+      '/paint-drywall/attic-insulation-calculator/',
+      '/paint-drywall/drywall-calculator/',
+    ],
+  },
 ];
 
 export const guideUrl = (slug: string) => `/guides/${slug}/`;

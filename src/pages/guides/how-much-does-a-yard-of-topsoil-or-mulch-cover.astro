@@ -1,0 +1,98 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('how-much-does-a-yard-of-topsoil-or-mulch-cover');
+
+const toc: TocItem[] = [
+  { id: 'coverage-table', label: '1 Cubic Yard Coverage Chart (1" to 6" Deep)' },
+  { id: 'weight-differences', label: 'Weight: Topsoil vs. Mulch vs. Compost' },
+  { id: 'bulk-vs-bags', label: 'Bulk Yard vs. 2 Cu Ft Bags Break-Even' },
+  { id: 'pickup-limits', label: 'Can a Pickup Truck Haul 1 Cubic Yard?' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How many square feet does 1 cubic yard of mulch cover?',
+    a: 'At the standard 3-inch flower-bed depth, 1 cubic yard covers 108 square feet. At 2 inches deep for refreshing existing beds, 1 yard covers 162 square feet.',
+  },
+  {
+    q: 'How many 2 cubic foot bags equal 1 cubic yard?',
+    a: 'One cubic yard equals 27 cubic feet, so it takes 13.5 bags of 2 cu ft mulch (or 14 bags rounded up) to equal 1 bulk cubic yard. For smaller 0.75 cu ft topsoil bags, you need 36 bags per yard.',
+  },
+  {
+    q: 'How deep should topsoil be for new grass seed?',
+    a: 'Spread 4 to 6 inches of screened topsoil when establishing a brand-new lawn over poor subsoil. For topdressing an existing bumpy lawn, 0.5 to 1 inch is enough so you do not smother the turf.',
+  },
+  {
+    q: 'Can a half-ton pickup truck carry 1 cubic yard of topsoil?',
+    a: 'Usually no in a single trip. One cubic yard of damp screened topsoil weighs 2,000 to 2,600 lb—exceeding the 1,500–1,800 lb payload rating of most F-150 or Silverado 1500 trucks. Mulch is much lighter at 500–800 lb per yard.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Whether you are topdressing a lawn, filling raised vegetable beds, or refreshing flower borders before summer, landscaping
+      materials all share one core unit: the <strong>cubic yard</strong> (27 cubic feet). Because depth changes square-foot coverage
+      dramatically, guessing by eye almost always leaves you two wheelbarrows short.
+    </p>
+    <p>
+      In 2026, bulk shredded hardwood mulch averages <strong>$32 to $55 per cubic yard</strong> and screened topsoil runs <strong>$30 to
+      $60 per cubic yard</strong> before delivery. Once you need more than <strong>2 cubic yards</strong>, bulk delivery almost always
+      beats loading bags at a garden center.
+    </p>
+  </Fragment>
+
+  <h2 id="coverage-table">1 Cubic Yard Coverage Chart (1" to 6" Deep)</h2>
+  <p>
+    Use this exact geometry reference (324 ÷ depth in inches = square feet per cubic yard):
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Spread Depth</th>
+          <th>Common Use Case</th>
+          <th>Area Covered per 1 Cu Yd</th>
+          <th>Yards Needed per 1,000 Sq Ft</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 inch</td><td>Lawn topdressing / light refresh</td><td>324 sq ft</td><td>3.1 cu yd</td></tr>
+        <tr><td>2 inches</td><td>Mulch bed annual top-off</td><td>162 sq ft</td><td>6.2 cu yd</td></tr>
+        <tr><td>3 inches</td><td>New mulch bed weed barrier</td><td>108 sq ft</td><td>9.3 cu yd</td></tr>
+        <tr><td>4 inches</td><td>New sod / grass seed base</td><td>81 sq ft</td><td>12.3 cu yd</td></tr>
+        <tr><td>6 inches</td><td>Shallow raised garden bed</td><td>54 sq ft</td><td>18.5 cu yd</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="weight-differences">Weight: Topsoil vs. Mulch vs. Compost</h2>
+  <p>
+    Volume is identical, but weight changes drastically based on moisture and mineral content:
+  </p>
+  <ul>
+    <li><strong>Dry shredded bark mulch:</strong> 400 to 600 lb per cubic yard (600–800 lb when soaked).</li>
+    <li><strong>Screened garden compost:</strong> 900 to 1,200 lb per cubic yard.</li>
+    <li><strong>Screened topsoil:</strong> 1,900 to 2,200 lb dry; up to 2,600+ lb when wet.</li>
+  </ul>
+
+  <h2 id="bulk-vs-bags">Bulk Yard vs. 2 Cu Ft Bags Break-Even</h2>
+  <p>
+    Retail 2 cu ft mulch bags average <strong>$3.50 to $4.75</strong> in 2026 (roughly <strong>$48–$65 per cubic yard</strong> equivalent
+    at 13.5 bags/yard). For a small 1-yard border, bags are cleaner and need no driveway tarp. Above <strong>3 cubic yards</strong>,
+    bulk delivery—even with a $75–$100 dump fee—saves money and skips opening 40+ plastic bags.
+  </p>
+
+  <h2 id="pickup-limits">Can a Pickup Truck Haul 1 Cubic Yard?</h2>
+  <p>
+    Check your door-jamb payload sticker before driving to a landscape yard. A half-ton pickup handles 1 to 1.5 yards of dry mulch
+    easily, but even <strong>1 full yard of wet topsoil</strong> can overload rear springs and brakes. When in doubt, ask the loader for
+    a half-yard scoop or pay for local dump delivery.
+  </p>
+  <p>
+    Working on hardscape borders too? Check <a href="/guides/how-much-gravel-for-a-driveway/">how much gravel you need for a driveway</a> or run numbers in the <a href="/yard/gravel-calculator/">gravel calculator</a>.
+  </p>
+</GuideLayout>

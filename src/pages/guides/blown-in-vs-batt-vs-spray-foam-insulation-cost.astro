@@ -1,0 +1,94 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('blown-in-vs-batt-vs-spray-foam-insulation-cost');
+
+const toc: TocItem[] = [
+  { id: 'cost-rvalue-table', label: '2026 Cost & R-Value Comparison' },
+  { id: 'diy-blown-in', label: 'DIY Blown-In Cellulose vs. Fiberglass Batts' },
+  { id: 'when-spray-foam-pays', label: 'When Spray Foam Is Worth 3× the Price' },
+  { id: 'air-sealing-first', label: 'Why Air Sealing Beats Adding More Inches' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the cheapest way to insulate an open attic to R-38 or R-49?',
+    a: 'Blown-in cellulose or blown fiberglass is almost always the cheapest per R-value. In 2026, DIY materials run $0.85 to $1.40 per sq ft (and home centers typically include a free 24-hour blower rental when you buy 10–20 bags).',
+  },
+  {
+    q: 'How much does spray foam attic insulation cost per sq ft in 2026?',
+    a: 'Open-cell spray foam averages $1.75 to $3.25 per sq ft, while high-R closed-cell spray foam runs $3.00 to $6.00+ per sq ft installed depending on thickness and roof-deck access.',
+  },
+  {
+    q: 'Can you lay new fiberglass batts on top of existing blown-in insulation?',
+    a: 'Yes, if you use unfaced batts (never faced/kraft-paper batts, which trap moisture between layers). However, blowing loose-fill cellulose or fiberglass over old insulation fills uneven gaps much better.',
+  },
+  {
+    q: 'How deep is R-38 vs. R-49 blown-in attic insulation?',
+    a: 'Blown-in cellulose gives roughly R-3.5 per inch, so R-38 needs ~11 inches (settled) and R-49 needs ~14 inches. Blown fiberglass averages R-2.5 to R-2.9 per inch, needing 14 to 18 inches.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Upgrading attic insulation is consistently one of the fastest home energy paybacks—cutting heating and cooling bills by 10% to
+      20%—yet contractor quotes can swing from <strong>$1,800 to $7,500+</strong> for the exact same attic square footage depending on
+      whether they quote blown-in fiber or spray foam.
+    </p>
+    <p>
+      In 2026, <strong>blown-in cellulose and fiberglass</strong> win on value for vented attics, <strong>fiberglass batts</strong> shine
+      in open walls and tight crawlspaces, and <strong>spray foam</strong> is best reserved for unvented rooflines or rim joists.
+    </p>
+  </Fragment>
+
+  <h2 id="cost-rvalue-table">2026 Cost &amp; R-Value Comparison</h2>
+  <p>
+    Typical U.S. pricing for reaching common attic targets (R-38 to R-49) across a <strong>1,200 sq ft attic</strong>:
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Insulation Type</th>
+          <th>R-Value / Inch</th>
+          <th>DIY Material / Sq Ft</th>
+          <th>Pro Installed / Sq Ft</th>
+          <th>1,200 Sq Ft Pro Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Blown-In Cellulose</td><td>R-3.2 – R-3.7</td><td>$0.85 – $1.35</td><td>$1.30 – $2.50</td><td>$1,560 – $3,000</td></tr>
+        <tr><td>Blown-In Fiberglass</td><td>R-2.5 – R-2.9</td><td>$0.95 – $1.45</td><td>$1.40 – $2.60</td><td>$1,680 – $3,120</td></tr>
+        <tr><td>Fiberglass Batts (R-30/38)</td><td>R-3.1 – R-3.8</td><td>$0.80 – $1.50</td><td>$1.20 – $2.25</td><td>$1,440 – $2,700</td></tr>
+        <tr><td>Open-Cell Spray Foam</td><td>R-3.5 – R-3.8</td><td>Pro recommended</td><td>$1.75 – $3.25</td><td>$2,100 – $3,900</td></tr>
+        <tr><td>Closed-Cell Spray Foam</td><td>R-6.0 – R-7.0</td><td>Pro recommended</td><td>$3.00 – $6.00</td><td>$3,600 – $7,200</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="diy-blown-in">DIY Blown-In Cellulose vs. Fiberglass Batts</h2>
+  <p>
+    For a wide-open attic floor, blown-in cellulose takes two people roughly <strong>3 to 4 hours</strong>—one feeding bags into the
+    hopper outside and one guiding the hose evenly between joists. Most big-box hardware stores waive the <strong>$50–$90 blower rental
+    fee</strong> when you purchase 10 to 20 bags. Save batts for vertical wall studs or garage ceilings where loose fill cannot sit
+    unsupported.
+  </p>
+
+  <h2 id="when-spray-foam-pays">When Spray Foam Is Worth 3× the Price</h2>
+  <p>
+    Do not pay $5,000+ to spray-foam a flat vented attic floor when $1,800 of blown cellulose achieves the same R-49 thermal blanket.
+    Spray foam earns its price when your HVAC ductwork or air handler sits inside the attic and you want to seal the <strong>underside
+    of the roof deck</strong> into a conditioned semi-living space—or when insulating tight basement rim joists.
+  </p>
+
+  <h2 id="air-sealing-first">Why Air Sealing Beats Adding More Inches</h2>
+  <p>
+    Before blowing a single inch of new fiber, spend $60 on canned expanding foam and caulk to seal plumbing stacks, recessed can lights,
+    and attic hatch frames. Stopping warm indoor air from leaking into the attic delivers up to half of your energy savings. Ready to
+    measure? Calculate bag or batt counts in our <a href="/paint-drywall/attic-insulation-calculator/">attic insulation calculator</a>, or
+    size wall panels with the <a href="/paint-drywall/drywall-calculator/">drywall calculator</a>.
+  </p>
+</GuideLayout>

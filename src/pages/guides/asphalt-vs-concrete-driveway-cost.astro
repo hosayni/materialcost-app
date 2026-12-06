@@ -1,0 +1,90 @@
+---
+import GuideLayout, { type TocItem } from '../../layouts/GuideLayout.astro';
+import type { Faq } from '../../layouts/CalculatorLayout.astro';
+import { getGuide } from '../../data/guides';
+
+const guide = getGuide('asphalt-vs-concrete-driveway-cost');
+
+const toc: TocItem[] = [
+  { id: 'cost-comparison', label: '2026 Installed Cost: Asphalt vs. Concrete' },
+  { id: 'twenty-year-math', label: '20-Year Lifecycle Cost (Sealing & Repairs)' },
+  { id: 'climate-pros-cons', label: 'Freeze-Thaw vs. Hot Sun Performance' },
+  { id: 'when-each-wins', label: 'Which Surface Makes Sense for Your Driveway?' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much cheaper is asphalt than concrete for a 2-car driveway?',
+    a: 'On a standard 600 sq ft two-car driveway in 2026, asphalt averages $3,000 to $5,400 installed ($5–$9/sq ft), while plain broom-finish concrete runs $5,400 to $8,400 ($9–$14/sq ft)—a $2,400 to $3,000 upfront savings.',
+  },
+  {
+    q: 'How long does an asphalt driveway last compared to concrete?',
+    a: 'Well-maintained asphalt lasts 15 to 20 years when sealcoated every 3 to 5 years. A properly poured 4-to-5-inch concrete slab with control joints routinely lasts 30 to 40 years.',
+  },
+  {
+    q: 'Which is better in snowy climates with road salt?',
+    a: 'Asphalt handles freeze-thaw cycles and de-icing salt better because its flexible petroleum binder does not spall or pit like concrete, and its dark color melts ice faster in winter sun.',
+  },
+  {
+    q: 'How soon can you drive on new asphalt vs. concrete?',
+    a: 'You can walk on new asphalt almost immediately and park cars after 2 to 3 days (avoiding sharp steering turns in hot weather for the first two weeks). Concrete needs 7 days before passenger vehicles and 28 days for heavy trucks.',
+  },
+];
+---
+<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+  <Fragment slot="intro">
+    <p>
+      Choosing between blacktop asphalt and poured concrete comes down to more than the quote on installation day. Asphalt saves 30% to
+      40% upfront and cures fast, while concrete costs more on day one but avoids routine sealcoating and lasts roughly twice as long.
+    </p>
+    <p>
+      In 2026, U.S. installed driveway prices average <strong>$5 to $9 per sq ft for asphalt</strong> and <strong>$9 to $14 per sq ft for
+      standard concrete</strong> (assuming a solid gravel sub-base is already graded). Here is how the real 20-year math stacks up.
+    </p>
+  </Fragment>
+
+  <h2 id="cost-comparison">2026 Installed Cost: Asphalt vs. Concrete</h2>
+  <p>
+    Example ranges below cover a typical <strong>20×30 ft (600 sq ft) two-car driveway</strong> with a 4-inch compacted gravel base:
+  </p>
+  <div class="overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Cost Factor</th>
+          <th>Hot-Mix Asphalt (3" compacted)</th>
+          <th>Poured Concrete (4"–5" slab)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Installed Price / Sq Ft (2026)</td><td>$5.00 – $9.00</td><td>$9.00 – $14.00</td></tr>
+        <tr><td>600 Sq Ft Upfront Total</td><td>$3,000 – $5,400</td><td>$5,400 – $8,400</td></tr>
+        <tr><td>Curing Time Before Parking</td><td>2 – 3 days</td><td>7 days (cars) / 28 days (heavy)</td></tr>
+        <tr><td>Expected Lifespan</td><td>15 – 20 years</td><td>30 – 40 years</td></tr>
+        <tr><td>Routine Maintenance</td><td>Sealcoat every 3–5 years</td><td>Clean &amp; reseal joints every 5–7 yrs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="twenty-year-math">20-Year Lifecycle Cost (Sealing &amp; Repairs)</h2>
+  <p>
+    Sealcoating a 600 sq ft asphalt driveway professionally costs <strong>$250 to $450</strong> per coat. Over 20 years (4 to 5 sealings
+    plus minor crack fill), maintenance adds roughly <strong>$1,200 to $2,200</strong>—bringing total 20-year asphalt ownership to around
+    <strong>$4,200–$7,600</strong>, still slightly below concrete if the asphalt reaches year 20 without needing a full overlay.
+  </p>
+
+  <h2 id="climate-pros-cons">Freeze-Thaw vs. Hot Sun Performance</h2>
+  <ul>
+    <li><strong>Cold, snowy states:</strong> Asphalt flexes during frost heave and shrugs off salt tracked from municipal roads. Dark blacktop also helps melt packed snow faster.</li>
+    <li><strong>Hot southern climates:</strong> Concrete stays cooler underfoot, will not soften in 105°F heat, and resists motorcycle kickstands or heavy RV jacks sinking into the surface.</li>
+    <li><strong>Long rural driveways (1,500+ sq ft):</strong> Asphalt is dramatically cheaper on long lanes, whereas concrete costs can climb past $15,000 quickly.</li>
+  </ul>
+
+  <h2 id="when-each-wins">Which Surface Makes Sense for Your Driveway?</h2>
+  <p>
+    Pick <strong>asphalt</strong> if you live in a freeze-thaw climate, have a long lane over 1,000 sq ft, or want the lowest upfront cost.
+    Pick <strong>concrete</strong> if you want a 30-year low-maintenance pad in warm weather or plan to park heavy trailers and RVs. If
+    neither fits your budget right now, see <a href="/guides/how-much-gravel-for-a-driveway/">crushed gravel driveway costs</a> or compare
+    bagged vs. truck pours in our <a href="/guides/bagged-vs-ready-mix-concrete/">concrete break-even guide</a>.
+  </p>
+</GuideLayout>
