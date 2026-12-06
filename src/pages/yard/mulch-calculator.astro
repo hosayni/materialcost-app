@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('yard', 'mulch-calculator');
@@ -42,6 +43,8 @@ const faqs: Faq[] = [
   <Field name="bagPrice" label="Price per bag" money value={4.5} />
   <Field name="bulkPrice" label="Bulk price" money unit="per-yd3" value={40} />
 
+  <Slab3DDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>How to calculate mulch</h2>
     <p>
@@ -74,28 +77,58 @@ const faqs: Faq[] = [
 <script>
   import { initCalculator } from '../../scripts/calculator';
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
-    const D = c.num('depth') / 12;
+    const depthIn = c.num('depth');
+    const D = depthIn / 12;
     const bag = c.num('bag');
-    if (!(L > 0 && W > 0 && D > 0 && bag > 0)) return null;
+    if (!(L > 0 && W > 0 && D > 0 && bag > 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid bed dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 2)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 2)}`;
+    if (diagT) diagT.textContent = c.qty(depthIn, 'in', 1);
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 2)} × ${c.qty(W, 'ft', 2)} × ${c.qty(depthIn, 'in', 1)}`;
 
     const cuft = L * W * D;
     const yd3 = cuft / 27;
     const bags = Math.ceil(cuft / bag);
-    const bagCost = bags * (c.num('bagPrice') || 0);
-    const bulkCost = yd3 * (c.num('bulkPrice') || 0);
+    const bagPrice = c.num('bagPrice') || 0;
+    const bulkPrice = c.num('bulkPrice') || 0;
+    const bagCost = bags * bagPrice;
+    const bulkCost = yd3 * bulkPrice;
     const cheaper = bagCost <= bulkCost ? 'Bags' : 'Bulk';
+    const exactBagCost = (cuft / bag) * bagPrice;
+    const roundingCost = Math.max(0, bagCost - exactBagCost);
 
-    return [
-      { label: 'Mulch needed', value: c.qty(yd3, 'yd3', 2), primary: true },
-      { label: 'Bags', value: c.int(bags), primary: true },
-      { label: 'Area', value: c.qty(L * W, 'sqft', 0) },
-      { label: 'Volume', value: c.metric ? `${c.fmt(cuft * 28.3168, 0)} L` : `${c.fmt(cuft, 1)} cu ft` },
-      { label: 'Cost using bags', value: c.money(bagCost) },
-      { label: 'Cost using bulk', value: c.money(bulkCost), note: 'before delivery' },
-      { label: `Lower material cost: ${cheaper}`, value: c.money(Math.min(bagCost, bulkCost)), total: true },
-    ];
+    return {
+      rows: [
+        { label: 'Mulch needed', value: c.qty(yd3, 'yd3', 2), primary: true },
+        { label: 'Bags', value: c.int(bags), primary: true },
+        { label: 'Area', value: c.qty(L * W, 'sqft', 0) },
+        { label: 'Volume', value: c.metric ? `${c.fmt(cuft * 28.3168, 0)} L` : `${c.fmt(cuft, 1)} cu ft` },
+        { label: 'Cost using bags', value: c.money(bagCost) },
+        { label: 'Cost using bulk', value: c.money(bulkCost), note: 'before delivery' },
+        { label: `Lower material cost: ${cheaper}`, value: c.money(Math.min(bagCost, bulkCost)), total: true },
+      ],
+      breakdown: {
+        heading: `Cost breakdown (${cheaper.toLowerCase()})`,
+        segments:
+          cheaper === 'Bags'
+            ? [
+                { label: 'Exact mulch volume', amount: exactBagCost, tone: 'blueprint' },
+                ...(roundingCost > 0 ? [{ label: 'Full-bag rounding', amount: roundingCost, tone: 'rust' as const }] : []),
+              ]
+            : [{ label: 'Bulk mulch volume', amount: bulkCost, tone: 'blueprint' }],
+      },
+    };
   });
 </script>

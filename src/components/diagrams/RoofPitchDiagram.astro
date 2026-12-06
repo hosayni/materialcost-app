@@ -1,0 +1,39 @@
+---
+/**
+ * Lightweight (< 1.5 KB) architectural gable roof elevation SVG diagram showing
+ * sloped roof area / footprint and roof pitch triangle.
+ */
+---
+<figure class="m-0" aria-label="Roof footprint and pitch diagram">
+  <svg viewBox="0 0 344 146" class="mx-auto block h-auto w-full max-w-[320px]" role="img" aria-hidden="true">
+    <defs>
+      <marker id="mc-rf-bp" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 7 4 L 1 7 z" fill="#1E3A5F" />
+      </marker>
+    </defs>
+
+    <!-- Gable roof elevation -->
+    <polygon points="48,88 172,26 296,88" fill="#EFF4F9" stroke="#1E3A5F" stroke-width="1.75" stroke-linejoin="round" />
+    <line x1="40" y1="92" x2="172" y2="26" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="304" y1="92" x2="172" y2="26" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round" />
+    <rect x="66" y="88" width="212" height="22" fill="#FAFAF8" stroke="#1E3A5F" stroke-width="1.2" opacity="0.85" />
+
+    <!-- Pitch triangle callout in rust -->
+    <polyline points="204,72 238,72 238,55" fill="none" stroke="#C2410C" stroke-width="1.5" />
+    <text x="221" y="84" text-anchor="middle" fill="#C2410C" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.5" font-weight="600">
+      12
+    </text>
+    <text x="245" y="67" text-anchor="start" fill="#C2410C" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" data-diag-p>
+      6/12
+    </text>
+
+    <!-- Span / footprint label -->
+    <line x1="66" y1="122" x2="278" y2="122" stroke="#1E3A5F" stroke-width="1.25" marker-start="url(#mc-rf-bp)" marker-end="url(#mc-rf-bp)" />
+    <text x="172" y="137" text-anchor="middle" fill="#1C1917" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" data-diag-a>
+      2,000 sq ft footprint
+    </text>
+  </svg>
+  <figcaption class="mt-1 text-center font-mono text-[11px] font-medium text-muted tabular-nums" data-diag-summary>
+    2,000 sq ft · 6/12 pitch (×1.118)
+  </figcaption>
+</figure>

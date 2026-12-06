@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import FloorDeckDiagram from '../../components/diagrams/FloorDeckDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('yard', 'deck-calculator');
@@ -57,6 +58,8 @@ const faqs: Faq[] = [
   <SelectField name="boardWidth" label="Board width" options={boardWidths} selected={5.5} />
   <SelectField name="boardLength" label="Board length" options={boardLengths} selected={12} />
   <SelectField name="mode" label="Estimate type" options={modes} selected="pro" />
+
+  <FloorDeckDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the deck board &amp; cost calculator works</h2>
@@ -127,6 +130,11 @@ const faqs: Faq[] = [
     composite: { diy: [22, 30, 42], pro: [42, 58, 78] },
   };
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
@@ -134,9 +142,17 @@ const faqs: Faq[] = [
     const bl = c.num('boardLength');
     const mat = MATS[c.str('material')];
     const isPro = c.str('mode') !== 'diy';
-    if (!(L > 0 && W > 0 && bw > 0 && bl > 0 && mat)) return null;
+    if (!(L > 0 && W > 0 && bw > 0 && bl > 0 && mat)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid deck dimensions';
+      return null;
+    }
 
     const area = L * W;
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 1)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 1)}`;
+    if (diagS) diagS.textContent = `${c.qty(area, 'sqft', 0)} · +10% waste`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 1)} × ${c.qty(W, 'ft', 1)} (${c.qty(area, 'sqft', 0)})`;
+
     const effW = (bw + 0.125) / 12;
     const boards = Math.ceil(((area / effW) * 1.1) / bl - 1e-9);
     const joists = Math.ceil((L * 12) / 16 - 1e-9) + 1;
@@ -144,6 +160,8 @@ const faqs: Faq[] = [
 
     const rate = isPro ? mat.pro : mat.diy;
     const tot: Tier = [area * rate[0], area * rate[1], area * rate[2]];
+    const matRef = area * mat.diy[1];
+    const laborRef = Math.max(0, tot[1] - matRef);
 
     return {
       rows: [
@@ -159,6 +177,19 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Ground-level / simple' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: isPro ? 'Typical US quote' : 'Framing + boards' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Elevated / railings' },
+      },
+      breakdown: {
+        heading: isPro ? 'Installed deck breakdown (avg)' : 'DIY material breakdown (avg)',
+        usd: true,
+        segments: isPro
+          ? [
+              { label: 'Decking & framing materials', amount: matRef, tone: 'blueprint' },
+              { label: 'Build & pier labor', amount: laborRef, tone: 'rust' },
+            ]
+          : [
+              { label: 'Base deck area', amount: tot[1] / 1.1, tone: 'blueprint' },
+              { label: '10% cut waste', amount: tot[1] - tot[1] / 1.1, tone: 'rust' },
+            ],
       },
     };
   });

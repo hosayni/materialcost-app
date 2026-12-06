@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import AtticSectionDiagram from '../../components/diagrams/AtticSectionDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('paint-drywall', 'attic-insulation-calculator');
@@ -49,6 +50,8 @@ const faqs: Faq[] = [
   <SelectField name="rValue" label="Target R-value" options={rValues} selected={49} />
   <SelectField name="type" label="Insulation type" options={types} selected="fiberglass" class="col-span-2 sm:col-span-1" />
   <CheckboxField name="airSeal" label="Include attic air sealing (recommended)" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <AtticSectionDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the attic &amp; spray foam insulation calculator works</h2>
@@ -145,12 +148,20 @@ const faqs: Faq[] = [
   };
   const AIR_SEAL: Tier = [0.35, 0.55, 0.85];
 
+  const diagA = document.querySelector<SVGTextElement>('[data-diag-a]');
+  const diagD = document.querySelector<SVGTextElement>('[data-diag-d]');
+  const diagR = document.querySelector<SVGTextElement>('[data-diag-r]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const area = c.num('area');
     const rVal = c.num('rValue');
     const spec = SPECS[c.str('type')];
     const seal = c.bool('airSeal');
-    if (!(area > 0 && rVal > 0 && spec)) return null;
+    if (!(area > 0 && rVal > 0 && spec)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid attic floor area';
+      return null;
+    }
 
     const sealCost: Tier = seal ? [area * AIR_SEAL[0], area * AIR_SEAL[1], area * AIR_SEAL[2]] : [0, 0, 0];
 
@@ -162,6 +173,11 @@ const faqs: Faq[] = [
       const diyBags: Tier = [bags * spec.bagPrice[0], bags * spec.bagPrice[1], bags * spec.bagPrice[2]];
       const proIns: Tier = [area * proRate[0], area * proRate[1], area * proRate[2]];
       const tot: Tier = [proIns[0] + sealCost[0], proIns[1] + sealCost[1], proIns[2] + sealCost[2]];
+
+      if (diagA) diagA.textContent = `${c.qty(area, 'sqft', 0)} attic`;
+      if (diagD) diagD.textContent = c.qty(depth, 'in', 1);
+      if (diagR) diagR.textContent = `R-${rVal}`;
+      if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} · R-${rVal} · ${c.qty(depth, 'in', 1)} depth`;
 
       return {
         rows: [
@@ -179,6 +195,14 @@ const faqs: Faq[] = [
           avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
           high: { label: 'High', value: c.usd(tot[2]), note: 'Low clearance / baffles' },
         },
+        breakdown: {
+          heading: 'Pro installed breakdown (avg)',
+          usd: true,
+          segments: [
+            { label: 'Blown-in insulation', amount: proIns[1], tone: 'blueprint' },
+            ...(sealCost[1] > 0 ? [{ label: 'Attic air sealing', amount: sealCost[1], tone: 'rust' as const }] : []),
+          ],
+        },
       };
     }
 
@@ -186,6 +210,11 @@ const faqs: Faq[] = [
     const boardFt = area * depthIn;
     const proIns: Tier = [boardFt * spec.ratePerBdFt[0], boardFt * spec.ratePerBdFt[1], boardFt * spec.ratePerBdFt[2]];
     const tot: Tier = [proIns[0] + sealCost[0], proIns[1] + sealCost[1], proIns[2] + sealCost[2]];
+
+    if (diagA) diagA.textContent = `${c.qty(area, 'sqft', 0)} attic`;
+    if (diagD) diagD.textContent = c.qty(depthIn, 'in', 0);
+    if (diagR) diagR.textContent = `R-${rVal}`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} · R-${rVal} · ${c.qty(depthIn, 'in', 0)} foam`;
 
     return {
       rows: [
@@ -201,6 +230,14 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Open rafters' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Tight roof deck' },
+      },
+      breakdown: {
+        heading: 'Spray foam breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Spray foam install', amount: proIns[1], tone: 'blueprint' },
+          ...(sealCost[1] > 0 ? [{ label: 'Prep & air sealing', amount: sealCost[1], tone: 'rust' as const }] : []),
+        ],
       },
     };
   });

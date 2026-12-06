@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('yard', 'asphalt-calculator');
@@ -46,6 +47,8 @@ const faqs: Faq[] = [
   <Field name="thickness" label="Thickness" unit="in" value={3} step={0.5} min={1.5} max={8} />
   <SelectField name="basePrep" label="Base prep & tear-out" options={baseOpts} selected="standard" class="col-span-2 sm:col-span-2" />
   <SelectField name="waste" label="Compaction / waste" options={wastes} selected={5} />
+
+  <Slab3DDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the asphalt calculator estimates tonnage and driveway cost</h2>
@@ -115,13 +118,26 @@ const faqs: Faq[] = [
     heavy: [3.0, 4.5, 6.5],
   };
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
     const T = c.num('thickness');
     const waste = c.num('waste') / 100;
     const prep = BASE_PREP[c.str('basePrep')];
-    if (!(L > 0 && W > 0 && T > 0 && prep)) return null;
+    if (!(L > 0 && W > 0 && T > 0 && prep)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid driveway dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 2)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 2)}`;
+    if (diagT) diagT.textContent = c.qty(T, 'in', 1);
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 2)} × ${c.qty(W, 'ft', 2)} × ${c.qty(T, 'in', 1)}`;
 
     const area = L * W;
     const cuft = area * (T / 12) * (1 + waste);
@@ -148,6 +164,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Near plant / easy access' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Small lot / metro rate' },
+      },
+      breakdown: {
+        heading: 'Installed driveway breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Hot-mix asphalt', amount: mat[1], tone: 'blueprint' },
+          { label: 'Paving & compaction', amount: lab[1], tone: 'rust' },
+          ...(baseCost[1] > 0 ? [{ label: 'Base prep & tear-out', amount: baseCost[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

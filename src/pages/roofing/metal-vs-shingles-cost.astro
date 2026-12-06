@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import RoofPitchDiagram from '../../components/diagrams/RoofPitchDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('roofing', 'metal-vs-shingles-cost');
@@ -59,6 +60,8 @@ const faqs: Faq[] = [
   <SelectField name="shingleType" label="Shingle type" options={shingleTypes} selected="architectural" />
   <SelectField name="horizon" label="Ownership period" options={horizons} selected={30} />
   <SelectField name="inflation" label="Cost inflation" options={inflations} selected={3} class="col-span-2 sm:col-span-2" />
+
+  <RoofPitchDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>Cost of steel roof versus shingles over 30 years</h2>
@@ -165,13 +168,24 @@ const faqs: Faq[] = [
     };
   }
 
+  const diagA = document.querySelector<SVGTextElement>('[data-diag-a]');
+  const diagP = document.querySelector<SVGTextElement>('[data-diag-p]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const area = c.num('area');
     const steel = STEEL[c.str('steelType')];
     const shingle = SHINGLES[c.str('shingleType')];
     const horizon = c.num('horizon');
     const infl = c.num('inflation') / 100;
-    if (!(area > 0 && steel && shingle && horizon > 0)) return null;
+    if (!(area > 0 && steel && shingle && horizon > 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid roof area';
+      return null;
+    }
+
+    if (diagA) diagA.textContent = `${c.qty(area, 'sqft', 0)} roof`;
+    if (diagP) diagP.textContent = `${horizon} yr`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} · ${horizon}-year lifecycle`;
 
     const s = lifecycle(area, steel, horizon, infl);
     const a = lifecycle(area, shingle, horizon, infl);
@@ -208,6 +222,14 @@ const faqs: Faq[] = [
           Math.abs(diff) < 50
             ? `${steel.label} and ${shingle.label} cost virtually the same over ${horizon} years.`
             : `${winner} saves ${c.usd(Math.abs(diff))} over ${horizon} years.`,
+      },
+      breakdown: {
+        heading: `${steel.label} ${horizon}-yr breakdown (avg)`,
+        usd: true,
+        segments: [
+          { label: 'Upfront installation', amount: s.upfrontAvg, tone: 'blueprint' },
+          { label: 'Replacements & upkeep', amount: s.repSum + s.maint, tone: 'rust' },
+        ],
       },
     };
   });

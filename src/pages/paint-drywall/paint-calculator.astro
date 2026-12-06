@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import RoomWallDiagram from '../../components/diagrams/RoomWallDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('paint-drywall', 'paint-calculator');
@@ -46,6 +47,8 @@ const faqs: Faq[] = [
   <Field name="price" label="Paint price" money unit="per-gal" value={42} />
   <CheckboxField name="ceiling" label="Paint ceiling too" class="self-end" />
 
+  <RoomWallDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>How to calculate how much paint you need</h2>
     <p>
@@ -77,6 +80,11 @@ const faqs: Faq[] = [
 <script>
   import { initCalculator } from '../../scripts/calculator';
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
@@ -85,10 +93,19 @@ const faqs: Faq[] = [
     const windows = Math.max(0, c.num('windows') || 0);
     const coats = c.num('coats');
     const coverage = c.num('coverage');
-    if (!(L > 0 && W > 0 && H > 0 && coverage > 0)) return null;
+    if (!(L > 0 && W > 0 && H > 0 && coverage > 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid room dimensions';
+      return null;
+    }
+
+    const includeCeiling = c.bool('ceiling');
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 1)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 1)}`;
+    if (diagH) diagH.textContent = `H: ${c.qty(H, 'ft', 1)}`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 1)} × ${c.qty(W, 'ft', 1)} × ${c.qty(H, 'ft', 1)}${includeCeiling ? ' · +ceiling' : ' · walls only'}`;
 
     const wall = Math.max(0, 2 * (L + W) * H - doors * 21 - windows * 15);
-    const ceiling = c.bool('ceiling') ? L * W : 0;
+    const ceiling = includeCeiling ? L * W : 0;
     const area = wall + ceiling;
     const gallons = (area * coats) / coverage;
 
@@ -97,14 +114,30 @@ const faqs: Faq[] = [
     const buy = Math.ceil(needed);
     const pricePerUnit = c.conv(c.num('price') || 0, 'per-gal');
     const cost = buy * pricePerUnit;
+    const exactCost = needed * pricePerUnit;
 
-    return [
-      { label: 'Paint needed', value: c.qty(gallons, 'gal', 2), primary: true, note: `${coats} coat${coats > 1 ? 's' : ''}` },
-      { label: 'Buy', value: `${buy} ${c.metric ? 'L' : buy === 1 ? 'gallon' : 'gallons'}`, primary: true },
-      { label: 'Wall area', value: c.qty(wall, 'sqft', 0) },
-      ...(ceiling ? [{ label: 'Ceiling area', value: c.qty(ceiling, 'sqft', 0) }] : []),
-      { label: 'Total paintable area', value: c.qty(area, 'sqft', 0) },
-      { label: 'Estimated paint cost', value: c.money(cost), total: true },
-    ];
+    return {
+      rows: [
+        { label: 'Paint needed', value: c.qty(gallons, 'gal', 2), primary: true, note: `${coats} coat${coats > 1 ? 's' : ''}` },
+        { label: 'Buy', value: `${buy} ${c.metric ? 'L' : buy === 1 ? 'gallon' : 'gallons'}`, primary: true },
+        { label: 'Wall area', value: c.qty(wall, 'sqft', 0) },
+        ...(ceiling ? [{ label: 'Ceiling area', value: c.qty(ceiling, 'sqft', 0) }] : []),
+        { label: 'Total paintable area', value: c.qty(area, 'sqft', 0) },
+        { label: 'Estimated paint cost', value: c.money(cost), total: true },
+      ],
+      breakdown: {
+        heading: 'Paint cost breakdown',
+        segments:
+          ceiling > 0 && area > 0
+            ? [
+                { label: 'Wall paint', amount: (wall / area) * cost, tone: 'blueprint' },
+                { label: 'Ceiling paint', amount: (ceiling / area) * cost, tone: 'rust' },
+              ]
+            : [
+                { label: 'Exact paint needed', amount: exactCost, tone: 'blueprint' },
+                ...(cost > exactCost ? [{ label: 'Container rounding', amount: cost - exactCost, tone: 'rust' as const }] : []),
+              ],
+      },
+    };
   });
 </script>

@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import FloorDeckDiagram from '../../components/diagrams/FloorDeckDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('flooring', 'carpet-cost-calculator');
@@ -47,6 +48,8 @@ const faqs: Faq[] = [
   <SelectField name="grade" label="Carpet fiber" options={grades} selected="nylon" class="col-span-2 sm:col-span-1" />
   <SelectField name="padding" label="Carpet padding" options={paddings} selected="standard" class="col-span-2 sm:col-span-2" />
   <CheckboxField name="removal" label="Include old carpet removal & haul-away" checked class="col-span-2 sm:col-span-1 self-end" />
+
+  <FloorDeckDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the carpet cost calculator works</h2>
@@ -122,15 +125,27 @@ const faqs: Faq[] = [
   const LABOR: Tier = [1.0, 1.5, 2.25];
   const REMOVAL: Tier = [0.75, 1.15, 1.75];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
     const grade = GRADES[c.str('grade')];
     const pad = PADS[c.str('padding')];
     const remOn = c.bool('removal');
-    if (!(L > 0 && W > 0 && grade && pad)) return null;
+    if (!(L > 0 && W > 0 && grade && pad)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid room dimensions';
+      return null;
+    }
 
     const area = L * W;
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 1)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 1)}`;
+    if (diagS) diagS.textContent = `${c.qty(area, 'sqft', 0)} · +10% roll`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 1)} × ${c.qty(W, 'ft', 1)} (${c.qty(area, 'sqft', 0)})`;
     const billArea = area * 1.1;
     const sqYd = billArea / 9;
 
@@ -160,6 +175,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Empty square room' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Closets / seams' },
+      },
+      breakdown: {
+        heading: 'Carpet cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Carpet & padding', amount: carp[1] + padCost[1], tone: 'blueprint' },
+          { label: 'Installation labor', amount: labCost[1], tone: 'rust' },
+          ...(remCost[1] > 0 ? [{ label: 'Old carpet removal', amount: remCost[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import FloorDeckDiagram from '../../components/diagrams/FloorDeckDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('flooring', 'tile-sq-ft-calculator');
@@ -50,6 +51,8 @@ const faqs: Faq[] = [
   <Field name="waste" label="Waste %" value={10} step={1} min={0} max={30} />
   <SelectField name="tileType" label="Tile material" options={tileTypes} selected="porcelain" class="col-span-2 sm:col-span-2" />
   <CheckboxField name="includeLabor" label="Include pro installation labor" checked class="col-span-2 sm:col-span-1 self-end" />
+
+  <FloorDeckDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the tile square footage &amp; cost calculator works</h2>
@@ -130,13 +133,26 @@ const faqs: Faq[] = [
   const GROUT: Tier = [16, 22, 30];
   const LABOR: Tier = [6.5, 9.5, 14.5];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const area = c.num('area');
     const waste = c.num('waste') / 100;
     const sz = SIZES[c.str('tileSize')];
     const tp = TYPES[c.str('tileType')];
     const laborOn = c.bool('includeLabor');
-    if (!(area > 0 && waste >= 0 && sz && tp)) return null;
+    if (!(area > 0 && waste >= 0 && sz && tp)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid room area';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `Area: ${c.qty(area, 'sqft', 0)}`;
+    if (diagW) diagW.textContent = `Tile: ${c.str('tileSize').replace('x', '×')}″`;
+    if (diagS) diagS.textContent = `+${Math.round(waste * 100)}% cutting waste`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} · ${c.str('tileSize').replace('x', '×')} in tile`;
 
     const tiles = Math.ceil((area * (1 + waste)) / sz.sqft - 1e-9);
     const boxes = Math.ceil(tiles / sz.perBox - 1e-9);
@@ -173,6 +189,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Straight lay / open floor' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Diagonal / complex cuts' },
+      },
+      breakdown: {
+        heading: laborOn ? 'Installed tile breakdown (avg)' : 'Tile material breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Tile materials', amount: tileCost[1], tone: 'blueprint' },
+          { label: 'Thinset & grout', amount: supCost[1], tone: 'slate' },
+          ...(labCost[1] > 0 ? [{ label: 'Pro installation labor', amount: labCost[1], tone: 'rust' as const }] : []),
+        ],
       },
     };
   });

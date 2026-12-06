@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import FenceDiagram from '../../components/diagrams/FenceDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('fence', 'chain-link-fence-cost');
@@ -49,6 +50,8 @@ const faqs: Faq[] = [
   <SelectField name="coating" label="Finish / style" options={coatings} selected="galvanized" />
   <Field name="gates" label="Walk gates" value={1} step={1} min={0} max={10} />
   <CheckboxField name="removal" label="Include old fence removal" class="col-span-2 sm:col-span-2 self-end" />
+
+  <FenceDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How chain link fence cost is calculated</h2>
@@ -119,6 +122,11 @@ const faqs: Faq[] = [
   const HEIGHT_MULT: Record<number, number> = { 4: 1.0, 5: 1.15, 6: 1.32, 8: 1.65 };
   const REMOVAL: Tier = [3.5, 5.0, 7.5];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const height = c.num('height');
@@ -126,7 +134,15 @@ const faqs: Faq[] = [
     const coat = COATINGS[c.str('coating')];
     const remove = c.bool('removal');
     const hMult = HEIGHT_MULT[height] ?? 1.0;
-    if (!(L > 0 && coat)) return null;
+    if (!(L > 0 && coat)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid fence length';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `Run: ${c.qty(L, 'ft', 0)}`;
+    if (diagH) diagH.textContent = `H: ${c.qty(height, 'ft', 1)}`;
+    if (diagS) diagS.textContent = `${c.qty(10, 'ft', 1)} OC`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 0)} run · ${c.qty(height, 'ft', 1)} height · ${gates} gate${gates === 1 ? '' : 's'}`;
 
     const netRun = Math.max(0, L - gates * 4);
     const rolls = Math.ceil(L / 50 - 1e-9);
@@ -155,6 +171,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: '11.5-ga / flat yard' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: '9-ga / heavy terrain' },
+      },
+      breakdown: {
+        heading: 'Chain link cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Mesh, posts & install', amount: inst[1], tone: 'blueprint' },
+          ...(gateCost[1] > 0 ? [{ label: `Walk gates (${gates})`, amount: gateCost[1], tone: 'slate' as const }] : []),
+          ...(rem[1] > 0 ? [{ label: 'Old fence removal', amount: rem[1], tone: 'rust' as const }] : []),
+        ],
       },
     };
   });

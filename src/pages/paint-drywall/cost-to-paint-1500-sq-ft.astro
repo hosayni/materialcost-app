@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import RoomWallDiagram from '../../components/diagrams/RoomWallDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('paint-drywall', 'cost-to-paint-1500-sq-ft');
@@ -47,6 +48,8 @@ const faqs: Faq[] = [
   <SelectField name="quality" label="Paint quality" options={qualities} selected="mid" />
   <CheckboxField name="ceilings" label="Include ceilings" checked class="self-end" />
   <CheckboxField name="trim" label="Include trim & doors" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <RoomWallDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>2026 cost to paint a 1,500 sq ft house interior</h2>
@@ -117,15 +120,27 @@ const faqs: Faq[] = [
   const CEIL_PRO: Tier = [0.45, 0.7, 1.05];
   const TRIM_PRO: Tier = [0.55, 0.85, 1.25];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const sqft = c.num('sqft');
     const coats = c.num('coats');
     const q = QUALITIES[c.str('quality')];
     const ceil = c.bool('ceilings');
     const trim = c.bool('trim');
-    if (!(sqft > 0 && coats > 0 && q)) return null;
+    if (!(sqft > 0 && coats > 0 && q)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid home floor area';
+      return null;
+    }
 
     const wallArea = sqft * 2.5;
+    if (diagL) diagL.textContent = `Floor: ${c.qty(sqft, 'sqft', 0)}`;
+    if (diagW) diagW.textContent = `Walls: ${c.qty(wallArea, 'sqft', 0)}`;
+    if (diagH) diagH.textContent = `${coats} coat${coats > 1 ? 's' : ''}`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(sqft, 'sqft', 0)} home · ${c.qty(wallArea, 'sqft', 0)} est. walls`;
     const wallGal = Math.ceil((wallArea * coats) / 350 - 1e-9);
     const ceilGal = ceil ? Math.ceil(sqft / 350 - 1e-9) : 0;
     const trimGal = trim ? Math.ceil(sqft / 650 - 1e-9) : 0;
@@ -180,6 +195,15 @@ const faqs: Faq[] = [
           { label: 'Total average cost', colA: c.usd(diy[1]), colB: c.usd(pro[1]), highlight: true },
         ],
         verdict: `DIY saves about ${c.usd(savings)} compared with hiring a pro crew (avg).`,
+      },
+      breakdown: {
+        heading: 'Pro quote breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Walls (labor & paint)', amount: proWalls[1], tone: 'blueprint' },
+          ...(ceil ? [{ label: 'Ceilings', amount: proCeil[1], tone: 'slate' as const }] : []),
+          ...(trim ? [{ label: 'Trim & doors', amount: proTrim[1], tone: 'rust' as const }] : []),
+        ],
       },
     };
   });

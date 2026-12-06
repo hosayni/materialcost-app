@@ -1,0 +1,60 @@
+---
+/**
+ * Lightweight (< 1.5 KB) architectural fence bay elevation SVG diagram showing
+ * posts, concrete collars, rails, run length, and height.
+ */
+---
+<figure class="m-0" aria-label="Fence run and height diagram">
+  <svg viewBox="0 0 344 146" class="mx-auto block h-auto w-full max-w-[320px]" role="img" aria-hidden="true">
+    <defs>
+      <marker id="mc-fn-bp" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 7 4 L 1 7 z" fill="#1E3A5F" />
+      </marker>
+      <marker id="mc-fn-rust" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 7 4 L 1 7 z" fill="#C2410C" />
+      </marker>
+    </defs>
+
+    <!-- Ground line -->
+    <line x1="36" y1="98" x2="280" y2="98" stroke="#CFCBC0" stroke-width="1.5" />
+
+    <!-- Concrete post collars -->
+    <rect x="48" y="98" width="14" height="14" rx="2" fill="#DCE6F2" stroke="#1E3A5F" stroke-width="1" />
+    <rect x="151" y="98" width="14" height="14" rx="2" fill="#DCE6F2" stroke="#1E3A5F" stroke-width="1" />
+    <rect x="254" y="98" width="14" height="14" rx="2" fill="#DCE6F2" stroke="#1E3A5F" stroke-width="1" />
+
+    <!-- Fence panels + rails -->
+    <rect x="58" y="34" width="96" height="62" fill="#EFF4F9" stroke="#1E3A5F" stroke-width="1.2" />
+    <rect x="161" y="34" width="96" height="62" fill="#EFF4F9" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="58" y1="48" x2="257" y2="48" stroke="#1E3A5F" stroke-width="0.9" opacity="0.55" />
+    <line x1="58" y1="82" x2="257" y2="82" stroke="#1E3A5F" stroke-width="0.9" opacity="0.55" />
+
+    <!-- 3 Vertical Posts -->
+    <rect x="51" y="28" width="8" height="72" fill="#1E3A5F" />
+    <rect x="154" y="28" width="8" height="72" fill="#1E3A5F" />
+    <rect x="257" y="28" width="8" height="72" fill="#1E3A5F" />
+
+    <!-- Post spacing callout (top) -->
+    <line x1="55" y1="20" x2="158" y2="20" stroke="#1E3A5F" stroke-width="1" marker-start="url(#mc-fn-bp)" marker-end="url(#mc-fn-bp)" />
+    <text x="106" y="14" text-anchor="middle" fill="#1E3A5F" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" data-diag-s>
+      8 ft OC
+    </text>
+
+    <!-- Total run dimension (bottom) -->
+    <line x1="55" y1="122" x2="261" y2="122" stroke="#1E3A5F" stroke-width="1.25" marker-start="url(#mc-fn-bp)" marker-end="url(#mc-fn-bp)" />
+    <text x="158" y="137" text-anchor="middle" fill="#1C1917" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" data-diag-l>
+      Run: 150 ft
+    </text>
+
+    <!-- Height dimension (right, rust accent) -->
+    <line x1="274" y1="30" x2="288" y2="30" stroke="#C2410C" stroke-width="1" opacity="0.7" />
+    <line x1="274" y1="98" x2="288" y2="98" stroke="#C2410C" stroke-width="1" opacity="0.7" />
+    <line x1="281" y1="34" x2="281" y2="94" stroke="#C2410C" stroke-width="1.25" marker-start="url(#mc-fn-rust)" marker-end="url(#mc-fn-rust)" />
+    <text x="288" y="67" text-anchor="start" fill="#C2410C" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" data-diag-h>
+      H: 6 ft
+    </text>
+  </svg>
+  <figcaption class="mt-1 text-center font-mono text-[11px] font-medium text-muted tabular-nums" data-diag-summary>
+    150 ft run · 6 ft height · 1 gate
+  </figcaption>
+</figure>

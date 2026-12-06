@@ -184,6 +184,12 @@ const jsonLd = [
           </button>
         </div>
 
+        {Astro.slots.has('diagram') && (
+          <div class="border-b border-rule bg-paper-alt/70 px-4 py-3">
+            <slot name="diagram" />
+          </div>
+        )}
+
         <div class="p-4">
           <div data-calc-result aria-live="polite" class="min-h-[196px]">
             <noscript>

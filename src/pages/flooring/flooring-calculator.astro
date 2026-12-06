@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import FloorDeckDiagram from '../../components/diagrams/FloorDeckDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('flooring', 'flooring-calculator');
@@ -44,6 +45,8 @@ const faqs: Faq[] = [
   <Field name="underPrice" label="Underlayment price" money unit="per-sqft" value={0.5} />
   <CheckboxField name="under" label="Include underlayment" checked class="self-end" />
 
+  <FloorDeckDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>How to calculate flooring</h2>
     <p>
@@ -77,28 +80,60 @@ const faqs: Faq[] = [
 <script>
   import { initCalculator } from '../../scripts/calculator';
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
-    const waste = c.num('waste') / 100;
+    const wastePct = c.num('waste');
+    const waste = wastePct / 100;
     const box = c.num('box');
-    if (!(L > 0 && W > 0 && box > 0)) return null;
+    if (!(L > 0 && W > 0 && box > 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid room dimensions';
+      return null;
+    }
 
     const area = L * W;
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 1)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 1)}`;
+    if (diagS) diagS.textContent = `${c.qty(area, 'sqft', 0)} · +${Math.round(wastePct)}% waste`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 1)} × ${c.qty(W, 'ft', 1)} (${c.qty(area, 'sqft', 0)})`;
+
     const withWaste = area * (1 + waste);
     const boxes = Math.ceil(withWaste / box);
     const purchased = boxes * box;
-    const floorCost = purchased * (c.num('price') || 0);
+    const floorPrice = c.num('price') || 0;
+    const floorCost = purchased * floorPrice;
     const underCost = c.bool('under') ? area * (c.num('underPrice') || 0) : 0;
+    const baseFloor = area * floorPrice;
+    const wasteFloor = Math.max(0, floorCost - baseFloor);
 
-    return [
-      { label: 'Boxes to buy', value: c.int(boxes), primary: true },
-      { label: 'Area with waste', value: c.qty(withWaste, 'sqft', 1), primary: true },
-      { label: 'Room area', value: c.qty(area, 'sqft', 1) },
-      { label: 'Flooring purchased', value: c.qty(purchased, 'sqft', 1) },
-      { label: 'Flooring cost', value: c.money(floorCost) },
-      ...(underCost ? [{ label: 'Underlayment cost', value: c.money(underCost) }] : []),
-      { label: 'Estimated material cost', value: c.money(floorCost + underCost), total: true },
-    ];
+    return {
+      rows: [
+        { label: 'Boxes to buy', value: c.int(boxes), primary: true },
+        { label: 'Area with waste', value: c.qty(withWaste, 'sqft', 1), primary: true },
+        { label: 'Room area', value: c.qty(area, 'sqft', 1) },
+        { label: 'Flooring purchased', value: c.qty(purchased, 'sqft', 1) },
+        { label: 'Flooring cost', value: c.money(floorCost) },
+        ...(underCost ? [{ label: 'Underlayment cost', value: c.money(underCost) }] : []),
+        { label: 'Estimated material cost', value: c.money(floorCost + underCost), total: true },
+      ],
+      breakdown: {
+        heading: 'Material cost breakdown',
+        segments:
+          underCost > 0
+            ? [
+                { label: 'Flooring planks/tiles', amount: floorCost, tone: 'blueprint' },
+                { label: 'Underlayment', amount: underCost, tone: 'rust' },
+              ]
+            : [
+                { label: 'Base room area', amount: baseFloor, tone: 'blueprint' },
+                ...(wasteFloor > 0 ? [{ label: 'Waste & box rounding', amount: wasteFloor, tone: 'rust' as const }] : []),
+              ],
+      },
+    };
   });
 </script>

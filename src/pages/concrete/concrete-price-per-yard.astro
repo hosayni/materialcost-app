@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('concrete', 'concrete-price-per-yard');
@@ -69,6 +70,8 @@ const faqs: Faq[] = [
   <SelectField name="psi" label="Strength (PSI)" options={psiOptions} selected="3500" />
   <SelectField name="delivery" label="Delivery method" options={deliveryOptions} selected="chute" />
   <CheckboxField name="weekend" label="Saturday / weekend delivery" class="col-span-2 sm:col-span-1 self-end" />
+
+  <Slab3DDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How ready-mix concrete price per yard is calculated</h2>
@@ -167,28 +170,56 @@ const faqs: Faq[] = [
   form?.addEventListener('reset', () => requestAnimationFrame(syncTabs));
   syncTabs();
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const mode = c.str('mode') || 'yards';
     let yd3 = 0;
+    let L = 0;
+    let W = 0;
+    let thickIn = 0;
     if (mode === 'slab') {
-      const L = c.num('length');
-      const W = c.num('width');
-      const T = c.num('thickness') / 12;
-      if (!(L > 0 && W > 0 && T > 0)) return null;
+      L = c.num('length');
+      W = c.num('width');
+      thickIn = c.num('thickness');
+      const T = thickIn / 12;
+      if (!(L > 0 && W > 0 && T > 0)) {
+        if (diagSummary) diagSummary.textContent = 'Enter valid slab dimensions';
+        return null;
+      }
       yd3 = ((L * W * T) / 27) * 1.1;
     } else {
       yd3 = c.num('yards');
     }
     const psi = PSI_RATES[c.str('psi')];
     const pump = PUMP_FEES[c.str('delivery')];
-    if (!(yd3 > 0 && psi && pump)) return null;
+    if (!(yd3 > 0 && psi && pump)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid concrete volume';
+      return null;
+    }
+
+    if (mode === 'slab') {
+      if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 2)}`;
+      if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 2)}`;
+      if (diagT) diagT.textContent = c.qty(thickIn, 'in', 1);
+      if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 2)} × ${c.qty(W, 'ft', 2)} × ${c.qty(thickIn, 'in', 1)}`;
+    } else {
+      if (diagL) diagL.textContent = `Vol: ${c.qty(yd3, 'yd3', 2)}`;
+      if (diagW) diagW.textContent = `PSI: ${c.str('psi')}`;
+      if (diagT) diagT.textContent = 'Ready-mix';
+      if (diagSummary) diagSummary.textContent = `Order volume: ${c.qty(yd3, 'yd3', 2)} (${c.str('psi')} PSI)`;
+    }
 
     const shortLoad: Tier = yd3 < 5 ? SHORT_LOAD : [0, 0, 0];
     const wknd: Tier = c.bool('weekend') ? WEEKEND_FEE : [0, 0, 0];
     const mix: Tier = [yd3 * psi[0], yd3 * psi[1], yd3 * psi[2]];
+    const feesAvg = shortLoad[1] + ENV_FEE[1] + pump[1] + wknd[1];
     const tot: Tier = [
       mix[0] + shortLoad[0] + ENV_FEE[0] + pump[0] + wknd[0],
-      mix[1] + shortLoad[1] + ENV_FEE[1] + pump[1] + wknd[1],
+      mix[1] + feesAvg,
       mix[2] + shortLoad[2] + ENV_FEE[2] + pump[2] + wknd[2],
     ];
 
@@ -212,6 +243,14 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'High-volume market' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US plant' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Metro / winter mix' },
+      },
+      breakdown: {
+        heading: 'Delivered cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Base ready-mix', amount: mix[1], tone: 'blueprint' },
+          { label: 'Delivery, short-load & fees', amount: feesAvg, tone: 'rust' },
+        ],
       },
     };
   });

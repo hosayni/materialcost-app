@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import RoofPitchDiagram from '../../components/diagrams/RoofPitchDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('roofing', 'roofing-estimate-calculator');
@@ -58,6 +59,8 @@ const faqs: Faq[] = [
   <SelectField name="material" label="Material type" options={materials} selected="architectural" />
   <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
   <CheckboxField name="tearOff" label="Include old roof tear-off" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <RoofPitchDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the new roof estimate calculator works</h2>
@@ -136,6 +139,18 @@ const faqs: Faq[] = [
   };
   const TEAR: Tier = [100, 140, 200];
 
+  const diagA = document.querySelector<SVGTextElement>('[data-diag-a]');
+  const diagP = document.querySelector<SVGTextElement>('[data-diag-p]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+  const PITCH_NAMES: Record<string, string> = {
+    '1.0': 'Flat',
+    '1.054': '4/12',
+    '1.118': '6/12',
+    '1.202': '8/12',
+    '1.302': '10/12',
+    '1.414': '12/12',
+  };
+
   initCalculator((c) => {
     const footprint = c.num('footprint');
     const pitch = c.num('pitch');
@@ -143,7 +158,15 @@ const faqs: Faq[] = [
     const matKey = c.str('material');
     const tearOff = c.bool('tearOff');
     const rate = RATES[matKey];
-    if (!(footprint > 0 && pitch > 0 && rate)) return null;
+    if (!(footprint > 0 && pitch > 0 && rate)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid footprint';
+      return null;
+    }
+
+    const pLbl = PITCH_NAMES[c.str('pitch')] ?? `×${pitch.toFixed(2)}`;
+    if (diagA) diagA.textContent = `${c.qty(footprint, 'sqft', 0)} footprint`;
+    if (diagP) diagP.textContent = pLbl;
+    if (diagSummary) diagSummary.textContent = `${c.qty(footprint, 'sqft', 0)} · ${pLbl} pitch (×${pitch.toFixed(3)})`;
 
     const slopedArea = footprint * pitch;
     const squares = (slopedArea / 100) * (1 + waste);
@@ -171,6 +194,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Economy / easy access' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US bid' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Complex / metro labor' },
+      },
+      breakdown: {
+        heading: 'Roof estimate breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Roofing materials', amount: mat[1], tone: 'blueprint' },
+          { label: 'Installation labor', amount: lab[1], tone: 'rust' },
+          ...(tear[1] > 0 ? [{ label: 'Tear-off & disposal', amount: tear[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

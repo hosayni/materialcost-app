@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import FenceDiagram from '../../components/diagrams/FenceDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('fence', 'fence-calculator');
@@ -58,6 +59,8 @@ const faqs: Faq[] = [
   <SelectField name="height" label="Fence height" options={heights} selected={6} />
   <Field name="gates" label="Gates count" value={1} step={1} min={0} max={10} />
   <SelectField name="install" label="Estimate type" options={installs} selected="pro" />
+
+  <FenceDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the fence calculator estimates materials and cost</h2>
@@ -134,6 +137,11 @@ const faqs: Faq[] = [
   };
   const HEIGHT_MULT: Record<number, number> = { 4: 0.82, 6: 1.0, 8: 1.28 };
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const spacing = c.num('spacing');
@@ -143,7 +151,15 @@ const faqs: Faq[] = [
     const isPro = c.str('install') !== 'diy';
     const spec = SPECS[matKey];
     const hMult = HEIGHT_MULT[height] ?? 1.0;
-    if (!(L > 0 && spacing > 0 && spec)) return null;
+    if (!(L > 0 && spacing > 0 && spec)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid fence dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `Run: ${c.qty(L, 'ft', 0)}`;
+    if (diagH) diagH.textContent = `H: ${c.qty(height, 'ft', 1)}`;
+    if (diagS) diagS.textContent = `${c.qty(spacing, 'ft', 1)} OC`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 0)} run · ${c.qty(height, 'ft', 1)} height · ${gates} gate${gates === 1 ? '' : 's'}`;
 
     const netRun = Math.max(0, L - gates * 4);
     const sections = Math.ceil(netRun / spacing - 1e-9);
@@ -191,6 +207,23 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Flat yard / standard' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: isPro ? 'Typical US quote' : 'Home center avg' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Sloped / upgraded trim' },
+      },
+      breakdown: {
+        heading: isPro ? 'Installed fence breakdown (avg)' : 'DIY fence breakdown (avg)',
+        usd: true,
+        segments: isPro
+          ? [
+              { label: 'Materials (DIY ref)', amount: L * spec.diy[1] * hMult + gates * spec.gateDiy[1], tone: 'blueprint' },
+              {
+                label: 'Post-hole & install labor',
+                amount: Math.max(0, tot[1] - (L * spec.diy[1] * hMult + gates * spec.gateDiy[1])),
+                tone: 'rust',
+              },
+            ]
+          : [
+              { label: 'Fence run materials', amount: L * rate[1] * hMult, tone: 'blueprint' },
+              ...(gates > 0 ? [{ label: `Walk gates (${gates})`, amount: gates * gateRate[1], tone: 'rust' as const }] : []),
+            ],
       },
     };
   });

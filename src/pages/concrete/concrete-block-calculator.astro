@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import BlockWallDiagram from '../../components/diagrams/BlockWallDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('concrete', 'concrete-block-calculator');
@@ -47,6 +48,8 @@ const faqs: Faq[] = [
   <SelectField name="blockSize" label="CMU block size" options={blockSizes} selected="8x8x16" />
   <Field name="waste" label="Waste %" value={10} step={1} min={0} max={30} />
   <SelectField name="mortarBag" label="Mortar bag" options={mortarBags} selected="80" />
+
+  <BlockWallDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How to calculate concrete blocks and mortar</h2>
@@ -124,13 +127,24 @@ const faqs: Faq[] = [
     '60': { price: [6.5, 9.0, 12.0], blocksPerBag: 10, label: '60 lb Type S' },
   };
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const length = c.num('length');
     const height = c.num('height');
     const waste = c.num('waste');
     const blk = BLOCKS[c.str('blockSize')];
     const bag = BAGS[c.str('mortarBag')];
-    if (!(length > 0 && height > 0 && waste >= 0 && blk && bag)) return null;
+    if (!(length > 0 && height > 0 && waste >= 0 && blk && bag)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid wall dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `L: ${c.qty(length, 'ft', 1)}`;
+    if (diagH) diagH.textContent = `H: ${c.qty(height, 'ft', 1)}`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(length, 'ft', 1)} × ${c.qty(height, 'ft', 1)} · ${c.str('blockSize')} CMU`;
 
     const wallArea = length * height;
     const exactBlocks = wallArea * 1.125;
@@ -160,6 +174,14 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Bulk / pallet rate' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical home center' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Small-lot / delivery' },
+      },
+      breakdown: {
+        heading: 'Material cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'CMU concrete blocks', amount: blkCost[1], tone: 'blueprint' },
+          { label: 'Type S mortar bags', amount: bagCost[1], tone: 'rust' },
+        ],
       },
     };
   });

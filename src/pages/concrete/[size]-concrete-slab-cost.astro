@@ -4,6 +4,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { CONCRETE_SIZES, slabSizeUrl, type ConcreteSize } from '../../data/concreteSizes';
 import type { Tool } from '../../data/tools';
 
@@ -110,6 +111,8 @@ const faqs: Faq[] = [
   />
   <CheckboxField name="includePrep" label="Include gravel base & forming" checked class="col-span-2 sm:col-span-1 self-end" />
 
+  <Slab3DDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>2026 {spec.label} concrete slab cost &amp; material guide</h2>
     <p>
@@ -181,6 +184,11 @@ const faqs: Faq[] = [
   const PREP: Tier = [1.25, 2.0, 3.0];
   const LABOR: Tier = [2.75, 4.0, 5.75];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
@@ -189,7 +197,15 @@ const faqs: Faq[] = [
     const finishAdd = c.num('finish') || 0;
     const rebarAdd = c.num('reinforcement') || 0;
     const includePrep = c.bool('includePrep');
-    if (!(L > 0 && W > 0 && thickIn > 0)) return null;
+    if (!(L > 0 && W > 0 && thickIn > 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 2)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 2)}`;
+    if (diagT) diagT.textContent = c.qty(thickIn, 'in', 1);
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 2)} × ${c.qty(W, 'ft', 2)} × ${c.qty(thickIn, 'in', 1)}`;
 
     const area = L * W;
     const cuft = area * (thickIn / 12) * (1 + waste);
@@ -230,6 +246,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Easy truck access' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Metro / pump access' },
+      },
+      breakdown: {
+        heading: 'Installed cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Concrete & add-ons', amount: mix[1] + addons, tone: 'blueprint' },
+          { label: 'Pour & finish labor', amount: labor[1], tone: 'rust' },
+          ...(prep[1] > 0 ? [{ label: 'Gravel base & forming', amount: prep[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('roofing', 'flat-roof-replacement-cost');
@@ -48,6 +49,8 @@ const faqs: Faq[] = [
   <SelectField name="membrane" label="Membrane type" options={membranes} selected="tpo" />
   <SelectField name="insulation" label="Insulation layer" options={insulations} selected="standard" />
   <CheckboxField name="removal" label="Old roof removal & disposal" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <Slab3DDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How flat roof replacement cost is calculated</h2>
@@ -128,12 +131,27 @@ const faqs: Faq[] = [
   };
   const REMOVAL: Tier = [1.25, 1.85, 2.75];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const area = c.num('area');
-    const mem = MEMBRANES[c.str('membrane')];
-    const insRate = INSULATION[c.str('insulation')];
+    const memKey = c.str('membrane');
+    const insKey = c.str('insulation');
+    const mem = MEMBRANES[memKey];
+    const insRate = INSULATION[insKey];
     const remove = c.bool('removal');
-    if (!(area > 0 && mem && insRate)) return null;
+    if (!(area > 0 && mem && insRate)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid flat roof area';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = c.qty(area, 'sqft', 0);
+    if (diagW) diagW.textContent = memKey.toUpperCase();
+    if (diagT) diagT.textContent = insKey === 'none' ? 'No iso' : insKey === 'tapered' ? 'Tapered' : 'Iso board';
+    if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} · ${memKey.toUpperCase()} membrane`;
 
     const mat: Tier = [area * mem.mat[0], area * mem.mat[1], area * mem.mat[2]];
     const lab: Tier = [area * mem.lab[0], area * mem.lab[1], area * mem.lab[2]];
@@ -159,6 +177,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Open roof / mild region' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US bid' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Parapets / tight access' },
+      },
+      breakdown: {
+        heading: 'Replacement cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Membrane & insulation', amount: mat[1] + ins[1], tone: 'blueprint' },
+          { label: 'Installation labor', amount: lab[1], tone: 'rust' },
+          ...(rem[1] > 0 ? [{ label: 'Old roof removal', amount: rem[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

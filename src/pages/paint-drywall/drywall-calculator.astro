@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import RoomWallDiagram from '../../components/diagrams/RoomWallDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('paint-drywall', 'drywall-calculator');
@@ -54,6 +55,8 @@ const faqs: Faq[] = [
   <SelectField name="thickness" label="Board type" options={thicknesses} selected="half" />
   <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
   <CheckboxField name="includeCeiling" label="Include ceiling drywall" checked class="col-span-2 sm:col-span-3 self-end" />
+
+  <RoomWallDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the drywall calculator estimates sheets, mud, tape &amp; screws</h2>
@@ -124,6 +127,11 @@ const faqs: Faq[] = [
   const TAPE: Tier = [4, 6, 8];
   const SCREWS: Tier = [7, 9.5, 12];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagH = document.querySelector<SVGTextElement>('[data-diag-h]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
@@ -132,7 +140,15 @@ const faqs: Faq[] = [
     const waste = c.num('waste') / 100;
     const baseSheet = BOARDS[c.str('thickness')];
     const ceil = c.bool('includeCeiling');
-    if (!(L > 0 && W > 0 && H > 0 && sheetSqFt > 0 && baseSheet)) return null;
+    if (!(L > 0 && W > 0 && H > 0 && sheetSqFt > 0 && baseSheet)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid room dimensions';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `L: ${c.qty(L, 'ft', 1)}`;
+    if (diagW) diagW.textContent = `W: ${c.qty(W, 'ft', 1)}`;
+    if (diagH) diagH.textContent = `H: ${c.qty(H, 'ft', 1)}`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 1)} × ${c.qty(W, 'ft', 1)} × ${c.qty(H, 'ft', 1)}${ceil ? ' · +ceiling' : ' · walls only'}`;
 
     const wallArea = 2 * (L + W) * H;
     const ceilArea = ceil ? L * W : 0;
@@ -169,6 +185,14 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Contractor pack' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Home center avg' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Delivery / small lot' },
+      },
+      breakdown: {
+        heading: 'DIY drywall breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Gypsum drywall sheets', amount: sheetCost[1], tone: 'blueprint' },
+          { label: 'Mud, tape & screws', amount: supCost[1], tone: 'rust' },
+        ],
       },
     };
   });

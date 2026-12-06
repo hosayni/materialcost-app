@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('concrete', 'slab-calculator');
@@ -53,6 +54,8 @@ const faqs: Faq[] = [
   <Field name="bagPrice" label="Price per bag" money value={6.5} />
   <Field name="readyPrice" label="Ready-mix price" money unit="per-yd3" value={170} />
 
+  <Slab3DDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>How to calculate concrete for a slab</h2>
     <p>
@@ -89,28 +92,63 @@ const faqs: Faq[] = [
 <script>
   import { initCalculator } from '../../scripts/calculator';
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
+  const updateDiagram = (lText: string, wText: string, tText: string, valid: boolean) => {
+    if (diagL) diagL.textContent = valid ? `L: ${lText}` : 'L: —';
+    if (diagW) diagW.textContent = valid ? `W: ${wText}` : 'W: —';
+    if (diagT) diagT.textContent = valid ? tText : '—';
+    if (diagSummary) diagSummary.textContent = valid ? `${lText} × ${wText} × ${tText}` : 'Enter valid dimensions';
+  };
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
-    const T = c.num('thickness') / 12;
+    const thickIn = c.num('thickness');
+    const T = thickIn / 12;
     const waste = c.num('waste') / 100;
     const bagYield = c.num('bag');
-    if (!(L > 0 && W > 0 && T > 0 && bagYield > 0)) return null;
+    if (!(L > 0 && W > 0 && T > 0 && bagYield > 0)) {
+      updateDiagram('', '', '', false);
+      return null;
+    }
 
-    const cuft = L * W * T * (1 + waste);
+    updateDiagram(c.qty(L, 'ft', 2), c.qty(W, 'ft', 2), c.qty(thickIn, 'in', 1), true);
+
+    const exactCuFt = L * W * T;
+    const cuft = exactCuFt * (1 + waste);
+    const exactYd3 = exactCuFt / 27;
     const yd3 = cuft / 27;
-    const bags = Math.ceil(cuft / bagYield);
-    const bagCost = bags * (c.num('bagPrice') || 0);
-    const readyCost = yd3 * (c.num('readyPrice') || 0);
+    const exactBags = Math.ceil(exactCuFt / bagYield - 1e-9);
+    const bags = Math.ceil(cuft / bagYield - 1e-9);
+    const bagPrice = c.num('bagPrice') || 0;
+    const readyPrice = c.num('readyPrice') || 0;
+    const bagCost = bags * bagPrice;
+    const readyCost = yd3 * readyPrice;
     const cheaper = bagCost <= readyCost ? 'Bags' : 'Ready-mix';
 
-    return [
-      { label: 'Concrete needed', value: c.qty(yd3, 'yd3', 2), primary: true, note: 'incl. waste' },
-      { label: 'Premix bags', value: c.int(bags), primary: true },
-      { label: 'Volume', value: c.metric ? `${c.fmt(cuft * 28.3168, 0)} L` : `${c.fmt(cuft, 1)} cu ft` },
-      { label: 'Cost using bags', value: c.money(bagCost) },
-      { label: 'Cost using ready-mix', value: c.money(readyCost), note: 'before delivery fees' },
-      { label: `Lower material cost: ${cheaper}`, value: c.money(Math.min(bagCost, readyCost)), total: true },
-    ];
+    const baseCost = cheaper === 'Bags' ? exactBags * bagPrice : exactYd3 * readyPrice;
+    const wasteCost = cheaper === 'Bags' ? Math.max(0, bagCost - baseCost) : Math.max(0, readyCost - baseCost);
+
+    return {
+      rows: [
+        { label: 'Concrete needed', value: c.qty(yd3, 'yd3', 2), primary: true, note: 'incl. waste' },
+        { label: 'Premix bags', value: c.int(bags), primary: true },
+        { label: 'Volume', value: c.metric ? `${c.fmt(cuft * 28.3168, 0)} L` : `${c.fmt(cuft, 1)} cu ft` },
+        { label: 'Cost using bags', value: c.money(bagCost) },
+        { label: 'Cost using ready-mix', value: c.money(readyCost), note: 'before delivery fees' },
+        { label: `Lower material cost: ${cheaper}`, value: c.money(Math.min(bagCost, readyCost)), total: true },
+      ],
+      breakdown: {
+        heading: `Cost breakdown (${cheaper.toLowerCase()})`,
+        segments: [
+          { label: 'Base concrete', amount: baseCost, tone: 'blueprint' },
+          { label: `Extra / waste (${Math.round(waste * 100)}%)`, amount: wasteCost, tone: 'rust' },
+        ],
+      },
+    };
   });
 </script>

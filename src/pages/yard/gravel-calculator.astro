@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import Slab3DDiagram from '../../components/diagrams/Slab3DDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('yard', 'gravel-calculator');
@@ -48,6 +49,8 @@ const faqs: Faq[] = [
   <SelectField name="gravelType" label="Gravel type" options={gravelTypes} selected="crushed" class="col-span-2 sm:col-span-1" />
   <SelectField name="waste" label="Compaction / waste" options={wastes} selected={10} />
   <CheckboxField name="includeInstall" label="Include grading & compaction labor" checked class="col-span-2 sm:col-span-2 self-end" />
+
+  <Slab3DDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How the gravel calculator estimates cubic yards, tons, and cost</h2>
@@ -118,13 +121,26 @@ const faqs: Faq[] = [
   const DELIVERY: Tier = [100, 150, 225];
   const INSTALL: Tier = [1.0, 1.65, 2.5];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagT = document.querySelector<SVGTextElement>('[data-diag-t]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const area = c.num('area');
     const depth = c.num('depth');
     const waste = c.num('waste') / 100;
     const g = GRAVELS[c.str('gravelType')];
     const install = c.bool('includeInstall');
-    if (!(area > 0 && depth > 0 && g)) return null;
+    if (!(area > 0 && depth > 0 && g)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid area & depth';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = c.qty(area, 'sqft', 0);
+    if (diagW) diagW.textContent = `+${Math.round(waste * 100)}% waste`;
+    if (diagT) diagT.textContent = c.qty(depth, 'in', 1);
+    if (diagSummary) diagSummary.textContent = `${c.qty(area, 'sqft', 0)} × ${c.qty(depth, 'in', 1)} deep`;
 
     const cuft = area * (depth / 12) * (1 + waste);
     const yd3 = cuft / 27;
@@ -149,6 +165,15 @@ const faqs: Faq[] = [
         low: { label: 'Low', value: c.usd(tot[0]), note: 'Local quarry / flat' },
         avg: { label: 'Average', value: c.usd(tot[1]), note: 'Typical US quote' },
         high: { label: 'High', value: c.usd(tot[2]), note: 'Long haul / fabric' },
+      },
+      breakdown: {
+        heading: 'Estimated cost breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Gravel stone', amount: mat[1], tone: 'blueprint' },
+          ...(lab[1] > 0 ? [{ label: 'Grading & compaction', amount: lab[1], tone: 'rust' as const }] : []),
+          { label: 'Dump-truck delivery', amount: DELIVERY[1], tone: 'slate' },
+        ],
       },
     };
   });

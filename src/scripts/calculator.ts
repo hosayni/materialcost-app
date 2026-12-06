@@ -74,10 +74,24 @@ export interface CompareTable {
   verdict?: string;
 }
 
+export interface BreakdownSegment {
+  label: string;
+  amount: number;
+  tone: 'blueprint' | 'rust' | 'slate';
+}
+
+export interface CostBreakdown {
+  heading?: string;
+  /** Set true when segment amounts are US-dollar benchmarks (scales via ctx.usd). */
+  usd?: boolean;
+  segments: BreakdownSegment[];
+}
+
 export interface RichResult {
   rows: Row[];
   tiers?: CostTiers;
   compare?: CompareTable;
+  breakdown?: CostBreakdown;
 }
 
 export interface Ctx {
@@ -279,9 +293,10 @@ export function initCalculator(compute: Compute): void {
   };
 
   const render = () => {
+    const ctx = ctxFor();
     let raw: Row[] | RichResult | null = null;
     try {
-      raw = compute(ctxFor());
+      raw = compute(ctx);
     } catch {
       raw = null;
     }
@@ -347,6 +362,46 @@ export function initCalculator(compute: Compute): void {
         </div>`
       : '';
 
+    const TONE_CLASS: Record<BreakdownSegment['tone'], string> = {
+      blueprint: 'bg-blueprint',
+      rust: 'bg-rust',
+      slate: 'bg-muted',
+    };
+
+    const breakdownTotal = res.breakdown
+      ? res.breakdown.segments.reduce((sum, s) => sum + Math.max(0, s.amount), 0)
+      : 0;
+
+    const breakdownHtml =
+      res.breakdown && res.breakdown.segments.length > 0 && breakdownTotal > 0
+        ? `<div class="mt-3 border-t border-rule pt-3">
+            ${res.breakdown.heading ? `<div class="mb-2 font-mono text-[10px] font-semibold tracking-wider text-muted uppercase">${esc(res.breakdown.heading)}</div>` : ''}
+            <div class="flex h-2.5 w-full overflow-hidden rounded-sm bg-paper-thead ring-1 ring-rule" role="img" aria-label="${esc(res.breakdown.heading ?? 'Cost breakdown')}">
+              ${res.breakdown.segments
+                .map((seg) => {
+                  const pct = (Math.max(0, seg.amount) / breakdownTotal) * 100;
+                  return `<div style="width:${pct.toFixed(2)}%" class="h-full ${TONE_CLASS[seg.tone]} transition-[width] duration-150"></div>`;
+                })
+                .join('')}
+            </div>
+            <ul class="mt-2.5 space-y-1.5 text-xs">
+              ${res.breakdown.segments
+                .map((seg) => {
+                  const pct = (Math.max(0, seg.amount) / breakdownTotal) * 100;
+                  const pctStr = pct > 0 && pct < 1 ? '<1%' : `${Math.round(pct)}%`;
+                  return `<li class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-ink-2">
+                      <span class="inline-block h-2 w-2 shrink-0 rounded-[2px] ${TONE_CLASS[seg.tone]}" aria-hidden="true"></span>
+                      <span>${esc(seg.label)}</span>
+                    </span>
+                    <span class="font-mono font-medium text-ink tabular-nums">${esc(res.breakdown!.usd ? ctx.usd(seg.amount) : ctx.money(seg.amount))} <span class="text-muted">(${pctStr})</span></span>
+                  </li>`;
+                })
+                .join('')}
+            </ul>
+          </div>`
+        : '';
+
     const primaryGridCols = primary.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
 
     out.innerHTML = `
@@ -376,7 +431,8 @@ export function initCalculator(compute: Compute): void {
             .join('')}
         </dl>`
           : ''
-      }`;
+      }
+      ${breakdownHtml}`;
   };
 
   const buildSpecSummary = (): string => {

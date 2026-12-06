@@ -3,6 +3,7 @@ import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
 import CheckboxField from '../../components/CheckboxField.astro';
+import FloorDeckDiagram from '../../components/diagrams/FloorDeckDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('flooring', 'laminate-flooring-cost-calculator');
@@ -48,6 +49,8 @@ const faqs: Faq[] = [
   <SelectField name="waste" label="Waste factor" options={wastes} selected={10} />
   <CheckboxField name="underlayment" label="Include underlayment" checked class="self-end" />
   <CheckboxField name="removal" label="Include old floor removal" class="col-span-2 sm:col-span-2 self-end" />
+
+  <FloorDeckDiagram slot="diagram" />
 
   <Fragment slot="content">
     <h2>How laminate flooring installation cost is calculated</h2>
@@ -121,13 +124,26 @@ const faqs: Faq[] = [
   const LABOR: Tier = [2.0, 3.25, 4.75];
   const TRIM: Tier = [120, 160, 220];
 
+  const diagL = document.querySelector<SVGTextElement>('[data-diag-l]');
+  const diagW = document.querySelector<SVGTextElement>('[data-diag-w]');
+  const diagS = document.querySelector<SVGTextElement>('[data-diag-s]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const sqft = c.num('sqft');
     const waste = c.num('waste') / 100;
     const g = GRADES[c.str('grade')];
     const underOn = c.bool('underlayment');
     const remOn = c.bool('removal');
-    if (!(sqft > 0 && g)) return null;
+    if (!(sqft > 0 && g)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid floor area';
+      return null;
+    }
+
+    if (diagL) diagL.textContent = `Area: ${c.qty(sqft, 'sqft', 0)}`;
+    if (diagW) diagW.textContent = g.label.split(' ')[0];
+    if (diagS) diagS.textContent = `+${Math.round(waste * 100)}% waste`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(sqft, 'sqft', 0)} · ${g.label}`;
 
     const boxes = Math.ceil((sqft * (1 + waste)) / 20 - 1e-9);
     const purchased = boxes * 20;
@@ -170,6 +186,15 @@ const faqs: Faq[] = [
           { label: 'Total average cost', colA: c.usd(diy[1]), colB: c.usd(pro[1]), highlight: true },
         ],
         verdict: `DIY saves about ${c.usd(savings)} in labor on this ${c.qty(sqft, 'sqft', 0)} floor.`,
+      },
+      breakdown: {
+        heading: 'Pro installed breakdown (avg)',
+        usd: true,
+        segments: [
+          { label: 'Planks, underlay & trim', amount: planks[1] + under[1] + TRIM[1], tone: 'blueprint' },
+          { label: 'Installation labor', amount: lab[1], tone: 'rust' },
+          ...(rem[1] > 0 ? [{ label: 'Old floor removal', amount: rem[1], tone: 'slate' as const }] : []),
+        ],
       },
     };
   });

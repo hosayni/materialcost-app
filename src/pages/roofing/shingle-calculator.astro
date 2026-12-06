@@ -2,6 +2,7 @@
 import CalculatorLayout, { type Faq } from '../../layouts/CalculatorLayout.astro';
 import Field from '../../components/Field.astro';
 import SelectField from '../../components/SelectField.astro';
+import RoofPitchDiagram from '../../components/diagrams/RoofPitchDiagram.astro';
 import { getTool } from '../../data/tools';
 
 const tool = getTool('roofing', 'shingle-calculator');
@@ -48,6 +49,8 @@ const faqs: Faq[] = [
   <Field name="bundlePrice" label="Price per bundle" money value={38} />
   <Field name="rollPrice" label="Underlayment per roll" money value={95} hint="Synthetic, ~10 squares/roll" />
 
+  <RoofPitchDiagram slot="diagram" />
+
   <Fragment slot="content">
     <h2>How the roof shingle calculator works</h2>
     <p>
@@ -84,31 +87,52 @@ const faqs: Faq[] = [
 <script>
   import { initCalculator } from '../../scripts/calculator';
 
+  const diagA = document.querySelector<SVGTextElement>('[data-diag-a]');
+  const diagP = document.querySelector<SVGTextElement>('[data-diag-p]');
+  const diagSummary = document.querySelector<HTMLElement>('[data-diag-summary]');
+
   initCalculator((c) => {
     const L = c.num('length');
     const W = c.num('width');
     const oh = c.num('overhang') / 12;
     const pitch = c.num('pitch');
     const waste = c.num('waste') / 100;
-    if (!(L > 0 && W > 0 && oh >= 0)) return null;
+    if (!(L > 0 && W > 0 && oh >= 0)) {
+      if (diagSummary) diagSummary.textContent = 'Enter valid house dimensions';
+      return null;
+    }
 
     const footprint = (L + 2 * oh) * (W + 2 * oh);
     const factor = Math.sqrt(1 + (pitch / 12) ** 2);
     const roofArea = footprint * factor;
+
+    if (diagA) diagA.textContent = `${c.qty(roofArea, 'sqft', 0)} sloped`;
+    if (diagP) diagP.textContent = `${pitch}/12`;
+    if (diagSummary) diagSummary.textContent = `${c.qty(L, 'ft', 0)} × ${c.qty(W, 'ft', 0)} · ${pitch}/12 pitch (×${factor.toFixed(3)})`;
+
     const squares = (roofArea / 100) * (1 + waste);
     const bundles = Math.ceil(squares * 3);
     const rolls = Math.ceil(squares / 10);
     const shingleCost = bundles * (c.num('bundlePrice') || 0);
     const rollCost = rolls * (c.num('rollPrice') || 0);
 
-    return [
-      { label: 'Shingle bundles', value: c.int(bundles), primary: true },
-      { label: 'Roofing squares', value: c.fmt(squares, 1), primary: true, note: 'incl. waste' },
-      { label: 'Roof area', value: c.qty(roofArea, 'sqft', 0), note: `pitch × ${factor.toFixed(3)}` },
-      { label: 'Underlayment rolls', value: c.int(rolls) },
-      { label: 'Shingles', value: c.money(shingleCost) },
-      { label: 'Underlayment', value: c.money(rollCost) },
-      { label: 'Estimated material cost', value: c.money(shingleCost + rollCost), total: true },
-    ];
+    return {
+      rows: [
+        { label: 'Shingle bundles', value: c.int(bundles), primary: true },
+        { label: 'Roofing squares', value: c.fmt(squares, 1), primary: true, note: 'incl. waste' },
+        { label: 'Roof area', value: c.qty(roofArea, 'sqft', 0), note: `pitch × ${factor.toFixed(3)}` },
+        { label: 'Underlayment rolls', value: c.int(rolls) },
+        { label: 'Shingles', value: c.money(shingleCost) },
+        { label: 'Underlayment', value: c.money(rollCost) },
+        { label: 'Estimated material cost', value: c.money(shingleCost + rollCost), total: true },
+      ],
+      breakdown: {
+        heading: 'Material cost breakdown',
+        segments: [
+          { label: 'Shingles', amount: shingleCost, tone: 'blueprint' },
+          { label: 'Underlayment rolls', amount: rollCost, tone: 'rust' },
+        ],
+      },
+    };
   });
 </script>
