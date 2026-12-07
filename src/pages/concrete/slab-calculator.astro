@@ -24,6 +24,14 @@ const faqs: Faq[] = [
     q: 'How much extra concrete should I order?',
     a: 'Add 5–10% to account for uneven sub-grade, form deflection and spillage. Running short mid-pour creates a cold joint, so it is better to have a little left over.',
   },
+  {
+    q: 'How much gravel do I need under a concrete slab?',
+    a: 'Standard residential slabs require a 4-inch compacted base of 3/4-inch crushed stone (#57 or road base). Use the quick formula: Area in sq ft × 0.333 ÷ 27 = cubic yards of gravel, or size your exact stone tonnage in our Gravel Calculator (/yard/gravel-calculator/).',
+  },
+  {
+    q: 'How much does a 4-inch concrete slab weigh?',
+    a: 'Standard normal-weight concrete weighs ~150 lbs per cubic foot (~4,050 lbs per cubic yard), so a 4-inch concrete slab weighs roughly 50 lbs per square foot (e.g., 5,000 lbs for a 10×10 patio). See our concrete weight guide (/guides/how-much-does-a-yard-of-concrete-weigh/) for truck and trailer limits.',
+  },
 ];
 ---
 <CalculatorLayout tool={tool} faqs={faqs}>
@@ -79,8 +87,9 @@ const faqs: Faq[] = [
       </tbody>
     </table>
     <p>
-      Remember to budget for gravel base, rebar or wire mesh, forms and finishing tools. For driveways and structural slabs, a licensed
-      concrete contractor can advise on reinforcement, control joints and local code requirements. Looking for ready-mix truck pricing or
+      Remember to budget for a 4-inch compacted <a href="/yard/gravel-calculator/">gravel base</a>, rebar or wire mesh, forms and finishing tools.
+      Check <a href="/guides/how-much-does-a-yard-of-concrete-weigh/">how much a yard of concrete weighs</a> before hauling premix bags, or
+      for driveways and structural slabs ask a licensed concrete contractor about reinforcement and control joints. Looking for ready-mix truck pricing or
       popular slab presets? Check our <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard Calculator</a>, estimate wall
       blocks with the <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a>, or jump to size guides for
       <a href="/concrete/10x10-concrete-slab-cost/">10×10</a>, <a href="/concrete/20x20-concrete-slab-cost/">20×20</a>, and

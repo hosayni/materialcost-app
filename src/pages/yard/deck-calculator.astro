@@ -49,6 +49,10 @@ const faqs: Faq[] = [
     q: 'Is composite decking worth the extra cost over pressure-treated wood?',
     a: 'Composite costs roughly 70% more upfront than pressure-treated pine, but eliminates staining every 2 to 3 years ($300–$600 per cycle) and lasts 25 to 35+ years without splintering or rot.',
   },
+  {
+    q: 'How do I use this as a composite deck calculator?',
+    a: 'Select "Composite" under Decking material and keep board width at 5.5 in. Most composite boards require 12" to 16" on-center joist spacing (12" OC for diagonal layouts), use hidden fastener clips (~175 clips per 100 sq ft) instead of face screws, and average $30–$60/sq ft installed in 2026 vs. $20–$35/sq ft for pressure-treated wood.',
+  },
 ];
 ---
 <CalculatorLayout tool={tool} faqs={faqs}>
@@ -62,7 +66,7 @@ const faqs: Faq[] = [
   <FloorDeckDiagram slot="diagram" />
 
   <Fragment slot="content">
-    <h2>How the deck board &amp; cost calculator works</h2>
+    <h2>How the wood &amp; composite deck calculator works</h2>
     <p>
       Accurate deck board counts depend on actual milled board width (5.5 inches for a nominal 5/4×6 board), a 1/8-inch drainage gap, and
       10% cutting waste—whether you are re-decking an existing frame or pricing a new build. Total project budgets also account for joists

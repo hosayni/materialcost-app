@@ -29,6 +29,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
       'Excavate 6 to 8 inches of topsoil, compact 4 inches of crushed #57 or road-base gravel, and set 2×4 forms (for a 4-inch pour) or 2×6 forms (for a 6-inch pad) with a 1/8-inch per foot slope away from the house.',
     extraFaqs: [
       {
+        q: 'How much does a 10×10 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 10×10 concrete slab (100 sq ft) requires 1.36 cubic yards of concrete (incl. 10% waste) and typically costs $600 to $1,200+ installed ($6–$12/sq ft, plus short-load fees on small ready-mix drops). Upgrade to 6 inches thick if placing a heavy hot tub or equipment.',
+      },
+      {
         q: 'How many 80 lb bags of concrete for a 10×10 slab?',
         a: 'A 10×10 slab at 4 inches thick needs about 56 bags of 80 lb concrete exact, or 62 bags with 10% waste. At 6 inches thick, plan for 84 exact bags or 92 bags with waste.',
       },
@@ -52,6 +56,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
     sitePrepNote:
       'Cut one control joint across the center in both directions (creating four 6×6 ft panels) within 6 to 12 hours of finishing so natural shrinkage cracks follow the scored lines cleanly.',
     extraFaqs: [
+      {
+        q: 'How much does a 12×12 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 12×12 concrete slab (144 sq ft) requires 1.96 cubic yards (incl. 10% waste) and typically costs $860 to $1,730 installed ($6–$12/sq ft, with short-load delivery minimums). Step up to 6 inches thick if supporting heavy shop tools or vehicles.',
+      },
       {
         q: 'How many yards of concrete for a 12×12 slab?',
         a: 'A 12×12 slab (144 sq ft) requires 1.78 cubic yards exact at 4 inches (1.96 yards with 10% waste) and 2.67 cubic yards exact at 6 inches (2.93 yards with 10% waste).',
@@ -77,6 +85,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
       'Divide a 20×20 slab into 10×10 ft control-joint quadrants using a groover or early-entry concrete saw, and include a 6-mil vapor barrier beneath enclosed garage floors to stop slab sweating.',
     extraFaqs: [
       {
+        q: 'How much does a 20×20 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 20×20 concrete slab (400 sq ft) requires 5.43 cubic yards (incl. 10% waste) and typically costs $2,400 to $4,800 installed ($6–$12/sq ft). Upgrade to 6 inches thick (8.15 cubic yards) with #4 rebar for two-car garages, trucks, or workshops.',
+      },
+      {
         q: 'How many cubic yards is a 20×20 concrete slab?',
         a: 'A 20×20 slab (400 sq ft) needs 5.43 cubic yards at 4 inches thick or 8.15 cubic yards at 6 inches thick when a standard 10% waste allowance is included.',
       },
@@ -100,6 +112,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
     sitePrepNote:
       'Laser-grade 4 to 6 inches of compacted aggregate base across the 30-foot span and plan 10×10 ft saw-cut control joints to handle seasonal thermal expansion.',
     extraFaqs: [
+      {
+        q: 'How much does a 30×30 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 30×30 concrete slab (900 sq ft) requires 12.22 cubic yards (incl. 10% waste) and typically costs $5,400 to $10,800 installed ($6–$12/sq ft). Upgrade to 6 inches thick (18.33 cubic yards) for detached garages, lifts, or heavy shop equipment.',
+      },
       {
         q: 'How much does a 30×30 concrete slab cost in 2026?',
         a: 'Expect $5,600 to $10,800 ($7,600 average) for a 4-inch 30×30 slab and $6,900 to $12,900 ($9,300 average) for a 6-inch shop slab with gravel prep, ready-mix, and professional finishing.',
@@ -125,6 +141,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
       'Compact sub-base in lifts using a plate compactor or roller, lay 10-mil vapor barrier with taped seams for conditioned pole barns, and saw-cut 10×10 ft relief grids within 12 hours.',
     extraFaqs: [
       {
+        q: 'How much does a 30×40 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 30×40 concrete slab (1,200 sq ft) requires 16.30 cubic yards (incl. 10% waste) and typically costs $7,200 to $14,400 installed ($6–$12/sq ft). Upgrade to 6 inches thick (24.44 cubic yards) with 4,000 PSI concrete for pole barns, RVs, or commercial workshops.',
+      },
+      {
         q: 'How many yards of concrete for a 30×40 pole barn slab?',
         a: 'A 30×40 slab (1,200 sq ft) takes 16.30 cubic yards at 4 inches thick and 24.44 cubic yards at 6 inches thick including a 10% waste buffer.',
       },
@@ -148,6 +168,10 @@ export const CONCRETE_SIZES: ConcreteSize[] = [
     sitePrepNote:
       'Because 40×60 slabs span 2,400 sq ft, proper soil compaction testing, laser-screeded elevation, and immediate wet-curing or curing compound prevent slab curling along perimeter edges.',
     extraFaqs: [
+      {
+        q: 'How much does a 40×60 concrete slab cost (4 inches thick)?',
+        a: 'A 4-inch 40×60 concrete slab (2,400 sq ft) requires 32.59 cubic yards (incl. 10% waste) and typically costs $14,400 to $28,800 installed ($6–$12/sq ft). Upgrade to 6 inches thick (48.89 cubic yards) with perimeter grade beams for barndominiums, heavy machinery, or metal shops.',
+      },
       {
         q: 'How much does a 40×60 concrete slab cost in 2026?',
         a: 'A 40×60 barndominium or shop slab typically runs $16,500 to $31,000+ ($22,800 average at 6 inches) including excavation, gravel base, #4 rebar, ready-mix trucks, pump, and power-trowel labor.',
