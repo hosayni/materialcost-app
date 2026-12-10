@@ -5,142 +5,178 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('standing-seam-vs-corrugated-metal-roof');
 
+const geoAnswer =
+  'In 2026, standing seam metal roofs cost $10 to $16 per square foot installed ($20,000–$32,000 for a 2,000 sq ft roof) and last 40 to 60+ years with concealed fasteners. Corrugated (exposed-fastener) metal panels cost $6 to $10 per square foot ($12,000–$20,000 installed) but require screw and neoprene washer replacement every 10 to 15 years.';
+
+const updates2026 =
+  '2026 steel coil pricing has stabilized after 2024–2025 mill fluctuations, but PVDF (Kynar 500) paint finishes and 24-gauge standing seam labor remain 35% to 55% higher than 26- or 29-gauge exposed-fastener panels.';
+
 const toc: TocItem[] = [
-  { id: 'fasteners-difference', label: 'Concealed Clips vs. Exposed Screws' },
-  { id: 'cost-specs-table', label: '2026 Cost & Spec Comparison Table' },
-  { id: 'gauge-coatings', label: 'Steel Gauge, Kynar Finish & Oil-Canning' },
-  { id: 'worked-2000-example', label: 'Worked 2,000 Sq Ft Roof Comparison' },
+  { id: 'fastener-difference', label: 'Concealed vs. Exposed Fasteners Explained' },
+  { id: 'cost-comparison-table', label: '2026 Cost, Gauge & Lifespan Comparison' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Roof Cost Examples' },
+  { id: 'climate-maintenance', label: 'Snow, Wind & 30-Year Maintenance Costs' },
+  { id: 'common-mistakes', label: 'Common Mistakes Homeowners Make' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
   {
-    q: 'Why does a standing seam roof cost nearly twice as much as corrugated metal?',
-    a: 'Standing seam uses thicker 24-gauge steel, PVDF (Kynar 500) paint, sliding concealed clips, custom-hemmed flashing details, and skilled mechanical seaming labor—pushing 2026 installed costs to $11–$17/sq ft versus $5.50–$9.50/sq ft for 29-gauge exposed-fastener ag panels.',
+    q: 'Why is standing seam metal roofing so much more expensive than corrugated?',
+    a: 'Standing seam uses thicker 24-gauge steel (or 0.032" aluminum), higher-grade PVDF (Kynar 500) coatings, concealed expansion clips, and custom on-site roll-forming with hemmed trim—requiring skilled metal-roof crews rather than general framing labor.',
   },
   {
-    q: 'How often do corrugated metal roof screws need replacing?',
-    a: 'Neoprene EPDM washers under exposed hex-head screws bake under UV light and thermal cycling, typically requiring inspection and re-screwing with oversize #12 washers every 8 to 12 years to prevent pinhole leaks.',
+    q: 'How often do exposed fasteners on a corrugated roof need replacing?',
+    a: 'Thermal expansion and UV exposure degrade EPDM rubber screw washers over 10 to 15 years. Plan on inspecting fasteners around year 10 and budgeting $1,500 to $3,000 to re-screw an average 2,000 sq ft home roof with oversized washers.',
   },
   {
-    q: 'Is 24-gauge or 26-gauge metal better for a home roof?',
-    a: 'Choose 24-gauge steel for residential standing seam roofs—especially in heavy snow, hail, or coastal wind regions. 26-gauge works well on smaller outbuildings or narrow panels, whereas thin 29-gauge agricultural panels dent more easily.',
+    q: 'Which metal gauge is best for a residential home?',
+    a: 'For primary residences, choose 24-gauge steel for standing seam (never thinner than 26-gauge) and at least 26-gauge for exposed-fastener panels. Thin 29-gauge agricultural panels dent easily from hail and oil-can on wide residential planes.',
   },
   {
-    q: 'What does oil-canning mean on a metal roof?',
-    a: 'Oil-canning is minor visible waviness in the flat pan of a standing seam panel caused by thermal expansion, slight deck unevenness, or roll-forming tension. Ordering striated panels or heavier 24-gauge steel minimizes it.',
+    q: 'Can standing seam or corrugated panels go over existing asphalt shingles?',
+    a: 'In many U.S. jurisdictions, yes—if there is only one layer of flat shingles, the roof deck is dry and solid, and a high-temperature synthetic underlayment or 1×4 furring strip system is installed. Always check local building code and manufacturer warranty terms.',
   },
   {
-    q: 'Can either metal roof go over existing asphalt shingles?',
-    a: 'Both profiles can sometimes install over one flat shingle layer using 1×4 furring strips where local building rules allow, though tearing off old shingles lets crews inspect decking, install high-temp ice-and-water shield, and prevent trapping heat or moisture.',
+    q: 'Which system is better for solar panels or heavy snow?',
+    a: 'Standing seam wins decisively for both. Solar racks clamp directly to raised standing seams with zero roof penetrations, and concealed clips let panels expand cleanly under heavy snow loads without elongating screw holes.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Not all metal roofs share the same fasteners, steel thickness, or 40-year maintenance profile. Homeowners comparing an architectural
-      standing seam roof against a classic corrugated or 5V crimp ag-panel quote often see prices spread by <strong>$12,000 or more on the
-      exact same house</strong>—mostly because they are two completely different roof assemblies.
+      Both standing seam and corrugated metal roofs start from painted steel coils, yet their installed price tags differ by <strong>$8,000 to
+      $14,000</strong> on a typical U.S. home. Almost all of that gap comes down to one engineering decision: whether the screws holding the roof
+      down are hidden beneath locked seams or driven straight through the face of the metal into the wood deck.
     </p>
     <p>
-      Understanding how each panel handles thermal expansion, screw penetrations, gauge thickness, and paint chalking makes it easy to pick
-      the right system for a primary residence versus a barn, detached garage, or backyard workshop.
+      This 2026 trade guide compares upfront material and labor pricing, steel gauge specs, 30-year maintenance costs, and two worked house
+      examples so you can pick the right system for your climate and holding period. To price your exact roof area and pitch right now, open our{' '}
+      <a href="/roofing/metal-roof-cost-estimator/">Metal Roof Cost Estimator</a> or compare against asphalt in our{' '}
+      <a href="/roofing/metal-vs-shingles-cost/">Steel Roof vs. Shingles Cost Calculator</a>.
     </p>
   </Fragment>
 
-  <h2 id="fasteners-difference">Concealed Clips vs. Exposed Screws</h2>
+  <h2 id="fastener-difference">Concealed vs. Exposed Fasteners Explained</h2>
   <p>
-    The core engineering difference between standing seam and corrugated metal comes down to <strong>where the fasteners go</strong>:
+    Every metal panel expands and contracts daily as roof surface temperatures swing from 40°F at dawn to 150°F in direct afternoon sun.
+    How the roof handles that thermal movement separates the two systems:
   </p>
   <ul>
-    <li>
-      <strong>Standing seam (concealed fastener):</strong> Interlocking vertical ribs stand 1 to 1.75 inches tall above the roof plane.
-      Sliding steel clips fasten inside the seam onto the deck, and the adjacent panel snaps or mechanically locks over them—leaving
-      <strong>zero exposed screw holes</strong> on the roof field and allowing panels to expand and contract freely.
-    </li>
-    <li>
-      <strong>Corrugated / R-panel / Pro-Rib (exposed fastener):</strong> Panels overlap along ribs and screw straight through the metal
-      face into wood purlins or plywood sheathing using gasketed hex-head screws. That leaves <strong>2,000 to 3,500 neoprene washer seals</strong>
-      baked by sun and snow every single day.
-    </li>
+    <li><strong>Standing seam (concealed fastener):</strong> Vertical seams rise 1.5 to 2 inches above the flat pan. Clips anchor to the deck inside the seam, and the adjacent panel snaps or mechanically seamed over them. Zero screws touch rain or UV light, and panels float slightly as they expand.</li>
+    <li><strong>Corrugated / PBR / 5V Crimp (exposed fastener):</strong> Hundreds of hex-head screws with EPDM rubber washers drive straight through the metal ribs into plywood or purlins—roughly 60 to 80 screws per 100 sq ft roofing square. Over a decade of expansion cycles, screws can back out slightly and washers harden.</li>
   </ul>
 
-  <h2 id="cost-specs-table">2026 Cost &amp; Spec Comparison Table</h2>
+  <h2 id="cost-comparison-table">2026 Cost, Gauge &amp; Lifespan Comparison</h2>
   <p>
-    Across U.S. markets in 2026, exposed-fastener corrugated panels win on initial budget while standing seam dominates long-term residential
-    resale and leak resistance.
+    The figures below reflect 2026 U.S. installed residential averages (including tear-off of one shingle layer, high-temp synthetic underlayment,
+    flashing, and ridge trim) across our <a href="/roofing/">Roofing Calculators Hub</a> benchmarks.
   </p>
-  <table>
-    <thead>
-      <tr>
-        <th>Specification</th>
-        <th>Exposed-Fastener Corrugated / Ag Panel</th>
-        <th>Concealed-Clip Standing Seam</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>2026 US Installed Cost</td>
-        <td>$5.50–$9.50 / sq ft</td>
-        <td>$11.00–$17.00 / sq ft</td>
-      </tr>
-      <tr>
-        <td>Typical Steel Gauge</td>
-        <td>29-gauge (0.014″) or 26-gauge (0.019″)</td>
-        <td>24-gauge (0.024″) or 26-gauge</td>
-      </tr>
-      <tr>
-        <td>Paint System</td>
-        <td>SMP (Silicone-Modified Polyester)</td>
-        <td>PVDF (Kynar 500 / Hylar 5000)</td>
-      </tr>
-      <tr>
-        <td>Roof Deck Penetration</td>
-        <td>~80–100 exposed screws per square</td>
-        <td>Zero exposed screws in roof field</td>
-      </tr>
-      <tr>
-        <td>Expected Panel Lifespan</td>
-        <td>30–45 years (with screw upkeep)</td>
-        <td>50–65+ years</td>
-      </tr>
-      <tr>
-        <td>Recurring Maintenance</td>
-        <td>Re-tighten/replace washers every 8–12 yrs</td>
-        <td>Clear valleys/gutters; check pipe boots</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="mb-5 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Specification</th>
+          <th>Standing Seam (Concealed)</th>
+          <th>Corrugated / Rib (Exposed)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Installed cost per sq ft (2026)</td>
+          <td>$10.00 – $16.00</td>
+          <td>$6.00 – $10.00</td>
+        </tr>
+        <tr>
+          <td>Material-only cost per sq ft</td>
+          <td>$4.50 – $7.50</td>
+          <td>$1.85 – $3.50</td>
+        </tr>
+        <tr>
+          <td>Recommended steel gauge</td>
+          <td>24-gauge (0.0239")</td>
+          <td>26-gauge (0.0187")</td>
+        </tr>
+        <tr>
+          <td>Typical paint system</td>
+          <td>PVDF / Kynar 500 (40-yr fade)</td>
+          <td>SMP Silicone Polyester (25–30 yr)</td>
+        </tr>
+        <tr>
+          <td>Expected service life</td>
+          <td>40 – 60+ years</td>
+          <td>25 – 40 years (with re-screwing)</td>
+        </tr>
+        <tr>
+          <td>Fastener maintenance</td>
+          <td>Minimal (inspections only)</td>
+          <td>Replace washers every 10–15 yrs</td>
+        </tr>
+        <tr>
+          <td>Minimum recommended roof pitch</td>
+          <td>2:12 (mechanically seamed)</td>
+          <td>3:12 (with butyl tape at laps)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2 id="gauge-coatings">Steel Gauge, Kynar Finish &amp; Oil-Canning</h2>
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Roof Cost Examples</h2>
   <p>
-    Look closely at three line items before signing a metal roof contract:
+    Contractors price metal roofing by the <strong>roofing square</strong> (100 sq ft of sloped roof area) after multiplying your ground
+    footprint by a pitch factor and adding <strong>10% to 15% waste</strong> for hips, valleys, and gable rakes:
   </p>
-  <ol>
-    <li>
-      <strong>Steel gauge (lower number = thicker metal):</strong> A 29-gauge ag panel bends easily under foot traffic during installation,
-      requiring careful walking only along purlin screw lines. Step up to 26-gauge ribbed panels for sheds/porches or heavy <strong>24-gauge</strong>
-      for standing seam homes.
-    </li>
-    <li>
-      <strong>Kynar 500 (PVDF) vs. SMP paint:</strong> Standard SMP coatings hold up well on utilitarian roofs for 15–20 years before fading
-      or chalking, particularly on dark charcoal or forest green panels facing south. Kynar/PVDF resin finishes keep color integrity for 35+
-      years without chalking.
-    </li>
-    <li>
-      <strong>Synthetic high-temp underlayment:</strong> Never pair a dark metal roof with conventional #15 felt paper—trapped attic heat
-      around 160°F+ melts cheap asphalt tar. Ask for high-temperature self-adhered ice-and-water membrane at eaves/valleys and synthetic felt
-      across the field.
-    </li>
-  </ol>
-
-  <h2 id="worked-2000-example">Worked 2,000 Sq Ft Roof Comparison</h2>
   <p>
-    Compare a straightforward <strong>2,000 sq ft sloped roof</strong> (20 squares net, ordered at <strong>22 squares</strong> including 10%
-    rake/ridge waste and old-shingle tear-off) using 2026 national average rates:
+    <code>Installed Cost = (Footprint sq ft × Pitch Factor × 1.12 Waste) × Installed Rate per sq ft</code>
+  </p>
+  <p>
+    Need to calculate your sloped area safely from the driveway? Follow our step-by-step{' '}
+    <a href="/guides/how-to-measure-a-roof-without-climbing/">Guide to Measuring a Roof Without Climbing It</a>.
+  </p>
+
+  <h3>Worked Example 1: 1,500 Sq Ft Ranch Home (6:12 Pitch, Simple Gable)</h3>
+  <ul>
+    <li><strong>Sloped roof area:</strong> 1,500 sq ft footprint × 1.118 pitch factor = 1,677 sq ft + 10% waste = <strong>1,845 sq ft (18.5 squares)</strong>.</li>
+    <li><strong>Corrugated 26-gauge installed ($7.75/sq ft avg):</strong> 1,845 × $7.75 = <strong>$14,299</strong> upfront + ~$2,000 re-screw at year 12 = <strong>$16,299 over 25 years</strong>.</li>
+    <li><strong>Standing seam 24-gauge installed ($12.50/sq ft avg):</strong> 1,845 × $12.50 = <strong>$23,063</strong> upfront + ~$0 fastener replacement = <strong>$23,063 over 45+ years</strong>.</li>
+  </ul>
+  <p>
+    Explore regional labor spreads on our <a href="/roofing/1500-sq-ft-metal-roof-cost/">1,500 Sq Ft Metal Roof Cost Estimator</a>.
+  </p>
+
+  <h3>Worked Example 2: 2,000 Sq Ft Detached Workshop vs. Forever Home (4:12 Pitch)</h3>
+  <ul>
+    <li><strong>Sloped roof area:</strong> 2,000 sq ft × 1.054 pitch factor × 1.10 waste = <strong>2,319 sq ft (23.2 squares)</strong>.</li>
+    <li><strong>Workshop / pole barn choice (26-gauge corrugated at $7.00/sq ft):</strong> <strong>$16,233</strong> — saves ~$11,600 upfront, and unconditioned barn framing makes periodic screw checks painless.</li>
+    <li><strong>Forever home choice (24-gauge standing seam at $12.00/sq ft):</strong> <strong>$27,828</strong> — eliminates 1,500+ exposed roof penetrations above drywall ceilings and allows clamp-on solar mounts.</li>
+  </ul>
+  <p>
+    Run your own size breakdown on our <a href="/roofing/2000-sq-ft-metal-roof-cost/">2,000 Sq Ft Metal Roof Cost page</a> or compare full
+    replacement bids with our <a href="/roofing/roofing-estimate-calculator/">Roofing Estimate Calculator</a>.
+  </p>
+
+  <h2 id="climate-maintenance">Snow, Wind &amp; 30-Year Maintenance Costs</h2>
+  <p>
+    Your local climate should weigh just as heavily as upfront budget:
   </p>
   <ul>
-    <li><strong>Corrugated / Pro-Rib (26–29 ga):</strong> 22 squares × ~$750/sq installed + tear-off/flashing ≈ <strong>$15,000–$17,500 upfront</strong>. Budget ~$1,200–$1,800 around Year 12 and Year 24 to swap out aging neoprene washer screws across the field.</li>
-    <li><strong>Standing Seam (24 ga Kynar):</strong> 22 squares × ~$1,380/sq installed ≈ <strong>$28,500–$32,000 upfront</strong>. Higher initial price, zero exposed screws to re-gasket over a 50-year life, and stronger hail/wind resistance.</li>
+    <li><strong>Heavy snow &amp; freeze-thaw zones:</strong> Ice dams and sliding snow shear off exposed screw heads and tear open rubber washers. Standing seam paired with clamp-on snow guards is the gold standard in northern states.</li>
+    <li><strong>Coastal &amp; high-wind zones:</strong> Within 1,500 feet of saltwater, standard galvanized steel corrodes rapidly—upgrade to 0.032" aluminum standing seam with stainless steel clips and PVDF finish.</li>
+    <li><strong>Warm, dry regions &amp; outbuildings:</strong> Exposed-fastener 26-gauge panels with SMP paint offer excellent value on detached garages, carports, and cabins where 12-year washer maintenance is straightforward.</li>
+  </ul>
+
+  <h2 id="common-mistakes">Common Mistakes Homeowners Make</h2>
+  <ul>
+    <li><strong>Buying 29-gauge ag panels for a primary residence:</strong> Saving $1.00/sq ft on thin agricultural steel often leads to hail dimpling, oil-canning ripples, and 15-year paint chalking.</li>
+    <li><strong>Skipping high-temp ice &amp; water shield:</strong> Standard felt underlayment bakes brittle underneath dark metal panels; always specify high-temperature synthetic underlayment rated to 240°F+.</li>
+    <li><strong>Using non-matching trim metals:</strong> Never mix copper flashing or pressure-treated ACQ lumber directly against galvanized steel—galvanic corrosion eats through panels within years.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>Metal Construction Association (MCA) — Residential Metal Roofing Installation Manual &amp; Coating Guidelines.</li>
+    <li>National Roofing Contractors Association (NRCA) — Metal Panel &amp; SPF Roof Systems Manual.</li>
+    <li>UL 2218 Impact Resistance &amp; ASTM E1592 Structural Wind Uplift Standards.</li>
   </ul>
 </GuideLayout>

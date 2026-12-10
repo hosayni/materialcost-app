@@ -5,50 +5,65 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('laminate-vs-lvp-vs-tile-flooring-cost');
 
+const geoAnswer =
+  'In 2026, floating laminate costs $4.50 to $9.00 per sq ft installed, waterproof rigid-core LVP averages $5.00 to $11.00 per sq ft installed, and ceramic or porcelain tile runs $9.00 to $20.00 per sq ft installed. On a 300 sq ft room with 10% waste, expect roughly $1,850 for laminate, $2,300 for LVP, or $3,900+ for tile.';
+
+const updates2026 =
+  '2026 retail plank prices stayed flat, while skilled tile setter labor climbed 6% to $7–$14/sq ft in major U.S. metros—making waterproof 20-mil wear-layer LVP the fastest-growing alternative to tile in kitchens and basements.';
+
 const toc: TocItem[] = [
   { id: 'installed-cost-table', label: '2026 Installed Cost Per Sq Ft Comparison' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Room Budget Examples' },
   { id: 'hidden-prep-costs', label: 'Hidden Costs: Underlayment, Subfloor & Removal' },
   { id: 'room-by-room', label: 'Best Choice by Room (Kitchen, Bath, Living Area)' },
-  { id: 'sample-room-budget', label: 'Sample 300 Sq Ft Room Budget' },
+  { id: 'common-mistakes', label: 'Common Flooring Budgeting Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
   {
     q: 'Is LVP or laminate cheaper to install in 2026?',
-    a: 'Material and labor are very close: standard laminate runs $4.50 to $9.00 per sq ft installed, while rigid-core LVP averages $5.00 to $11.00 per sq ft installed. Both click together as floating floors over clean subfloors.',
+    a: 'Material and labor are very close: standard 8–12 mm laminate runs $4.50 to $9.00 per sq ft installed, while rigid-core LVP averages $5.00 to $11.00 per sq ft installed. Both click together as floating floors over clean, flat subfloors.',
   },
   {
     q: 'Why does tile installation cost so much more than vinyl plank?',
-    a: 'Tile requires cement backer board or uncoupling membrane on wood subfloors, thinset mortar, spacers, grout, and slower wet-saw cutting—pushing labor alone to $6–$12+ per sq ft compared to $2–$4.50 for floating planks.',
+    a: 'Tile requires cement backer board or uncoupling membrane on wood subfloors, thinset mortar, leveling clips, grout, and slower wet-saw cutting—pushing labor alone to $6–$14 per sq ft compared to $2–$4.50 for floating planks.',
   },
   {
     q: 'Can laminate go in a bathroom or basement?',
-    a: 'Traditional wood-core laminate swells if standing water sits at seams. For bathrooms, laundry rooms, or damp basements, choose 100% waterproof rigid-core LVP or porcelain tile.',
+    a: 'Traditional HDF wood-core laminate swells if standing water sits at seams. For full bathrooms, laundry rooms, or damp concrete basements, choose 100% waterproof rigid-core SPC/WPC LVP or porcelain tile.',
   },
   {
     q: 'How much does old carpet or tile removal add?',
-    a: 'Removing and disposing of old carpet typically adds $1.00 to $1.75 per sq ft, while jackhammering and hauling away old ceramic tile runs $2.50 to $5.00 per sq ft.',
+    a: 'Removing and disposing of old carpet typically adds $1.00 to $1.75 per sq ft, while chipping up and hauling away old ceramic tile runs $2.50 to $5.00 per sq ft.',
+  },
+  {
+    q: 'What LVP wear layer thickness should I buy for pets and kids?',
+    a: 'Look for a 12-mil to 20-mil wear layer and at least 5 mm total plank thickness with pre-attached IXPE acoustic pad. Avoid ultra-thin 4-mil or 6-mil bargain vinyl planks in high-traffic living areas.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Shelf tags at flooring stores only show half the bill. A $2.79/sq ft laminate plank and a $2.79/sq ft porcelain tile end up miles
-      apart on your final invoice once underlayment, thinset mortar, transitions, and installation labor are tallied.
+      Shelf tags at flooring stores only show half the invoice. A $2.99/sq ft laminate plank and a $2.99/sq ft porcelain tile end up thousands of
+      dollars apart once cement backer board, thinset mortar, underlayment, transitions, and skilled installation labor are tallied.
     </p>
     <p>
-      In 2026, floating <strong>laminate and LVP</strong> remain the fastest, most budget-friendly DIY or pro upgrades at <strong>$4.50 to
-      $11.00 per sq ft installed</strong>, while <strong>ceramic and porcelain tile</strong> averages <strong>$9.00 to $20.00 per sq ft
-      installed</strong> for permanent wet-area durability.
+      This 2026 flooring specification guide compares laminate, luxury vinyl plank (LVP), and ceramic/porcelain tile across installed cost,
+      subfloor prep, and two complete room budgets. Plug your exact room measurements into our{' '}
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a>,{' '}
+      <a href="/flooring/laminate-flooring-cost-calculator/">Laminate Flooring Cost Calculator</a>, or{' '}
+      <a href="/flooring/tile-sq-ft-calculator/">Tile Sq Ft Calculator</a>.
     </p>
   </Fragment>
 
   <h2 id="installed-cost-table">2026 Installed Cost Per Sq Ft Comparison</h2>
   <p>
-    National 2026 ranges below cover standard residential rooms on a flat, structurally sound subfloor:
+    National 2026 ranges below cover standard residential rooms on a flat, structurally sound subfloor across our{' '}
+    <a href="/flooring/">Flooring Calculators Hub</a>:
   </p>
-  <div class="overflow-x-auto">
+  <div class="mb-5 overflow-x-auto">
     <table>
       <thead>
         <tr>
@@ -68,26 +83,58 @@ const faqs: Faq[] = [
     </table>
   </div>
 
-  <h2 id="hidden-prep-costs">Hidden Costs: Underlayment, Subfloor &amp; Removal</h2>
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Room Budget Examples</h2>
+  <p>
+    Always apply your layout waste factor before multiplying by installed cost, and include subfloor prep and trim line items:
+  </p>
+  <p>
+    <code>Total Flooring Budget = (Net Sq Ft × Waste Factor × [Material + Labor Rate]) + Prep + Transitions</code>
+  </p>
+
+  <h3>Worked Example 1: 300 Sq Ft Kitchen &amp; Dining Area (10% Waste = 330 Sq Ft Ordered)</h3>
   <ul>
-    <li><strong>Foam / vapor underlayment ($0.35–$0.75/sq ft):</strong> Required under most laminate (and over concrete slabs for LVP if not pre-attached).</li>
-    <li><strong>Subfloor leveling ($1.00–$2.50/sq ft):</strong> Self-leveling compound or plywood skins if floor dips exceed 3/16" over 10 feet.</li>
-    <li><strong>Baseboards &amp; transitions ($1.50–$3.50/linear ft):</strong> Quarter-round shoe molding and doorway T-moldings add $120–$300 per room.</li>
-    <li><strong>Old floor demo:</strong> Carpet tear-out runs ~$1.25/sq ft; glued hardwood or tile tear-out runs $2.50–$5.00/sq ft.</li>
+    <li><strong>Mid-grade 20-mil LVP ($7.00/sq ft avg):</strong> 330 × $7.00 = $2,310 + $200 quarter-round &amp; T-molding = <strong>$2,510</strong> (installed in 1 day).</li>
+    <li><strong>12×24 Porcelain Tile ($13.50/sq ft avg):</strong> 330 × $13.50 = $4,455 + $350 uncoupling membrane &amp; grout = <strong>$4,805</strong> (installed in 3–4 days).</li>
+    <li><strong>Takeaway:</strong> LVP saves roughly <strong>$2,300</strong> and keeps the kitchen usable during installation; tile adds permanence and resale appeal in custom homes.</li>
   </ul>
 
-  <h2 id="room-by-room">Best Choice by Room</h2>
+  <h3>Worked Example 2: 800 Sq Ft Living Room, Hallway &amp; Bedrooms (10% Waste = 880 Sq Ft)</h3>
+  <ul>
+    <li><strong>12 mm AC4 Laminate ($6.25/sq ft avg):</strong> 880 × $6.25 = $5,500 + $440 vapor underlayment + $450 baseboards = <strong>$6,390</strong>.</li>
+    <li><strong>Mid-grade Carpet + 8 lb Pad ($5.00/sq ft avg):</strong> 880 × $5.00 = <strong>$4,400</strong> (test room-width roll math in our{' '}
+    <a href="/flooring/carpet-cost-calculator/">Carpet Cost Calculator</a>).</li>
+  </ul>
   <p>
-    Use <strong>LVP</strong> in kitchens, basements, mudrooms, and rentals where spills and pets happen daily. Use <strong>12 mm AC4
-    laminate</strong> in dry living rooms and bedrooms for realistic wood texture and better scratch resistance under heavy furniture.
-    Reserve <strong>porcelain tile</strong> for full bathrooms, walk-in showers, and high-traffic foyers.
+    Not sure whether you need 10% or 15% extra boxes? Read our{' '}
+    <a href="/guides/how-much-extra-flooring-and-tile-for-waste/">Flooring &amp; Tile Waste Factor Guide</a> before placing your carton order.
   </p>
 
-  <h2 id="sample-room-budget">Sample 300 Sq Ft Room Budget</h2>
+  <h2 id="hidden-prep-costs">Hidden Costs: Underlayment, Subfloor &amp; Removal</h2>
+  <ul>
+    <li><strong>Foam / 6-mil vapor underlayment ($0.35–$0.75/sq ft):</strong> Required under most laminate and mandatory over concrete slabs for LVP to prevent moisture cupping.</li>
+    <li><strong>Subfloor leveling ($1.00–$2.50/sq ft):</strong> Self-leveling compound or 1/4" plywood skins whenever dips exceed 3/16" over 10 feet—skipping this snaps LVP click joints.</li>
+    <li><strong>Baseboards &amp; transitions ($1.50–$3.50/linear ft):</strong> Quarter-round shoe molding and doorway T-moldings add $120–$350 per room.</li>
+    <li><strong>Old floor demo:</strong> Carpet tear-out runs ~$1.25/sq ft; glued hardwood or ceramic tile demo runs $2.50–$5.00/sq ft.</li>
+  </ul>
+
+  <h2 id="room-by-room">Best Choice by Room (Kitchen, Bath, Living Area)</h2>
   <p>
-    With a <a href="/guides/how-much-extra-flooring-and-tile-for-waste/">10% waste allowance</a> (330 sq ft ordered), a 300 sq ft room
-    installed by a pro averages roughly <strong>$1,850</strong> in laminate, <strong>$2,300</strong> in mid-grade LVP, or
-    <strong>$3,900</strong> in porcelain tile. Run your exact dimensions in our <a href="/flooring/tile-sq-ft-calculator/">tile sq ft
-    calculator</a> or <a href="/flooring/carpet-cost-calculator/">carpet cost calculator</a>.
+    Use <strong>rigid-core LVP</strong> in kitchens, basements, mudrooms, and rentals where spills and pet claws happen daily. Use{' '}
+    <strong>12 mm AC4 laminate</strong> in dry living rooms and bedrooms for crisp wood embossing and superior dent resistance under heavy
+    sofas. Reserve <strong>porcelain tile</strong> for full bathrooms, walk-in showers, and sunlit foyers.
   </p>
+
+  <h2 id="common-mistakes">Common Flooring Budgeting Mistakes</h2>
+  <ul>
+    <li><strong>Installing floating planks over uneven subfloors:</strong> Clicking LVP over a wavy floor causes joints to separate and creak within months.</li>
+    <li><strong>Pinning floating floors under kitchen cabinets:</strong> Never set heavy islands or base cabinets on top of floating LVP or laminate—install cabinets first so the floor can expand freely.</li>
+    <li><strong>Forgetting transition strips &amp; stair nosings:</strong> Matching flush stair noses cost $45–$85 per step and can add $600+ to a two-story project.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>National Wood Flooring Association (NWFA) &amp; NALFA — Laminate Installation &amp; Subfloor Flatness Standards.</li>
+    <li>Tile Council of North America (TCNA) — Handbook for Ceramic, Glass, and Stone Tile Installation.</li>
+    <li>ASTM F1700 / F3261 — Standard Specification for Rigid-Core Luxury Vinyl Flooring.</li>
+  </ul>
 </GuideLayout>

@@ -5,11 +5,20 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('how-much-does-a-yard-of-topsoil-or-mulch-cover');
 
+const geoAnswer =
+  'One cubic yard of topsoil or mulch (27 cubic feet) covers 324 sq ft at 1 inch deep, 162 sq ft at 2 inches deep, 108 sq ft at 3 inches deep, and 81 sq ft at 4 inches deep. Because 1 cubic yard equals 13.5 standard 2 cu ft bags, bulk delivery almost always beats bagged pricing starting at 2 to 3 cubic yards.';
+
+const updates2026 =
+  'In 2026, bulk shredded hardwood mulch averages $34–$58 per cubic yard and screened topsoil runs $32–$62 per yard before $75–$120 dump delivery. Retail 2 cu ft mulch bags average $3.75–$4.95 ($51–$67 per cubic yard equivalent).';
+
 const toc: TocItem[] = [
   { id: 'coverage-table', label: '1 Cubic Yard Coverage Chart (1" to 6" Deep)' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Lawn / Bed Examples' },
   { id: 'weight-differences', label: 'Weight: Topsoil vs. Mulch vs. Compost' },
   { id: 'bulk-vs-bags', label: 'Bulk Yard vs. 2 Cu Ft Bags Break-Even' },
   { id: 'pickup-limits', label: 'Can a Pickup Truck Haul 1 Cubic Yard?' },
+  { id: 'common-mistakes', label: 'Common Landscaping Volume Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
@@ -23,33 +32,39 @@ const faqs: Faq[] = [
   },
   {
     q: 'How deep should topsoil be for new grass seed?',
-    a: 'Spread 4 to 6 inches of screened topsoil when establishing a brand-new lawn over poor subsoil. For topdressing an existing bumpy lawn, 0.5 to 1 inch is enough so you do not smother the turf.',
+    a: 'Spread 4 to 6 inches of screened topsoil when establishing a brand-new lawn over poor clay or sandy subsoil. For topdressing an existing bumpy lawn, 0.5 to 1 inch is enough so you do not smother the turf.',
   },
   {
     q: 'Can a half-ton pickup truck carry 1 cubic yard of topsoil?',
     a: 'Usually no in a single trip. One cubic yard of damp screened topsoil weighs 2,000 to 2,600 lb—exceeding the 1,500–1,800 lb payload rating of most F-150 or Silverado 1500 trucks. Mulch is much lighter at 500–800 lb per yard.',
   },
+  {
+    q: 'Should I add extra topsoil or compost for settling?',
+    a: 'Yes. Loose screened topsoil and fluffy garden compost settle 15% to 25% after heavy rain or watering. Order 15% extra when filling raised garden beds or leveling lawn low spots.',
+  },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Whether you are topdressing a lawn, filling raised vegetable beds, or refreshing flower borders before summer, landscaping
-      materials all share one core unit: the <strong>cubic yard</strong> (27 cubic feet). Because depth changes square-foot coverage
-      dramatically, guessing by eye almost always leaves you two wheelbarrows short.
+      Whether you are topdressing a tired lawn, filling raised cedar vegetable beds, or refreshing flower borders before summer, bulk
+      landscaping materials all share one core unit: the <strong>cubic yard</strong> (27 cubic feet). Because changing spread depth from 2 inches
+      to 3 inches cuts your square-foot coverage by a third, guessing by eye almost always leaves you four wheelbarrows short.
     </p>
     <p>
-      In 2026, bulk shredded hardwood mulch averages <strong>$32 to $55 per cubic yard</strong> and screened topsoil runs <strong>$30 to
-      $60 per cubic yard</strong> before delivery. Once you need more than <strong>2 cubic yards</strong>, bulk delivery almost always
-      beats loading bags at a garden center.
+      This 2026 field reference gives you exact square-foot coverage tables from 1" to 6" deep, two real yard examples, bulk-vs-bag break-even
+      math, and pickup payload limits. Run your exact bed dimensions in our{' '}
+      <a href="/yard/mulch-calculator/">Mulch Calculator</a> or <a href="/yard/topsoil-calculator/">Topsoil Calculator</a> before calling a
+      landscape supply yard.
     </p>
   </Fragment>
 
   <h2 id="coverage-table">1 Cubic Yard Coverage Chart (1" to 6" Deep)</h2>
   <p>
-    Use this exact geometry reference (324 ÷ depth in inches = square feet per cubic yard):
+    Every figure below comes directly from the exact volume identity: <strong>324 ÷ Depth (in inches) = Square Feet per Cubic Yard</strong>.
+    Browse all exterior volume tools in our <a href="/yard/">Yard &amp; Landscaping Calculators Hub</a>.
   </p>
-  <div class="overflow-x-auto">
+  <div class="mb-5 overflow-x-auto">
     <table>
       <thead>
         <tr>
@@ -69,30 +84,70 @@ const faqs: Faq[] = [
     </table>
   </div>
 
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Lawn / Bed Examples</h2>
+  <p>
+    Calculate exact cubic yards (or retail bag counts) for any rectangular or irregular bed using:
+  </p>
+  <p>
+    <code>Cubic Yards = (Bed Area sq ft × Depth in) ÷ 324</code> &nbsp;|&nbsp; <code>2 Cu Ft Bags = Cubic Yards × 13.5</code>
+  </p>
+
+  <h3>Worked Example 1: Refreshing 650 Sq Ft of Flower Beds (2 Inches of Hardwood Mulch)</h3>
+  <ul>
+    <li><strong>Cubic yards needed:</strong> (650 × 2) ÷ 324 = <strong>4.01 cubic yards</strong> (order 4 cubic yards).</li>
+    <li><strong>Bulk option:</strong> 4 yards × $44/yd ($176) + $85 dump delivery = <strong>$261</strong>.</li>
+    <li><strong>Bagged option:</strong> 4 × 13.5 = 54 bags (2 cu ft each) × $4.25/bag = <strong>$230</strong> before sales tax, plus loading 54 heavy bags and disposing of 54 plastic sacks.</li>
+  </ul>
+
+  <h3>Worked Example 2: Establishing a 1,500 Sq Ft Backyard Lawn (4 Inches of Screened Topsoil)</h3>
+  <ul>
+    <li><strong>Net cubic yards:</strong> (1,500 × 4) ÷ 324 = <strong>18.52 cubic yards</strong>.</li>
+    <li><strong>Add 15% settling allowance:</strong> 18.52 × 1.15 = <strong>21.3 cubic yards</strong> (order 21 to 22 yards in two 10–12 yd dump loads).</li>
+    <li><strong>2026 delivered budget:</strong> 21 yards × $45/yd ($945) + two dump deliveries ($190) = <strong>$1,135</strong> vs. $2,900+ if bought in 0.75 cu ft retail bags.</li>
+  </ul>
+
   <h2 id="weight-differences">Weight: Topsoil vs. Mulch vs. Compost</h2>
   <p>
-    Volume is identical, but weight changes drastically based on moisture and mineral content:
+    A cubic yard always fills the same 27 cubic feet in a truck bed, but weight swings by more than 4× depending on moisture and mineral content:
   </p>
   <ul>
-    <li><strong>Dry shredded bark mulch:</strong> 400 to 600 lb per cubic yard (600–800 lb when soaked).</li>
+    <li><strong>Dry shredded bark mulch:</strong> 400 to 600 lb per cubic yard (600–800 lb when soaked in open yard piles).</li>
     <li><strong>Screened garden compost:</strong> 900 to 1,200 lb per cubic yard.</li>
-    <li><strong>Screened topsoil:</strong> 1,900 to 2,200 lb dry; up to 2,600+ lb when wet.</li>
+    <li><strong>Screened topsoil:</strong> 1,900 to 2,200 lb dry; up to 2,600+ lb when rain-saturated.</li>
   </ul>
 
   <h2 id="bulk-vs-bags">Bulk Yard vs. 2 Cu Ft Bags Break-Even</h2>
   <p>
-    Retail 2 cu ft mulch bags average <strong>$3.50 to $4.75</strong> in 2026 (roughly <strong>$48–$65 per cubic yard</strong> equivalent
-    at 13.5 bags/yard). For a small 1-yard border, bags are cleaner and need no driveway tarp. Above <strong>3 cubic yards</strong>,
-    bulk delivery—even with a $75–$100 dump fee—saves money and skips opening 40+ plastic bags.
+    Retail 2 cu ft mulch bags average <strong>$3.75 to $4.95</strong> in 2026 (<strong>$51–$67 per cubic yard</strong> equivalent at 13.5 bags/yd).
+    For small borders under 1.5 cubic yards (under 20 bags), bags are tidy and require no driveway tarp. Once a project hits{' '}
+    <strong>3 cubic yards or more</strong>, bulk delivery beats bagged prices even after paying a $75–$100 local dump fee—and spares your
+    back from opening 40 to 80 plastic bags.
   </p>
 
   <h2 id="pickup-limits">Can a Pickup Truck Haul 1 Cubic Yard?</h2>
   <p>
-    Check your door-jamb payload sticker before driving to a landscape yard. A half-ton pickup handles 1 to 1.5 yards of dry mulch
-    easily, but even <strong>1 full yard of wet topsoil</strong> can overload rear springs and brakes. When in doubt, ask the loader for
-    a half-yard scoop or pay for local dump delivery.
+    Check your driver-side door-jamb payload sticker before pulling under a skid-steer bucket. A standard half-ton pickup (1,500–1,800 lb
+    payload) carries 1 to 1.5 yards of dry bark mulch effortlessly, but <strong>1 full cubic yard of wet topsoil (2,400+ lb)</strong> exceeds
+    rear axle and brake ratings. Ask the yard loader for a half-yard scoop per trip or pay for dump delivery.
   </p>
   <p>
-    Working on hardscape borders too? Check <a href="/guides/how-much-gravel-for-a-driveway/">how much gravel you need for a driveway</a> or run numbers in the <a href="/yard/gravel-calculator/">gravel calculator</a>.
+    Working on driveway borders or patio bases at the same time? Check our{' '}
+    <a href="/guides/how-much-gravel-for-a-driveway/">Gravel Driveway Depth &amp; Tonnage Guide</a>, run stone numbers in our{' '}
+    <a href="/yard/gravel-calculator/">Gravel Calculator</a>, or price outdoor decking in our{' '}
+    <a href="/yard/deck-calculator/">Deck Calculator</a>.
   </p>
+
+  <h2 id="common-mistakes">Common Landscaping Volume Mistakes</h2>
+  <ul>
+    <li><strong>Piling mulch 5+ inches deep against tree trunks:</strong> "Mulch volcanoes" trap moisture against bark and cause root rot—keep beds at 2"–3" and taper to bare soil 3 inches from trunks.</li>
+    <li><strong>Confusing 0.75 cu ft soil bags with 2 cu ft mulch bags:</strong> Topsoil bags are smaller (36 bags = 1 yard), making bagged topsoil nearly triple the cost of bulk delivery on lawn projects.</li>
+    <li><strong>Dumping bulk piles directly onto grass:</strong> Always lay a heavy 10×12 poly tarp on the driveway first so cleanup takes 5 minutes instead of killing a patch of turf.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>Mulch &amp; Soil Council (MSC) — Uniform Product Certification &amp; Bag Volume Standards.</li>
+    <li>International Society of Arboriculture (ISA) — Proper Mulching &amp; Soil Depth Techniques.</li>
+    <li>USDA Natural Resources Conservation Service (NRCS) — Urban Topsoil &amp; Turf Establishment Guidelines.</li>
+  </ul>
 </GuideLayout>

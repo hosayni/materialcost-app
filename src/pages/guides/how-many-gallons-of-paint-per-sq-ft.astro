@@ -5,134 +5,176 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('how-many-gallons-of-paint-per-sq-ft');
 
+const geoAnswer =
+  'One gallon of standard interior latex paint covers 350 to 400 square feet for a single coat on smooth, primed drywall—or 175 to 200 square feet for two full coats. Textured stucco, knockdown drywall, or bare sheetrock cuts real coverage to 250–300 sq ft per gallon, requiring 25% to 40% more paint.';
+
+const updates2026 =
+  'In 2026, contractor-grade interior acrylic latex averages $35–$55 per gallon while premium zero-VOC single-coat-claim lines run $65–$90 per gallon. Even with "paint and primer in one," dramatic color shifts and fresh drywall mud still require a dedicated primer coat.';
+
 const toc: TocItem[] = [
-  { id: 'coverage-by-surface', label: 'Coverage per Gallon by Surface Type' },
-  { id: 'floor-to-wall-rule', label: 'Converting House Sq Ft to Paintable Wall Area' },
-  { id: 'primer-vs-coats', label: 'Fresh Drywall, Dark Color Changes & Primer' },
-  { id: 'worked-1500-example', label: 'Worked 1,500 Sq Ft Home Paint Takeoff' },
+  { id: 'coverage-table', label: 'Real Paint Coverage by Surface Type (2026)' },
+  { id: 'formula-examples', label: 'Wall Area Formula & 2 Room/House Examples' },
+  { id: 'primer-two-coats', label: 'When You Need Primer & Why 2 Coats Win' },
+  { id: 'trim-ceilings-doors', label: 'Estimating Ceilings, Baseboards & Doors' },
+  { id: 'common-mistakes', label: 'Common Paint Ordering Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
   {
-    q: 'How many square feet does 1 gallon of interior paint cover?',
-    a: 'On smooth previously painted or primed drywall, 1 gallon covers roughly 350 to 400 sq ft in one coat (175–200 sq ft finished with two coats). On unprimed mud, knockdown texture, or stucco, coverage drops to 200–300 sq ft per gallon.',
+    q: 'How many gallons of paint do I need for a 12×12 room?',
+    a: 'A 12×12 room with 8-foot ceilings has 384 sq ft of gross wall area (roughly 345 sq ft after subtracting one door and one window). At 350 sq ft per gallon, 1 gallon covers one coat, so buy 2 gallons for two full coats with touch-up paint left over.',
   },
   {
-    q: 'How many gallons of paint do I need for a 1,500 sq ft house interior?',
-    a: 'For walls only (two coats, 8–9 ft ceilings) across a 1,500 sq ft home (~2,700–3,000 paintable wall sq ft), budget 15 to 18 gallons total, or 10 to 13 gallons in lighter single-family layouts with open kitchens. Add 4–5 gallons for ceilings and 2–3 gallons for trim/doors.',
+    q: 'How many gallons of paint does a 1,500 sq ft house interior take?',
+    a: 'A 1,500 sq ft home typically has 3,400 to 4,200 sq ft of paintable interior wall area. At two coats (175–200 sq ft/gal), plan on 18 to 22 gallons of wall paint, plus 4 to 5 gallons of flat ceiling paint and 2 to 3 gallons of semi-gloss trim enamel.',
   },
   {
-    q: 'Does paint-and-primer-in-one replace real primer on new drywall?',
-    a: 'No. New gypsum paper and joint-compound seams drink water aggressively and flash glossy vs. flat spots if topped directly with finish paint. Always apply a dedicated PVA drywall primer first, then two coats of finish paint.',
+    q: 'Do I really need separate primer if the can says Paint + Primer?',
+    a: 'Yes on bare drywall, fresh joint compound patches, water stains, glossy oil trim, or drastic dark-to-light color changes. Dedicated PVA drywall primer costs $22–$30 per gallon—less than half the price of topcoat paint—and prevents flashing.',
   },
   {
-    q: 'How much wall area should I subtract for doors and windows?',
-    a: 'Standard practice subtracts 20 sq ft per interior doorway and 15 sq ft per standard window—unless the room has extensive window casing or built-ins that complicate cutting in, in which case keeping 5%–10% buffer absorbs waste safely.',
+    q: 'How much paint should I deduct for doors and windows?',
+    a: 'Subtract 20 sq ft per standard interior door and 15 sq ft per standard 3×5 window. Never subtract small openings if you are painting textured walls or shifting colors—keep that margin as your built-in roller waste buffer.',
   },
   {
-    q: 'When is it cheaper to buy 5-gallon buckets instead of single gallons?',
-    a: 'If your estimate calls for 4 or more gallons of the exact same ceiling white or wall color, buying one 5-gallon bucket typically saves $25 to $45 over five individual 1-gallon cans and ensures uniform color tinting across every wall.',
+    q: 'Is buying a 5-gallon bucket cheaper than five 1-gallon cans?',
+    a: 'Yes. Five-gallon pails save roughly $15 to $25 per bucket compared to single gallons and guarantee 100% identical tint across large rooms without having to box separate cans together.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      The label on every paint can prints "up to 400 sq ft per gallon," yet homeowners painting a bedroom or newly hung sheetrock regularly
-      run short halfway through the second coat. Real coverage depends on surface porosity, roller nap thickness, sheen, and how drastically
-      the new color differs from what is already on the wall.
+      Almost every paint can label prints the same optimistic number: <em>"Up to 400 square feet per gallon."</em> In real U.S. homes, hitting
+      400 sq ft only happens on already-painted smooth drywall when rolling a nearly identical color. Roll that same gallon onto knockdown
+      texture, unprimed joint compound, or exterior stucco and you will run dry halfway across the final wall.
     </p>
     <p>
-      Using realistic trade spread rates—plus accurate floor-to-wall multipliers when estimating an entire house—prevents annoying mid-job
-      tint runs to the paint counter and cuts leftover cans sitting in the garage.
+      This 2026 specification guide gives you true field spread rates by surface porosity, two worked calculations (a single bedroom and a full
+      1,500 sq ft house), and the primer rules pros use to avoid blotchy flashing. Plug your exact room dimensions into our{' '}
+      <a href="/paint-drywall/paint-calculator/">Paint Calculator</a> or compare pro vs. DIY whole-house pricing on our{' '}
+      <a href="/paint-drywall/cost-to-paint-1500-sq-ft/">Cost to Paint a 1,500 Sq Ft House Interior Estimator</a>.
     </p>
   </Fragment>
 
-  <h2 id="coverage-by-surface">Coverage per Gallon by Surface Type</h2>
+  <h2 id="coverage-table">Real Paint Coverage by Surface Type (2026)</h2>
   <p>
-    Painters plan around <strong>wet spread rate per single coat</strong>. Smooth sealed surfaces require less paint per square foot, while
-    porous drywall mud, orange-peel texture, and split-face masonry soak up extra pigment on the first pass.
+    Surface porosity and roller nap thickness control how much paint stays on the wall. Use the conservative spread rates below rather than
+    label maximums when calculating gallons across our <a href="/paint-drywall/">Paint &amp; Drywall Calculators Hub</a>.
   </p>
-  <table>
-    <thead>
-      <tr>
-        <th>Surface Condition</th>
-        <th>Single-Coat Coverage / Gal</th>
-        <th>Two-Coat Finished Yield / Gal</th>
-        <th>Recommended Roller Nap</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Smooth Primed or Painted Drywall</td>
-        <td>350–400 sq ft</td>
-        <td>175–200 sq ft</td>
-        <td>3/8″ microfiber</td>
-      </tr>
-      <tr>
-        <td>Light Orange Peel / Knockdown Texture</td>
-        <td>300–350 sq ft</td>
-        <td>150–175 sq ft</td>
-        <td>1/2″ woven</td>
-      </tr>
-      <tr>
-        <td>New Unprimed Drywall &amp; Joint Compound</td>
-        <td>250–300 sq ft (PVA primer)</td>
-        <td>Follow with 2 finish coats</td>
-        <td>3/8″–1/2″</td>
-      </tr>
-      <tr>
-        <td>Heavy Stucco / Popcorn / Acoustic Ceiling</td>
-        <td>200–250 sq ft</td>
-        <td>100–125 sq ft</td>
-        <td>3/4″ knit or spray</td>
-      </tr>
-      <tr>
-        <td>Bare Cinder Block (CMU) / Raw Brick</td>
-        <td>150–225 sq ft (block filler)</td>
-        <td>85–115 sq ft</td>
-        <td>3/4″–1″ heavy nap</td>
-      </tr>
-      <tr>
-        <td>Doors, Baseboards &amp; Casing Trim (semi-gloss)</td>
-        <td>350–400 linear ft (3″–4″ trim)</td>
-        <td>175–200 linear ft</td>
-        <td>2″ angled sash + 4″ foam</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="mb-5 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface Condition</th>
+          <th>Recommended Roller Nap</th>
+          <th>1-Coat Coverage / Gal</th>
+          <th>2-Coat Coverage / Gal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Previously painted smooth drywall</td>
+          <td>3/8" microfiber</td>
+          <td>350 – 400 sq ft</td>
+          <td>175 – 200 sq ft</td>
+        </tr>
+        <tr>
+          <td>Orange-peel or light knockdown drywall</td>
+          <td>1/2" woven</td>
+          <td>300 – 350 sq ft</td>
+          <td>150 – 175 sq ft</td>
+        </tr>
+        <tr>
+          <td>Bare drywall &amp; fresh mud (PVA primer)</td>
+          <td>3/8" – 1/2"</td>
+          <td>250 – 300 sq ft</td>
+          <td>1 coat PVA + 2 topcoats</td>
+        </tr>
+        <tr>
+          <td>Popcorn ceiling or heavy skip-trowel</td>
+          <td>3/4" – 1"</td>
+          <td>200 – 250 sq ft</td>
+          <td>100 – 125 sq ft</td>
+        </tr>
+        <tr>
+          <td>Rough wood siding or exterior stucco</td>
+          <td>3/4" – 1-1/4"</td>
+          <td>200 – 275 sq ft</td>
+          <td>100 – 135 sq ft</td>
+        </tr>
+        <tr>
+          <td>Porous concrete block (CMU) / brick</td>
+          <td>1" – 1-1/4"</td>
+          <td>150 – 225 sq ft</td>
+          <td>75 – 110 sq ft</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2 id="floor-to-wall-rule">Converting House Sq Ft to Paintable Wall Area</h2>
+  <h2 id="formula-examples">Wall Area Formula &amp; 2 Room/House Examples</h2>
   <p>
-    When budgeting an entire house before measuring every bedroom wall individually, contractors convert conditioned <strong>floor square
-    footage</strong> to net paintable wall area using a height-based multiplier:
+    Never confuse floor square footage with wall square footage. Paint coverage depends on <strong>wall perimeter × ceiling height</strong>:
   </p>
+  <p>
+    <code>Gallons Needed = [(Room Perimeter ft × Ceiling Height ft − Openings sq ft) × Coats] ÷ Surface Spread Rate</code>
+  </p>
+
+  <h3>Worked Example 1: 14×16 Living Room (9-Foot Ceilings, Orange-Peel Texture)</h3>
   <ul>
-    <li><strong>Standard 8-foot ceilings:</strong> multiply floor sq ft by <strong>2.0×–2.3×</strong> (open concept plans land near 2.0×; compartmentalized hallways and closets reach 2.3×).</li>
-    <li><strong>9-foot or 10-foot ceilings:</strong> multiply floor sq ft by <strong>2.4×–2.8×</strong> to capture the extra vertical perimeter.</li>
-    <li><strong>Individual room rule (exact takeoff):</strong> <code>Wall Area = 2 × (Length + Width) × Ceiling Height − (Doors × 20) − (Windows × 15)</code>. Always round total paint orders up to the next full gallon.</li>
+    <li><strong>Perimeter:</strong> (14 + 16) × 2 = 60 linear feet.</li>
+    <li><strong>Gross wall area:</strong> 60 × 9 ft = 540 sq ft.</li>
+    <li><strong>Subtract openings:</strong> 2 windows (30 sq ft) + 1 doorway (20 sq ft) = 50 sq ft → <strong>490 net sq ft</strong>.</li>
+    <li><strong>Two coats at 325 sq ft/gal (textured drywall):</strong> (490 × 2) ÷ 325 = <strong>3.02 gallons</strong>.</li>
+    <li><strong>What to buy:</strong> 3 gallons if matching a similar light tone, or 4 gallons if switching from dark gray to warm white. At $50/gal, wall paint runs <strong>$150 to $200</strong>.</li>
   </ul>
 
-  <h2 id="primer-vs-coats">Fresh Drywall, Dark Color Changes &amp; Primer</h2>
+  <h3>Worked Example 2: 1,500 Sq Ft Whole-House Interior Repaint (8-Foot Ceilings)</h3>
+  <ul>
+    <li><strong>Estimated paintable wall area:</strong> Floor area × 2.5 multiplier ≈ <strong>3,750 sq ft</strong> of net walls across bedrooms, hallways, and closets.</li>
+    <li><strong>Walls (2 coats at 350 sq ft/gal):</strong> 7,500 ÷ 350 = 21.4 → buy <strong>four 5-gallon buckets + 2 single gallons (22 gal)</strong>.</li>
+    <li><strong>Ceilings (1,500 sq ft, 1–2 coats flat white):</strong> 5 gallons (one 5-gallon bucket).</li>
+    <li><strong>Trim &amp; doors (semi-gloss enamel):</strong> 2 to 3 gallons.</li>
+    <li><strong>Material total (mid-grade $48/gal avg):</strong> ~$1,350 to $1,500 in paint + $250 sundries vs. $4,500–$7,500 for a full pro repaint.</li>
+  </ul>
   <p>
-    Marketing claims on "paint-and-primer-in-one" cans mean the finish paint carries high resin solids that adhere well over <em>already
-    painted</em> walls—not that one coat covers raw sheetrock mud or hides deep navy blue.
+    Hanging new sheetrock before painting? Calculate exact 4×8 sheets, joint compound, and tape first in our{' '}
+    <a href="/paint-drywall/drywall-calculator/">Drywall Calculator</a>, and if you are renovating floors at the same time, check{' '}
+    <a href="/guides/how-much-extra-flooring-and-tile-for-waste/">our Flooring &amp; Tile Waste Guide</a> so you paint before laying new planks.
   </p>
-  <ol>
-    <li><strong>After new drywall hanging:</strong> Tape and joint mud dry chalkier than surrounding paper. Roll one full coat of dedicated <strong>PVA drywall primer</strong> (~$20–$28/gal) first so topcoats do not flash dull streaks under hallway lighting.</li>
-    <li><strong>Going from dark to off-white (or deep red/yellow):</strong> Plan on a tinted gray or high-hide primer coat plus two finish coats, or budget a full <strong>3 coats</strong> of mid/premium acrylic latex ($45–$75/gal).</li>
-    <li><strong>Ceilings vs. walls:</strong> Spraying or rolling flat ceiling paint takes ~350 sq ft/gal per coat—always paint ceilings first so wall cut-in lines cover stray ceiling roller splatter cleanly.</li>
-  </ol>
 
-  <h2 id="worked-1500-example">Worked 1,500 Sq Ft Home Paint Takeoff</h2>
+  <h2 id="primer-two-coats">When You Need Primer &amp; Why 2 Coats Win</h2>
   <p>
-    Estimate paint quantities for a <strong>1,500 sq ft home</strong> with 8.5-foot ceilings, 2 finish coats on walls, 1 coat on flat white
-    ceilings, and trim/doors refreshed:
+    "Paint + Primer in One" is simply thicker high-solids topcoat paint—it does not seal porous paper-faced drywall or block tannins.
+    Always roll a dedicated primer coat first in four situations:
   </p>
   <ul>
-    <li><strong>Paintable wall area:</strong> <code>1,500 × 2.15</code> ≈ <strong>3,225 sq ft</strong> net walls.</li>
-    <li><strong>Wall paint (2 coats @ 375 sq ft/gal):</strong> <code>(3,225 × 2) ÷ 375 = 17.2</code> → buy <strong>3 five-gallon buckets + 2 single gallons</strong> (17–18 gal total, ~$850–$1,100 DIY in mid-grade eggshell).</li>
-    <li><strong>Ceiling paint (1 refresher coat @ 375 sq ft/gal):</strong> <code>1,500 ÷ 375 = 4</code> → buy <strong>1 five-gallon bucket</strong> of flat ceiling white.</li>
-    <li><strong>Baseboards &amp; doors (semi-gloss enamel):</strong> budget <strong>2 to 3 gallons</strong> of durable trim enamel (~$130–$180).</li>
+    <li><strong>New drywall or skim-coated repairs:</strong> Unprimed mud absorbs topcoat sheen differently than paper, leaving dull "flashing" patches visible under angled light.</li>
+    <li><strong>Dark-to-light color changes:</strong> One coat of $28 tinted primer + two finish coats looks cleaner and costs less than three coats of $70 topcoat.</li>
+    <li><strong>Stains &amp; odors:</strong> Water rings, nicotine, and knotty pine require shellac or oil-based stain-blocking primer—water-based latex lets tannins bleed right back through.</li>
+    <li><strong>Glossy trim or cabinets:</strong> Scuff-sand and apply a bonding primer so waterborne enamel won't peel off with a fingernail.</li>
+  </ul>
+
+  <h2 id="trim-ceilings-doors">Estimating Ceilings, Baseboards &amp; Doors</h2>
+  <ul>
+    <li><strong>Ceilings:</strong> Use exact floor area (Length × Width) ÷ 350 sq ft/gal for smooth drywall, or ÷ 225 sq ft/gal for acoustic popcorn.</li>
+    <li><strong>Interior doors:</strong> Plan on roughly 1 quart per 3 to 4 standard doors (both sides, two coats).</li>
+    <li><strong>Baseboards &amp; casing:</strong> Multiply total linear feet of trim by 0.5 ft (average 6-inch width including edges) to get trim square footage, then divide by 350 sq ft/gal.</li>
+  </ul>
+
+  <h2 id="common-mistakes">Common Paint Ordering Mistakes</h2>
+  <ul>
+    <li><strong>Not boxing multiple gallons:</strong> Slight tint drift between cans creates a visible seam mid-wall. Pour all cans of the same color into a clean 5-gallon bucket and stir before rolling.</li>
+    <li><strong>Over-stretching the roller:</strong> Pushing a dry roller to squeeze 450 sq ft out of a gallon leaves thin film thickness that scuffs easily and fails washability specs.</li>
+    <li><strong>Ignoring sheen impact on walls:</strong> High-sheen satin or semi-gloss highlights every drywall seam; stick to matte or eggshell for living rooms and satin only for kitchens, baths, and trim.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>Master Painters Institute (MPI) — Architectural Painting Specification Manual &amp; Dry Film Thickness (DFT) Standards.</li>
+    <li>Painting Contractors Association (PCA / PDCA) — Industry Standard P1 &amp; P14 Surface Preparation Guidelines.</li>
+    <li>ASTM D3276 — Standard Guide for Painting Inspectors (Surface Porosity &amp; Spread Rates).</li>
   </ul>
 </GuideLayout>

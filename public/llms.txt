@@ -1,75 +1,27 @@
-# MaterialCost
+# MaterialCost.app
+> Free, zero-signup U.S. construction, home improvement, and DIY material & cost estimators with 2026 regional pricing ranges, trade formulas, and field reference guides.
 
-> Free, browser-based construction material and cost calculators at https://materialcost.app/.
-> Every estimator runs locally on the user's device with zero sign-up and zero data stored, supporting Imperial/Metric units and USD, GBP, and CAD pricing.
+## Core Pillars & Calculators
+- Roofing (/roofing/): /roofing/roofing-estimate-calculator/, /roofing/metal-roof-cost-estimator/, /roofing/shingle-calculator/, /roofing/flat-roof-replacement-cost/, /roofing/metal-vs-shingles-cost/, plus 1000–2500 sq ft metal roof size estimators.
+- Concrete (/concrete/): /concrete/slab-calculator/, /concrete/concrete-price-per-yard/, /concrete/concrete-block-calculator/, plus 10x10 to 40x60 concrete slab cost estimators.
+- Fence (/fence/): /fence/fence-calculator/, /fence/cost-to-replace-a-fence/, /fence/chain-link-fence-cost/.
+- Paint & Drywall (/paint-drywall/): /paint-drywall/paint-calculator/, /paint-drywall/drywall-calculator/, /paint-drywall/cost-to-paint-1500-sq-ft/, /paint-drywall/attic-insulation-calculator/.
+- Flooring (/flooring/): /flooring/flooring-calculator/, /flooring/tile-sq-ft-calculator/, /flooring/laminate-flooring-cost-calculator/, /flooring/carpet-cost-calculator/.
+- Yard & Landscaping (/yard/): /yard/gravel-calculator/, /yard/asphalt-calculator/, /yard/mulch-calculator/, /yard/topsoil-calculator/, /yard/deck-calculator/.
 
-## Roofing
+## Long-Form Field Guides (/guides/)
+- /guides/bagged-vs-ready-mix-concrete/ — 2026 cost break-even between 80 lb premix bags and ready-mix truck delivery.
+- /guides/how-much-does-a-yard-of-concrete-weigh/ — Wet vs. cured concrete weights, mixer truck limits, and axle payloads.
+- /guides/how-to-measure-a-roof-without-climbing/ — Ground-level footprint, pitch multiplier, and satellite roof measuring methods.
+- /guides/standing-seam-vs-corrugated-metal-roof/ — Concealed vs. exposed fastener metal roofing costs, gauges, and 30-year maintenance.
+- /guides/wood-vs-vinyl-vs-chain-link-fence-cost/ — 2026 per-linear-foot fence costs, post spacing, and 20-year lifecycle comparison.
+- /guides/how-many-gallons-of-paint-per-sq-ft/ — Real wall paint coverage by surface porosity, primer needs, and two-coat math.
+- /guides/how-much-gravel-for-a-driveway/ — Gravel driveway depth, cubic yards to tons conversion, and crushed stone vs. pea gravel.
+- /guides/how-much-does-a-yard-of-topsoil-or-mulch-cover/ — Exact square-foot coverage tables for 1 cubic yard at 1" to 6" depth.
+- /guides/asphalt-vs-concrete-driveway-cost/ — Upfront installation, sealcoating, and 30-year total cost of ownership.
+- /guides/laminate-vs-lvp-vs-tile-flooring-cost/ — Installed flooring costs, moisture ratings, and subfloor prep budgets.
+- /guides/how-much-extra-flooring-and-tile-for-waste/ — Waste factor percentages for straight, staggered, and diagonal layouts.
+- /guides/blown-in-vs-batt-vs-spray-foam-insulation-cost/ — Attic R-value targets, cost per sq ft, and DOE Energy Star climate zones.
 
-- [Roofing Calculators](https://materialcost.app/roofing/): Hub for roof area, squares, shingle bundles, and replacement cost estimators.
-- [Roofing Estimate Calculator](https://materialcost.app/roofing/roofing-estimate-calculator/): Estimate roofing squares, material cost, labor range, and total 2026 US roof replacement cost.
-- [Metal Roof Cost Estimator](https://materialcost.app/roofing/metal-roof-cost-estimator/): Estimate metal panels, roofing squares, and installed 2026 US quote ranges by panel type and pitch.
-- [Flat Roof Replacement Cost Calculator](https://materialcost.app/roofing/flat-roof-replacement-cost/): Estimate 2026 US replacement cost for TPO, EPDM, Modified Bitumen, and PVC flat roofs.
-- [Metal vs. Shingles Roof Cost Calculator](https://materialcost.app/roofing/metal-vs-shingles-cost/): Interactive 30-year side-by-side comparison of steel roof vs. asphalt shingle upfront and lifecycle cost.
-- [Roof Shingle Calculator](https://materialcost.app/roofing/shingle-calculator/): Roof area, squares, bundles, underlayment, and material cost from footprint and pitch.
-- [1,500 Sq Ft Metal Roof Cost](https://materialcost.app/roofing/1500-sq-ft-metal-roof-cost/): Representative pre-filled metal roof estimator for a 1,500 sq ft home footprint.
-- [2,000 Sq Ft Metal Roof Cost](https://materialcost.app/roofing/2000-sq-ft-metal-roof-cost/): Representative pre-filled metal roof estimator for a 2,000 sq ft home footprint.
-
-## Concrete
-
-- [Concrete Calculators](https://materialcost.app/concrete/): Hub for cubic yards, premix bags, CMU blocks, and ready-mix pricing estimators.
-- [Concrete Slab Calculator](https://materialcost.app/concrete/slab-calculator/): Volume, 40/60/80 lb premix bag count, and ready-mix cost for any slab.
-- [Concrete Block Calculator](https://materialcost.app/concrete/concrete-block-calculator/): Estimate 8×8×16 CMU blocks, Type S mortar bags, and 2026 US material cost for any block wall.
-- [Concrete Price Per Yard Calculator](https://materialcost.app/concrete/concrete-price-per-yard/): Calculate 2026 US ready-mix concrete price per yard, short-load fees, and pump delivery.
-- [10×10 Concrete Slab Cost](https://materialcost.app/concrete/10x10-concrete-slab-cost/): Representative 4-inch vs. 6-inch slab cost, cubic yards, and bag takeoff for a 10×10 ft pad.
-- [20×20 Concrete Slab Cost](https://materialcost.app/concrete/20x20-concrete-slab-cost/): Representative 4-inch vs. 6-inch slab cost, cubic yards, and bag takeoff for a 20×20 ft garage or patio slab.
-
-## Fence
-
-- [Fence Calculators](https://materialcost.app/fence/): Hub for posts, rails, pickets, concrete bags, and fence replacement cost estimators.
-- [Fence Calculator](https://materialcost.app/fence/fence-calculator/): Posts, rails, pickets, gates, concrete bags, and 2026 US cost for Wood, Vinyl, or Chain Link.
-- [Cost to Replace a Fence Calculator](https://materialcost.app/fence/cost-to-replace-a-fence/): Estimate 2026 US fence replacement cost per foot including old fence removal and new gates.
-- [Chain Link Fence Cost Calculator](https://materialcost.app/fence/chain-link-fence-cost/): Calculate mesh rolls, posts, gates, and 2026 US installed cost for galvanized or vinyl chain link.
-
-## Paint & Drywall
-
-- [Paint & Drywall Calculators](https://materialcost.app/paint-drywall/): Hub for interior paint, drywall sheets, whole-home painting, and attic insulation estimators.
-- [Paint Calculator](https://materialcost.app/paint-drywall/paint-calculator/): Gallons or liters of paint and cost for walls and ceilings.
-- [Drywall Calculator](https://materialcost.app/paint-drywall/drywall-calculator/): Estimate 4×8 or 4×12 drywall sheets, joint compound, tape, screws, and 2026 US cost.
-- [Cost to Paint a 1,500 Sq Ft House Interior](https://materialcost.app/paint-drywall/cost-to-paint-1500-sq-ft/): Compare 2026 US DIY vs. pro interior painting cost for a 1,500 sq ft home.
-- [Attic Insulation Calculator](https://materialcost.app/paint-drywall/attic-insulation-calculator/): Estimate blown-in bags, spray foam board feet, air sealing, and 2026 US attic insulation cost.
-
-## Flooring
-
-- [Flooring Calculators](https://materialcost.app/flooring/): Hub for tile, laminate, carpet, hardwood square footage, and installation cost estimators.
-- [Flooring Calculator](https://materialcost.app/flooring/flooring-calculator/): Area with waste, boxes to buy, underlayment, and total flooring cost.
-- [Tile Sq Ft Calculator](https://materialcost.app/flooring/tile-sq-ft-calculator/): Calculate tile count, boxes, thinset, grout, and 2026 US installed cost for any room.
-- [Laminate Flooring Installation Cost Calculator](https://materialcost.app/flooring/laminate-flooring-cost-calculator/): Estimate boxes, underlayment, and 2026 US DIY vs. pro laminate flooring installation cost.
-- [Carpet Cost Calculator](https://materialcost.app/flooring/carpet-cost-calculator/): Estimate carpet square feet, square yards, padding, and 2026 US installed cost.
-
-## Yard & Landscaping
-
-- [Yard & Landscaping Calculators](https://materialcost.app/yard/): Hub for asphalt driveways, gravel, topsoil, mulch, and deck lumber estimators.
-- [Asphalt Calculator](https://materialcost.app/yard/asphalt-calculator/): Estimate hot-mix asphalt tonnage, base prep, and 2026 US asphalt driveway cost.
-- [Gravel Calculator](https://materialcost.app/yard/gravel-calculator/): Estimate cubic yards, tons, delivery, and 2026 US cost for crushed stone, pea gravel, or road base.
-- [Topsoil Calculator](https://materialcost.app/yard/topsoil-calculator/): Calculate cubic yards, 40 lb / 2 cu ft bag counts, and bulk vs. bagged soil or mulch cost.
-- [Mulch Calculator](https://materialcost.app/yard/mulch-calculator/): Cubic yards, bag count, and bagged vs. bulk mulch cost.
-- [Deck Calculator](https://materialcost.app/yard/deck-calculator/): Estimate deck boards, joists, fasteners, and 2026 US DIY vs. pro cost for wood or composite decks.
-
-## Field Guides
-
-- [Construction & Material Estimating Guides](https://materialcost.app/guides/): Hub of contractor-grade reference guides paired with MaterialCost calculators.
-- [How Much Does a Yard of Concrete Weigh?](https://materialcost.app/guides/how-much-does-a-yard-of-concrete-weigh/): Exact weight per cubic yard for wet, cured, and lightweight concrete, plus mixer truck and pickup payload limits.
-- [Bagged vs. Ready-Mix Concrete](https://materialcost.app/guides/bagged-vs-ready-mix-concrete/): 2026 break-even analysis comparing 80 lb premix bags against short-load ready-mix truck delivery.
-- [How to Measure a Roof Without Climbing It](https://materialcost.app/guides/how-to-measure-a-roof-without-climbing/): Ground perimeter, attic rafter pitch check, pitch multipliers, and waste allowances.
-- [Standing Seam vs. Corrugated Metal Roof](https://materialcost.app/guides/standing-seam-vs-corrugated-metal-roof/): 2026 cost, steel gauge, Kynar coatings, and concealed-clip vs. exposed-fastener comparison.
-- [Wood vs. Vinyl vs. Chain Link Fence Cost](https://materialcost.app/guides/wood-vs-vinyl-vs-chain-link-fence-cost/): 2026 US installed pricing, DIY material kits, and 20-year maintenance comparison.
-- [How Many Gallons of Paint Do You Need Per Sq Ft?](https://materialcost.app/guides/how-many-gallons-of-paint-per-sq-ft/): Surface coverage rates, floor-to-wall multipliers, primer rules, and worked home takeoffs.
-
-## Site Info & Trust
-
-- [Homepage](https://materialcost.app/): Directory and quick filter for all MaterialCost calculators and size guides.
-- [About](https://materialcost.app/about/): Site mission, estimation methodology, and client-side privacy model.
-- [Contact](https://materialcost.app/contact/): Contact email and feedback guidelines.
-- [Privacy Policy](https://materialcost.app/privacy-policy/): Privacy practices and zero-input-storage disclosure.
-- [Terms of Use](https://materialcost.app/terms/): Planning-only disclaimer and terms of use.
-- [XML Sitemap](https://materialcost.app/sitemap-index.xml): Complete indexable sitemap of all 52 URLs.
+## Disclaimer
+All calculators and guides provide planning-level U.S. estimates only and are not engineering, structural, or licensed contractor bids.

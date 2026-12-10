@@ -23,9 +23,11 @@ interface Props {
   guide: Guide;
   faqs: Faq[];
   toc?: TocItem[];
+  geoAnswer?: string;
+  updates2026?: string;
 }
 
-const { guide, faqs, toc = [] } = Astro.props;
+const { guide, faqs, toc = [], geoAnswer, updates2026 } = Astro.props;
 const pillar = getPillar(guide.pillar);
 const path = guideUrl(guide.slug);
 
@@ -101,7 +103,7 @@ const jsonLd = [
       <h1 class="mt-2.5 max-w-3xl text-2xl leading-tight font-bold tracking-tight text-ink md:text-3xl">{guide.title}</h1>
       <p class="mt-2 font-mono text-xs text-muted">
         <a href={pillarUrl(pillar.slug)} class="text-blueprint hover:text-rust hover:underline">{pillar.name}</a> · {guide.readTime} ·
-        Updated 2026 · U.S. field reference
+        Last verified against 2026 U.S. trade &amp; supplier data: December 2026
       </p>
       <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-ink-2 sm:text-[15px]">{guide.summary}</p>
     </header>
@@ -110,6 +112,30 @@ const jsonLd = [
     <div class="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
       <!-- Main Column -->
       <div class="min-w-0 lg:col-span-8">
+        {geoAnswer && (
+          <section
+            aria-label="Quick answer"
+            class="mb-5 rounded-md border border-blueprint/30 border-l-[3px] border-l-blueprint bg-paper-alt p-4"
+          >
+            <p class="font-mono text-[11px] font-semibold tracking-wider text-blueprint uppercase">
+              Direct Answer (2026 U.S. Spec)
+            </p>
+            <p class="mt-1.5 text-sm leading-relaxed font-medium text-ink sm:text-[15px]">
+              {geoAnswer}
+            </p>
+          </section>
+        )}
+
+        {updates2026 && (
+          <aside
+            aria-label="2026 updates"
+            class="mb-6 rounded-md border border-rule bg-surface px-4 py-3 text-xs leading-relaxed text-ink-2"
+          >
+            <strong class="font-mono font-semibold tracking-wide text-rust uppercase">2026 Field Update:</strong>{' '}
+            {updates2026}
+          </aside>
+        )}
+
         <div class="prose-mc">
           <slot name="intro" />
         </div>
@@ -280,55 +306,4 @@ const jsonLd = [
       </time>
     </p>
   </div>
-
-  <script is:inline>
-    (() => {
-      const body = document.querySelector('[data-guide-body]');
-      const tocList = document.querySelector('[data-guide-toc]');
-
-      if (body && tocList && tocList.children.length === 0) {
-        const headings = Array.from(body.querySelectorAll('h2'));
-        headings.forEach((h2, idx) => {
-          if (!h2.id) {
-            const slug = (h2.textContent || `section-${idx + 1}`)
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-|-$/g, '');
-            h2.id = slug || `section-${idx + 1}`;
-          }
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = `#${h2.id}`;
-          a.className = 'block py-2 text-ink-2 transition-colors hover:text-rust';
-          a.textContent = (h2.textContent || '').trim();
-          li.appendChild(a);
-          tocList.appendChild(li);
-        });
-      }
-
-      document.querySelectorAll('.prose-mc table').forEach((table) => {
-        const parent = table.parentElement;
-        if (parent && !parent.classList.contains('overflow-x-auto')) {
-          const wrap = document.createElement('div');
-          wrap.className = 'mb-5 overflow-x-auto';
-          parent.insertBefore(wrap, table);
-          wrap.appendChild(table);
-          table.style.marginBottom = '0';
-        }
-        const headCells = Array.from(table.querySelectorAll('thead th'));
-        const bodyRows = Array.from(table.querySelectorAll('tbody tr'));
-        if (headCells.length < 2 || !bodyRows.length) return;
-        headCells.forEach((th, colIdx) => {
-          if (colIdx === 0) return;
-          const cells = bodyRows.map((tr) => tr.children[colIdx]).filter(Boolean);
-          if (!cells.length) return;
-          const allNumeric = cells.every((td) => /^(\$|£|C\$|R-|\d)/.test((td.textContent || '').trim()));
-          if (allNumeric) {
-            th.classList.add('text-right');
-            cells.forEach((td) => td.classList.add('text-right', 'font-mono', 'tabular-nums', 'whitespace-nowrap'));
-          }
-        });
-      });
-    })();
-  </script>
 </BaseLayout>

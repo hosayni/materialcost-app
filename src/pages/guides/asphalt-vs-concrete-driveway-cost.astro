@@ -5,11 +5,20 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('asphalt-vs-concrete-driveway-cost');
 
+const geoAnswer =
+  'In 2026, an asphalt driveway costs $5 to $9 per sq ft installed ($3,000–$5,400 for a 600 sq ft two-car pad) and lasts 15 to 20 years with sealcoating every 3 to 5 years. Plain broom-finish concrete costs $9 to $14 per sq ft ($5,400–$8,400 installed) and lasts 30 to 40 years with minimal upkeep.';
+
+const updates2026 =
+  'In 2026, hot-mix asphalt binder prices eased slightly from 2023–2024 peaks while ready-mix concrete and flatwork finishing labor climbed roughly 5% year-over-year, widening the upfront cost gap to $2,400–$3,500 on standard two-car driveways.';
+
 const toc: TocItem[] = [
   { id: 'cost-comparison', label: '2026 Installed Cost: Asphalt vs. Concrete' },
-  { id: 'twenty-year-math', label: '20-Year Lifecycle Cost (Sealing & Repairs)' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Driveway Examples' },
+  { id: 'twenty-year-math', label: '20- to 30-Year Lifecycle Cost (Sealing & Repairs)' },
   { id: 'climate-pros-cons', label: 'Freeze-Thaw vs. Hot Sun Performance' },
   { id: 'when-each-wins', label: 'Which Surface Makes Sense for Your Driveway?' },
+  { id: 'common-mistakes', label: 'Common Driveway Paving Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
@@ -27,27 +36,34 @@ const faqs: Faq[] = [
   },
   {
     q: 'How soon can you drive on new asphalt vs. concrete?',
-    a: 'You can walk on new asphalt almost immediately and park cars after 2 to 3 days (avoiding sharp steering turns in hot weather for the first two weeks). Concrete needs 7 days before passenger vehicles and 28 days for heavy trucks.',
+    a: 'You can walk on new asphalt almost immediately and park cars after 2 to 3 days (avoiding sharp power-steering turns in hot weather for the first two weeks). Concrete needs 7 days before passenger vehicles and 28 days for heavy trucks.',
+  },
+  {
+    q: 'Does a stamped or colored concrete driveway cost much more?',
+    a: 'Yes. Adding integral color, exposed aggregate, or stamped stone patterns typically raises concrete pricing from $9–$14/sq ft up to $15–$24/sq ft installed, plus ongoing acrylic sealer reapplication every 2 to 3 years.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Choosing between blacktop asphalt and poured concrete comes down to more than the quote on installation day. Asphalt saves 30% to
-      40% upfront and cures fast, while concrete costs more on day one but avoids routine sealcoating and lasts roughly twice as long.
+      Choosing between blacktop asphalt and poured concrete comes down to more than the quote on paving day. Asphalt saves 30% to 40% upfront
+      and reopens to traffic in 48 hours, while concrete costs significantly more on day one but eliminates routine sealcoating and lasts roughly
+      twice as long.
     </p>
     <p>
-      In 2026, U.S. installed driveway prices average <strong>$5 to $9 per sq ft for asphalt</strong> and <strong>$9 to $14 per sq ft for
-      standard concrete</strong> (assuming a solid gravel sub-base is already graded). Here is how the real 20-year math stacks up.
+      This 2026 paving comparison breaks down installed per-square-foot rates, 30-year maintenance math, climate durability, and two real
+      driveway budgets. To calculate exact asphalt tonnage or concrete yardage for your footprint, use our{' '}
+      <a href="/yard/asphalt-calculator/">Asphalt Calculator</a> or <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a>.
     </p>
   </Fragment>
 
   <h2 id="cost-comparison">2026 Installed Cost: Asphalt vs. Concrete</h2>
   <p>
-    Example ranges below cover a typical <strong>20×30 ft (600 sq ft) two-car driveway</strong> with a 4-inch compacted gravel base:
+    Ranges below cover a standard <strong>20×30 ft (600 sq ft) two-car driveway</strong> over an existing 4-inch compacted gravel base (add
+    $1.50–$3.50/sq ft if old pavement tear-out or deep excavation is required):
   </p>
-  <div class="overflow-x-auto">
+  <div class="mb-5 overflow-x-auto">
     <table>
       <thead>
         <tr>
@@ -66,25 +82,63 @@ const faqs: Faq[] = [
     </table>
   </div>
 
-  <h2 id="twenty-year-math">20-Year Lifecycle Cost (Sealing &amp; Repairs)</h2>
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Driveway Examples</h2>
   <p>
-    Sealcoating a 600 sq ft asphalt driveway professionally costs <strong>$250 to $450</strong> per coat. Over 20 years (4 to 5 sealings
-    plus minor crack fill), maintenance adds roughly <strong>$1,200 to $2,200</strong>—bringing total 20-year asphalt ownership to around
-    <strong>$4,200–$7,600</strong>, still slightly below concrete if the asphalt reaches year 20 without needing a full overlay.
+    Paving bids scale directly with area and sub-base prep:
+  </p>
+  <p>
+    <code>Installed Driveway Budget = (Area sq ft × Paving Rate) + (Area sq ft × Tear-Out &amp; Base Prep Rate)</code>
+  </p>
+
+  <h3>Worked Example 1: 20×30 Suburban Two-Car Driveway (600 Sq Ft + Old Apron Removal)</h3>
+  <ul>
+    <li><strong>Hot-mix asphalt (3" compacted, ~11.2 tons):</strong> 600 × $7.00/sq ft ($4,200) + $1,200 tear-out/re-grade = <strong>$5,400</strong> upfront.</li>
+    <li><strong>4-inch concrete slab (7.4 cu yd ready-mix + #4 rebar/mesh):</strong> 600 × $11.50/sq ft ($6,900) + $1,500 tear-out = <strong>$8,400</strong> upfront.</li>
+    <li><strong>Upfront savings with asphalt:</strong> <strong>$3,000</strong> in year 1. Compare full slab cost drivers on our{' '}
+    <a href="/concrete/20x20-concrete-slab-cost/">20×20 Concrete Slab Cost Estimator</a>.</li>
+  </ul>
+
+  <h3>Worked Example 2: 12×120 Rural / Long Suburban Lane (1,440 Sq Ft)</h3>
+  <ul>
+    <li><strong>Hot-mix asphalt (3" compacted, ~26.8 tons):</strong> 1,440 × $5.75/sq ft (volume discount) = <strong>$8,280</strong> installed.</li>
+    <li><strong>4.5-inch concrete driveway (~20 cu yd ready-mix):</strong> 1,440 × $10.50/sq ft = <strong>$15,120</strong> installed.</li>
+    <li><strong>Upfront savings with asphalt:</strong> <strong>$6,840</strong> — why long driveways over 1,000 sq ft almost always favor asphalt or crushed stone.</li>
+  </ul>
+
+  <h2 id="twenty-year-math">20- to 30-Year Lifecycle Cost (Sealing &amp; Repairs)</h2>
+  <p>
+    Sealcoating a 600 sq ft asphalt driveway professionally costs <strong>$250 to $450</strong> per coat (or ~$120 DIY with 5-gallon coal-tar/acrylic
+    buckets). Over 20 years (4 to 5 sealcoats plus hot-rubber crack fill), maintenance adds <strong>$1,200 to $2,200</strong>—bringing total
+    20-year asphalt ownership to <strong>$4,200–$7,600</strong>. However, if asphalt needs a full 2-inch mill-and-overlay at year 18 ($2,400–$3,600),
+    30-year total cost ties or slightly exceeds a well-built concrete driveway.
   </p>
 
   <h2 id="climate-pros-cons">Freeze-Thaw vs. Hot Sun Performance</h2>
   <ul>
-    <li><strong>Cold, snowy states:</strong> Asphalt flexes during frost heave and shrugs off salt tracked from municipal roads. Dark blacktop also helps melt packed snow faster.</li>
-    <li><strong>Hot southern climates:</strong> Concrete stays cooler underfoot, will not soften in 105°F heat, and resists motorcycle kickstands or heavy RV jacks sinking into the surface.</li>
-    <li><strong>Long rural driveways (1,500+ sq ft):</strong> Asphalt is dramatically cheaper on long lanes, whereas concrete costs can climb past $15,000 quickly.</li>
+    <li><strong>Cold, snowy states:</strong> Asphalt flexes during frost heave without snapping and shrugs off municipal road salt dripping off fenders. Dark blacktop also melts packed snow and thin ice noticeably faster in winter sun.</li>
+    <li><strong>Hot southern climates:</strong> Concrete stays 15°F–25°F cooler underfoot, never softens in 105°F afternoons, and will not indent under motorcycle kickstands, boat trailers, or heavy RV leveling jacks.</li>
   </ul>
 
   <h2 id="when-each-wins">Which Surface Makes Sense for Your Driveway?</h2>
   <p>
-    Pick <strong>asphalt</strong> if you live in a freeze-thaw climate, have a long lane over 1,000 sq ft, or want the lowest upfront cost.
-    Pick <strong>concrete</strong> if you want a 30-year low-maintenance pad in warm weather or plan to park heavy trailers and RVs. If
-    neither fits your budget right now, see <a href="/guides/how-much-gravel-for-a-driveway/">crushed gravel driveway costs</a> or compare
-    bagged vs. truck pours in our <a href="/guides/bagged-vs-ready-mix-concrete/">concrete break-even guide</a>.
+    Choose <strong>asphalt</strong> if you live in a freeze-thaw climate, have a long lane over 1,000 sq ft, or want the lowest upfront cost.
+    Choose <strong>concrete</strong> if you want a 30-year low-maintenance pad in a warm climate or park heavy trailers and RVs. If neither fits
+    your budget right now, compare stone options in our <a href="/guides/how-much-gravel-for-a-driveway/">Gravel Driveway Cost Guide</a>,
+    check truck-vs-bag pours in our <a href="/guides/bagged-vs-ready-mix-concrete/">Bagged vs. Ready-Mix Concrete Guide</a>, or price base stone
+    in our <a href="/yard/gravel-calculator/">Gravel Calculator</a>.
   </p>
+
+  <h2 id="common-mistakes">Common Driveway Paving Mistakes</h2>
+  <ul>
+    <li><strong>Paving over soft clay without 4–6" of compacted base stone:</strong> Thin asphalt or concrete over uncompacted soil cracks along tire tracks within two seasons.</li>
+    <li><strong>Using rock salt on new concrete during its first winter:</strong> De-icers accelerate surface spalling on concrete under 12 months old—use plain sand for traction instead.</li>
+    <li><strong>Sealcoating brand-new asphalt too soon:</strong> Wait 6 to 12 months so volatile oils cure and oxidize before applying the first sealcoat, or the sealer will peel.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>National Asphalt Pavement Association (NAPA) — Residential Driveway Construction &amp; Thickness Guidelines.</li>
+    <li>American Concrete Institute (ACI 330R) — Guide for Design and Construction of Concrete Parking Lots &amp; Driveways.</li>
+    <li>Portland Cement Association (PCA) — Cold-Weather Flatwork &amp; De-Icer Scaling Prevention.</li>
+  </ul>
 </GuideLayout>

@@ -5,11 +5,20 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('how-much-extra-flooring-and-tile-for-waste');
 
+const geoAnswer =
+  'Add 5% to 7% waste for straight-lay LVP or laminate in simple rectangular rooms, 10% for standard rooms with closets or straight-grid tile, 12% to 15% for large-format 12×24 or 24×24 tile, and 15% to 20% for diagonal, herringbone, or chevron layouts—then always round up to full cartons.';
+
+const updates2026 =
+  'In 2026, most tile and plank manufacturers discontinue SKUs every 18 to 24 months, and kiln dye-lot shifts make matching catch-up boxes nearly impossible—making 1 extra spare carton in closet storage cheap insurance.';
+
 const toc: TocItem[] = [
   { id: 'waste-chart', label: 'Exact Waste Percentage by Layout & Material' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Carton / Tile Examples' },
   { id: 'why-shortages-hurt', label: 'Why Dye Lots & Discontinued Boxes Matter' },
   { id: 'tile-cut-rules', label: 'Large-Format Tile vs. Plank Off-Cuts' },
   { id: 'carpet-roll-waste', label: 'Why Carpet Uses Roll Width Math Instead of 10%' },
+  { id: 'common-mistakes', label: 'Common Material Ordering Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
@@ -27,28 +36,35 @@ const faqs: Faq[] = [
   },
   {
     q: 'Can you return unopened boxes of extra flooring?',
-    a: 'Most home centers accept unopened, undamaged boxes within 60–90 days, though custom-order tiles may carry a 15%–25% restocking fee. Always keep at least half a box in attic/closet storage for future damage.',
+    a: 'Most home centers accept unopened, undamaged boxes within 60–90 days, though special-order tiles may carry a 15%–25% restocking fee. Always keep at least half a box in attic or closet storage for future repairs.',
+  },
+  {
+    q: 'How much waste should I add for carpet compared to plank flooring?',
+    a: 'Broadloom carpet comes on fixed 12-foot or 15-foot wide rolls, so real waste depends on room width and seam placement—often 15% to 25% rather than a flat 10% multiplier.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Running two planks or three tiles short at 4 p.m. on a Sunday is one of the most frustrating mistakes in DIY remodeling. Worse,
-      flooring and tile are manufactured in batches—so ordering a single catch-up box three weeks later often gives you a slightly
-      different <strong>dye lot</strong> or discontinued SKU.
+      Running two planks or three tiles short at 4 p.m. on a Sunday is one of the most expensive mistakes in DIY remodeling. Worse, flooring
+      and porcelain tile are manufactured in numbered production batches—so ordering a catch-up box three weeks later frequently gives you a
+      noticeably different <strong>dye lot</strong> or a discontinued SKU.
     </p>
     <p>
-      Adding the right waste factor upfront usually adds only one or two extra boxes ($40–$120) and protects your finish quality from
-      start to finish.
+      This 2026 estimating guide gives you exact waste factors by material and pattern, two real carton takeoffs, and the carpet roll rule that
+      catches first-time buyers off guard. Calculate your exact boxes right now in our{' '}
+      <a href="/flooring/flooring-calculator/">Flooring Calculator</a> or{' '}
+      <a href="/flooring/tile-sq-ft-calculator/">Tile Sq Ft Calculator</a>.
     </p>
   </Fragment>
 
   <h2 id="waste-chart">Exact Waste Percentage by Layout &amp; Material</h2>
   <p>
-    Match your room geometry and pattern to the percentages below before rounding up to full cartons:
+    Match your room geometry and pattern to the percentages below before rounding up to full cartons across our{' '}
+    <a href="/flooring/">Flooring Calculators Hub</a>:
   </p>
-  <div class="overflow-x-auto">
+  <div class="mb-5 overflow-x-auto">
     <table>
       <thead>
         <tr>
@@ -67,25 +83,65 @@ const faqs: Faq[] = [
     </table>
   </div>
 
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Carton / Tile Examples</h2>
+  <p>
+    Never buy square footage raw—always apply your pattern waste multiplier first and round up to whole cartons:
+  </p>
+  <p>
+    <code>Boxes to Order = CEILING([Net Room Sq Ft × (1 + Waste %)] ÷ Sq Ft per Carton)</code>
+  </p>
+
+  <h3>Worked Example 1: 420 Sq Ft Open Living Room (Straight-Lay LVP, 24 Sq Ft / Box)</h3>
+  <ul>
+    <li><strong>Recommended waste factor:</strong> 8% (open rectangular room with two doorway notches).</li>
+    <li><strong>Total area needed:</strong> 420 × 1.08 = <strong>453.6 sq ft</strong>.</li>
+    <li><strong>Carton math:</strong> 453.6 ÷ 24 = 18.9 boxes → round up to <strong>19 boxes (456 sq ft)</strong>, leaving ~1.5 boxes for cuts plus a handful of spare planks.</li>
+  </ul>
+
+  <h3>Worked Example 2: 90 Sq Ft Bathroom Floor (12×24 Porcelain Tile, 15 Sq Ft / Box)</h3>
+  <ul>
+    <li><strong>Recommended waste factor:</strong> 15% (narrow 5×18 room geometry, toilet flange cutout, and 12×24 off-cuts).</li>
+    <li><strong>Total area needed:</strong> 90 × 1.15 = <strong>103.5 sq ft</strong>.</li>
+    <li><strong>Carton math:</strong> 103.5 ÷ 15 = 6.9 boxes → round up to <strong>7 boxes (105 sq ft)</strong>, keeping 2 to 3 leftover tiles in the garage.</li>
+  </ul>
+  <p>
+    Compare installed room budgets across materials in our{' '}
+    <a href="/guides/laminate-vs-lvp-vs-tile-flooring-cost/">Laminate vs. LVP vs. Tile Cost Guide</a> or price floating planks in our{' '}
+    <a href="/flooring/laminate-flooring-cost-calculator/">Laminate Flooring Cost Calculator</a>.
+  </p>
+
   <h2 id="why-shortages-hurt">Why Dye Lots &amp; Discontinued Boxes Matter</h2>
   <p>
-    Porcelain tile kilns and vinyl print runs shift slightly in shade and sheen between batches. Check the stamped <strong>Caliber / Dye
-    Lot</strong> number on every box before opening them—and keep 3 to 5 spare tiles or planks labeled in a closet for plumbing leaks or
-    dropped-pan repairs years later.
+    Porcelain tile kilns and vinyl print runs shift subtly in shade, gloss, and caliber (exact millimeter width) between production runs. Check
+    the stamped <strong>Caliber / Dye Lot</strong> number on every box in your cart before leaving the store—and keep 3 to 5 spare tiles or
+    planks labeled in a closet for future plumbing leaks or dropped-pan repairs years later.
   </p>
 
   <h2 id="tile-cut-rules">Large-Format Tile vs. Plank Off-Cuts</h2>
   <p>
-    With click-lock laminate or LVP, the piece you saw off the end of row 1 starts row 2—keeping real waste near <strong>5%–8%</strong> as
-    long as you stagger end joints by at least 8–12 inches. Tile does not reuse off-cuts the same way: a cut edge cannot sit in the middle
-    of a field joint, so angled walls and shower niches eat extra full tiles quickly.
+    With click-lock laminate or LVP, the piece you saw off the end of row 1 starts row 2—keeping real waste near <strong>5%–8%</strong> as long
+    as you stagger end joints by at least 8–12 inches. Tile cannot reuse cut ends the same way: a raw wet-saw edge cannot sit in the middle of
+    a grouted field joint, so angled walls, shower curbs, and tub aprons consume full tiles rapidly.
   </p>
 
   <h2 id="carpet-roll-waste">Why Carpet Uses Roll Width Math Instead of 10%</h2>
   <p>
-    Broadloom carpet comes on fixed <strong>12-foot (or 15-foot) wide rolls</strong>. A 13×14 ft bedroom only measures 182 sq ft, yet a
-    12-foot roll requires extra length for a side-fill seam—meaning roll waste can hit <strong>15%–25%</strong> unless planned carefully.
-    Test your room dimensions in our <a href="/flooring/carpet-cost-calculator/">carpet cost calculator</a> or compare total material
-    prices in our <a href="/guides/laminate-vs-lvp-vs-tile-flooring-cost/">laminate vs. LVP vs. tile guide</a>.
+    Broadloom carpet ships on fixed <strong>12-foot (or 15-foot) wide rolls</strong>. A 13×14 ft bedroom only measures 182 sq ft, yet a 12-foot
+    roll requires extra length for a 1-foot side-fill seam—meaning real roll waste can hit <strong>15%–25%</strong> unless planned carefully.
+    Test your room dimensions in our <a href="/flooring/carpet-cost-calculator/">Carpet Cost Calculator</a>.
   </p>
+
+  <h2 id="common-mistakes">Common Material Ordering Mistakes</h2>
+  <ul>
+    <li><strong>Mixing two dye lots in the same room:</strong> Even a tiny shade difference stands out sharply down the center of a hallway—always inspect carton batch codes before opening.</li>
+    <li><strong>Using 5% waste on 45-degree diagonal tile:</strong> Every perimeter wall requires angled triangle cuts that cannot be reused elsewhere, virtually guaranteeing a 15%+ shortage.</li>
+    <li><strong>Forgetting closet square footage:</strong> Measure closets, pantry alcoves, and hallway transitions before multiplying your waste percentage.</li>
+  </ul>
+
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>Tile Council of North America (TCNA) — Material Estimation &amp; Caliber/Dye-Lot Standards.</li>
+    <li>National Wood Flooring Association (NWFA) — Installation Guidelines &amp; Layout Waste Factors.</li>
+    <li>Carpet and Rug Institute (CRI 105) — Residential Carpet Installation &amp; Seaming Standards.</li>
+  </ul>
 </GuideLayout>

@@ -5,153 +5,173 @@ import { getGuide } from '../../data/guides';
 
 const guide = getGuide('how-much-does-a-yard-of-concrete-weigh');
 
+const geoAnswer =
+  'One cubic yard of standard normal-weight concrete weighs roughly 4,050 pounds (2.025 U.S. short tons) when freshly poured wet, and dries to about 3,900 to 4,000 pounds once cured. That equals 150 lbs per cubic foot—meaning a standard 4-inch-thick concrete slab weighs approximately 50 lbs per square foot.';
+
+const updates2026 =
+  'U.S. federal bridge formula limits (80,000 lb GVW) still cap most rear-discharge ready-mix trucks at 9 to 10 cubic yards (36,000–40,500 lbs of concrete plus a 26,000–30,000 lb empty truck), while urban short-wheelbase trucks often max out at 7 to 8 yards.';
+
 const toc: TocItem[] = [
-  { id: 'standard-weight', label: 'Standard Weight per Cubic Yard' },
-  { id: 'weight-by-mix', label: 'Concrete Weight Table by Mix Type' },
-  { id: 'wet-vs-cured', label: 'Wet vs. Cured Concrete Weight' },
-  { id: 'truck-pickup-limits', label: 'Mixer Truck & Pickup Payload Limits' },
-  { id: 'worked-slab-example', label: 'Worked 20×20 Slab Weight Example' },
+  { id: 'weight-breakdown-table', label: 'Concrete Weight by Mix Type & Unit (2026)' },
+  { id: 'formula-examples', label: 'Formula & 2 Concrete Slab / Haul Examples' },
+  { id: 'pickup-trailer-limits', label: 'Pickup Truck, Trailer & Mixer Axle Limits' },
+  { id: 'wet-vs-cured', label: 'Why Wet Concrete Weighs Slightly More Than Cured' },
+  { id: 'common-mistakes', label: 'Common Weight & Hauling Mistakes' },
+  { id: 'sources', label: 'Trade References' },
 ];
 
 const faqs: Faq[] = [
   {
-    q: 'How many pounds are in 1 cubic yard of standard ready-mix concrete?',
-    a: 'One cubic yard (27 cubic feet) of freshly batched normal-weight concrete weighs roughly 4,050 pounds, or 2.025 US tons, assuming a standard density of 150 lb per cubic foot.',
+    q: 'How many tons is 1 cubic yard of concrete?',
+    a: 'One cubic yard of standard normal-weight concrete weighs 4,050 pounds, which is 2.025 U.S. short tons (or 1.84 metric tonnes). Crushed recycled concrete rubble weighs less—about 2,000 to 2,400 lbs (1.0 to 1.2 tons) per cubic yard because of air voids.',
   },
   {
-    q: 'How heavy is a fully loaded concrete mixer truck?',
-    a: 'An empty tandem- or tri-axle front/rear discharge mixer weighs about 26,000 to 28,000 lb. Carrying 9 to 10 cubic yards of wet concrete puts gross vehicle weight near 64,000 to 68,000 lb.',
+    q: 'Can a half-ton pickup truck haul 1 cubic yard of bagged concrete?',
+    a: 'No. One cubic yard of dry 80 lb premix bags requires 45 bags weighing 3,600 pounds—more than double the 1,400 to 1,800 lb payload rating of a typical half-ton pickup (F-150, Silverado 1500, Ram 1500). Split the haul into 2 to 3 trips or pay $79 for pallet delivery.',
   },
   {
-    q: 'Can a concrete truck crack my existing residential driveway?',
-    a: 'Yes. Standard 4-inch homeowner driveways without heavy edge thickening are poured for passenger cars (2–3 tons), not 33-ton mixer trucks. Ask the dispatcher for a pump or buggy instead of backing over flatwork.',
+    q: 'How much does a 4-inch-thick concrete slab weigh per square foot?',
+    a: 'At 150 lbs per cubic foot, every 1 inch of concrete thickness weighs 12.5 lbs per square foot. A 4-inch residential slab weighs 50 lbs/sq ft, and a 6-inch garage or shop slab weighs 75 lbs/sq ft.',
   },
   {
-    q: 'How many 80 lb concrete bags can a half-ton pickup truck haul safely?',
-    a: 'Most half-ton pickups have a 1,400 to 1,800 lb total payload cap including driver and hitch weight, which equals roughly 17 to 22 bags of 80 lb premix per trip. Haul full pallets only on rated trailers.',
+    q: 'How much does a full ready-mix concrete truck weigh?',
+    a: 'An empty 10-yard ready-mix truck weighs 26,000 to 30,000 pounds. Loaded with 9 to 10 cubic yards of wet concrete (36,450–40,500 lbs), total gross vehicle weight reaches 65,000 to 70,500 pounds—heavy enough to crack thin residential driveways or shallow septic tanks.',
   },
   {
-    q: 'Does cured concrete weigh significantly less than wet concrete?',
-    a: 'Cured normal-weight concrete weighs only about 2% to 4% less—roughly 3,900 to 4,000 lb per cubic yard—because most mixing water chemically binds into hydration crystals rather than evaporating.',
+    q: 'How heavy is broken concrete when renting a demolition dumpster?',
+    a: 'Broken concrete slab debris weighs roughly 2,000 to 2,400 lbs per cubic yard (due to voids between chunks). A 10-yard heavy-debris roll-off dumpster is usually the largest size haulers allow for pure concrete because of road axle weight limits.',
   },
 ];
 ---
-<GuideLayout guide={guide} faqs={faqs} toc={toc}>
+<GuideLayout guide={guide} faqs={faqs} toc={toc} geoAnswer={geoAnswer} updates2026={updates2026}>
   <Fragment slot="intro">
     <p>
-      Concrete weight drives almost every logistics decision on pour day—from ready-mix truck axle limits and wheelbarrow chute runs to
-      how many premix bags fit in a pickup bed. Underestimating tonnage is one of the fastest ways to crack an existing driveway apron or
-      overload a utility trailer mid-project.
+      Whether you are checking if your pickup truck can safely haul premix bags from the home center, sizing a roll-off dumpster for a broken
+      patio, or wondering if a loaded mixer truck will crack your asphalt driveway, knowing the exact weight of concrete prevents costly
+      vehicle damage and rejected dumpster loads.
     </p>
     <p>
-      Across US batch plants, normal-weight residential ready-mix (stone, sand, Portland cement, and water) averages <strong>150 pounds
-      per cubic foot</strong>. Multiply 150 lb by 27 cubic feet in a cubic yard and you get <strong>4,050 pounds (2.025 short tons)</strong>
-      fresh out of the chute.
+      This 2026 engineering reference gives you exact wet, cured, bagged, and demolition weights per cubic yard and per square foot, plus two
+      real-world hauling and disposal examples. To calculate your exact yardage and bag count first, use our{' '}
+      <a href="/concrete/slab-calculator/">Concrete Slab Calculator</a> or check delivered ready-mix rates in our{' '}
+      <a href="/concrete/concrete-price-per-yard/">Concrete Price Per Yard Estimator</a>.
     </p>
   </Fragment>
 
-  <h2 id="standard-weight">Standard Weight per Cubic Yard</h2>
+  <h2 id="weight-breakdown-table">Concrete Weight by Mix Type &amp; Unit (2026)</h2>
   <p>
-    In the field, contractors use <strong>4,000 lb (2 tons) per cubic yard</strong> for quick mental math and <strong>4,050 lb</strong>
-    when checking truck or trailer limits. That number shifts slightly based on local coarse aggregate density—crushed granite and
-    river gravel weigh closer to 150 lb/cu ft, whereas limestone or air-entrained cold-climate mixes run closer to 144–147 lb/cu ft.
+    Standard structural concrete (3,000 to 4,500 PSI) uses crushed stone or gravel aggregate and averages <strong>150 lbs per cubic foot</strong>
+    (2,400 kg/m³). Specialty mixes shift significantly depending on aggregate density:
   </p>
+  <div class="mb-5 overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Concrete Type / Form</th>
+          <th>Weight per Cu Ft</th>
+          <th>Weight per Cu Yd</th>
+          <th>Short Tons / Cu Yd</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Normal-weight wet concrete (standard)</td>
+          <td>150 lb</td>
+          <td>4,050 lb</td>
+          <td>2.03 tons</td>
+        </tr>
+        <tr>
+          <td>Normal-weight cured concrete (dry)</td>
+          <td>145 lb</td>
+          <td>3,915 lb</td>
+          <td>1.96 tons</td>
+        </tr>
+        <tr>
+          <td>Reinforced concrete (with #4 rebar)</td>
+          <td>150 – 155 lb</td>
+          <td>4,050 – 4,185 lb</td>
+          <td>2.03 – 2.09 tons</td>
+        </tr>
+        <tr>
+          <td>Dry 80 lb premix bags (45 bags = 1 yd)</td>
+          <td>133 lb</td>
+          <td>3,600 lb</td>
+          <td>1.80 tons</td>
+        </tr>
+        <tr>
+          <td>Lightweight structural concrete (expanded shale)</td>
+          <td>110 – 120 lb</td>
+          <td>2,970 – 3,240 lb</td>
+          <td>1.49 – 1.62 tons</td>
+        </tr>
+        <tr>
+          <td>Broken concrete rubble (demolition / dumpster)</td>
+          <td>75 – 90 lb</td>
+          <td>2,025 – 2,430 lb</td>
+          <td>1.01 – 1.22 tons</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="formula-examples">Formula &amp; 2 Concrete Slab / Haul Examples</h2>
+  <p>
+    To compute the total dead weight of any rectangular slab, patio, or demolition tear-out:
+  </p>
+  <p>
+    <code>Total Weight (lbs) = Length (ft) × Width (ft) × (Thickness in ÷ 12) × 150 lbs/cu ft</code>
+  </p>
+
+  <h3>Worked Example 1: Hauling Bags for a 10×10 Patio (4 Inches Thick)</h3>
   <ul>
-    <li><strong>1 cubic foot of normal concrete:</strong> ~150 lb (68 kg)</li>
-    <li><strong>1 cubic yard wet (27 cu ft):</strong> ~4,050 lb / 2.025 tons (1,837 kg)</li>
-    <li><strong>1 wheelbarrow (standard 6 cu ft tub, filled ~3.5 cu ft):</strong> ~525 lb pushed by hand</li>
-    <li><strong>1 cubic yard cured (air-dry):</strong> ~3,900–4,000 lb (~145 lb/cu ft)</li>
+    <li><strong>Slab volume:</strong> 10 × 10 × (4 ÷ 12) = 33.3 cu ft = <strong>1.23 cubic yards</strong>.</li>
+    <li><strong>Cured slab weight:</strong> 33.3 × 145 lbs = <strong>4,833 lbs (2.42 tons)</strong> resting on the compacted gravel base.</li>
+    <li><strong>Dry premix bag haul:</strong> 56 bags × 80 lbs = <strong>4,480 lbs</strong> — which takes <strong>three separate trips</strong> in a standard half-ton pickup rated for 1,600 lb payload.</li>
+  </ul>
+  <p>
+    Compare pallet delivery vs. ready-mix truck pricing on our <a href="/guides/bagged-vs-ready-mix-concrete/">Bagged vs. Ready-Mix Concrete Guide</a>,
+    or see full installed rates on our <a href="/concrete/10x10-concrete-slab-cost/">10×10 Concrete Slab Cost page</a>.
+  </p>
+
+  <h3>Worked Example 2: Demolishing a 20×20 Old Driveway Apron (4 Inches Thick)</h3>
+  <ul>
+    <li><strong>Solid volume:</strong> 20 × 20 × (4 ÷ 12) = 133.3 cu ft = <strong>4.94 cubic yards</strong>.</li>
+    <li><strong>Total concrete weight to haul away:</strong> 4.94 × 3,915 lbs = <strong>19,340 lbs (9.67 tons)</strong>.</li>
+    <li><strong>Dumpster sizing:</strong> Because broken slabs bulk up by ~40% with air gaps, 4.94 solid yards fills ~7 loose yards—fitting cleanly inside one dedicated <strong>10-yard heavy-debris concrete dumpster</strong> (rated for 10 tons).</li>
+  </ul>
+  <p>
+    Planning a full replacement afterward? Estimate your new slab budget on our{' '}
+    <a href="/concrete/20x20-concrete-slab-cost/">20×20 Concrete Slab Cost Estimator</a> or browse all masonry tools in our{' '}
+    <a href="/concrete/">Concrete Calculators Hub</a>.
+  </p>
+
+  <h2 id="pickup-trailer-limits">Pickup Truck, Trailer &amp; Mixer Axle Limits</h2>
+  <ul>
+    <li><strong>Half-ton pickup (1,500–1,800 lb payload):</strong> Safe for 18 to 22 bags of 80 lb concrete (1,440–1,760 lbs) after accounting for driver weight.</li>
+    <li><strong>3/4-ton pickup (2,500–3,200 lb payload):</strong> Safe for 30 to 38 bags (2,400–3,040 lbs)—still slightly shy of a full 42-bag pallet (3,360 lbs).</li>
+    <li><strong>Ready-mix truck on residential driveways:</strong> At 65,000+ lbs loaded, a mixer truck exerts over 16,000 lbs per rear axle. Never back a loaded mixer over septic drain fields, shallow PVC sewer lines, or unreinforced 3.5-inch residential aprons.</li>
   </ul>
 
-  <h2 id="weight-by-mix">Concrete Weight Table by Mix Type</h2>
+  <h2 id="wet-vs-cured">Why Wet Concrete Weighs Slightly More Than Cured</h2>
   <p>
-    Not every yard weighs two tons. Structural upper-floor toppings often specify expanded shale lightweight aggregate to trim dead load,
-    while dense rebar-heavy slabs or high-early mixes land near the upper end of the scale.
-  </p>
-  <table>
-    <thead>
-      <tr>
-        <th>Mix Type</th>
-        <th>Density (lb / cu ft)</th>
-        <th>Weight per Cubic Yard</th>
-        <th>Tons per Yard</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Normal-Weight Gravel Mix (3,000–4,500 PSI)</td>
-        <td>145–152</td>
-        <td>3,915–4,104 lb</td>
-        <td>1.96–2.05 tons</td>
-      </tr>
-      <tr>
-        <td>Standard Ready-Mix Rule of Thumb (wet)</td>
-        <td>150</td>
-        <td>4,050 lb</td>
-        <td>2.03 tons</td>
-      </tr>
-      <tr>
-        <td>Cured / Air-Dry Normal Slab</td>
-        <td>144–146</td>
-        <td>3,888–3,942 lb</td>
-        <td>1.94–1.97 tons</td>
-      </tr>
-      <tr>
-        <td>Sand-Lightweight Structural Mix</td>
-        <td>110–120</td>
-        <td>2,970–3,240 lb</td>
-        <td>1.49–1.62 tons</td>
-      </tr>
-      <tr>
-        <td>All-Lightweight Insulating Fill</td>
-        <td>90–105</td>
-        <td>2,430–2,835 lb</td>
-        <td>1.22–1.42 tons</td>
-      </tr>
-      <tr>
-        <td>Unmixed Dry Premix (80 lb bags × 45)</td>
-        <td>133</td>
-        <td>3,600 lb</td>
-        <td>1.80 tons</td>
-      </tr>
-    </tbody>
-  </table>
-  <p>
-    Notice that dry 80 lb bags weigh <strong>3,600 lb</strong> per cubic yard (45 bags) on the pallet before you add water. Once each bag
-    takes roughly 3 quarts (6.2 lb) of mixing water, the placed yard reaches roughly <strong>3,880 to 3,950 lb</strong>.
+    Fresh ready-mix contains roughly 250 to 300 pounds of mix water per cubic yard. Roughly half of that water chemically bonds with Portland
+    cement during hydration (permanent weight), while the excess "bleed" and convenience water evaporates over the first 28 days—reducing
+    cured weight by about 100 to 150 pounds per cubic yard (roughly 3% to 4%).
   </p>
 
-  <h2 id="wet-vs-cured">Wet vs. Cured Concrete Weight</h2>
-  <p>
-    Homeowners often expect a freshly poured slab to get much lighter once it dries, assuming water evaporates the way it does from wet
-    soil or fresh lumber. Concrete hardens through chemical hydration, not drying. Mixing water reacts permanently with cement particles
-    to form rigid calcium-silicate-hydrate crystals.
-  </p>
-  <p>
-    A typical yard contains about 260 to 300 lb of batch water. Only excess bleed water and free pore moisture—usually <strong>80 to
-    140 lb per yard</strong>—evaporates over the first 28 days, leaving cured concrete roughly <strong>3% lighter</strong> than fresh mud.
-    Always use the wet weight (4,050 lb/yd) when sizing formwork stakes, shoring, wheelbarrows, or dumpsters.
-  </p>
-
-  <h2 id="truck-pickup-limits">Mixer Truck &amp; Pickup Payload Limits</h2>
-  <p>
-    Concrete weight creates two frequent jobsite bottlenecks: driveway axle loads during delivery and vehicle payload limits when hauling
-    palletized bags or broken concrete rubble.
-  </p>
+  <h2 id="common-mistakes">Common Weight &amp; Hauling Mistakes</h2>
   <ul>
-    <li><strong>Ready-mix truck access:</strong> A standard drum carries up to 9 to 10 cubic yards (36,000–40,500 lb of wet mud) on top of a ~27,000 lb chassis—roughly <strong>33 tons rolling across the street</strong>. Never invite a loaded mixer onto a 4-inch patio apron, septic leach field, or damp lawn turf.</li>
-    <li><strong>Concrete demolition haul-away:</strong> Breaking up an existing 4-inch slab produces ~50 lb of rubble per square foot. A 10×10 patio demolition weighs 5,000 lb (2.5 tons)—too heavy for a regular pickup truck and best handled by a dedicated 10-yard "low-boy" clean-fill roll-off dumpster.</li>
-    <li><strong>Palletized bag transport:</strong> A full pallet holds 42 bags × 80 lb (<strong>3,360 lb</strong>), requiring a tandem-axle trailer or delivery boom truck rather than a half-ton pickup bed.</li>
+    <li><strong>Ordering a 20- or 30-yard dumpster for concrete:</strong> Haulers will refuse to lift an overloaded 20-yard container (which would weigh 20+ tons). Always specify a dedicated 10-yard "clean concrete" box.</li>
+    <li><strong>Confusing gravel and concrete densities:</strong> Crushed driveway gravel weighs ~2,700–2,800 lbs per cubic yard (1.35–1.4 tons), roughly 30% lighter than wet concrete. Use our{' '}
+    <a href="/yard/gravel-calculator/">Gravel Calculator</a> for sub-base tonnage.</li>
+    <li><strong>Mixing block wall weights with poured slabs:</strong> Standard 8×8×16 hollow CMU blocks weigh ~35–38 lbs each before grouting; calculate exact masonry counts in our{' '}
+    <a href="/concrete/concrete-block-calculator/">Concrete Block Calculator</a>.</li>
   </ul>
 
-  <h2 id="worked-slab-example">Worked 20×20 Slab Weight Example</h2>
-  <p>
-    Suppose you are pouring a <strong>20×20 ft garage or patio slab</strong> at 4 inches thick with our standard 10% grade-variation
-    and spillage allowance (400 sq ft × 4/12 ft ÷ 27 × 1.10 = <strong>5.43 cubic yards</strong>):
-  </p>
-  <ol>
-    <li><strong>Wet concrete weight ordered:</strong> <code>5.43 cu yd × 4,050 lb = 21,992 lb</code> (<strong>11.0 tons</strong>).</li>
-    <li><strong>Premix equivalent (not recommended at this size):</strong> <code>5.43 × 45 bags = 245 bags</code> at 80 lb each (19,600 lb dry weight, ~6 pallets).</li>
-    <li><strong>Delivery plan:</strong> Fits easily on one standard mixer truck (10-yd capacity) with <strong>zero short-load fee</strong> because the order clears the 5-yard plant minimum.</li>
-  </ol>
+  <h2 id="sources">Trade References</h2>
+  <ul>
+    <li>American Concrete Institute (ACI 318 &amp; ACI 211.1) — Standard Practice for Selecting Proportions for Normal and Heavyweight Concrete.</li>
+    <li>Portland Cement Association (PCA) — Design and Control of Concrete Mixtures.</li>
+    <li>U.S. Federal Highway Administration (FHWA) — Federal Bridge Gross Weight Formula (23 CFR Part 658).</li>
+  </ul>
 </GuideLayout>
