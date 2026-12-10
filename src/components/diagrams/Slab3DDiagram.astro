@@ -3,8 +3,13 @@
  * Lightweight (< 1.5 KB) isometric concrete slab SVG diagram with dynamic
  * dimension labels updated by the page's vanilla JS calculator callback.
  */
+interface Props {
+  ariaLabel?: string;
+}
+
+const { ariaLabel = '3D material volume dimensions diagram' } = Astro.props;
 ---
-<figure class="m-0" aria-label="Concrete slab dimensions diagram">
+<figure class="m-0" aria-label={ariaLabel}>
   <svg
     viewBox="0 0 344 146"
     class="mx-auto block h-auto w-full max-w-[320px]"
