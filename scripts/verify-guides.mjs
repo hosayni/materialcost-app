@@ -22,18 +22,28 @@ for (const file of allHtml) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = '/' + path.relative(distDir, file).replace(/index\.html$/, '');
 
-  // 1. Duplicate title & description check
+  // 1. Duplicate title, description, length & OG image check
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  const ogImageMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
   if (titleMatch) {
     const t = titleMatch[1].trim();
     if (titles.has(t)) errors.push(`Duplicate <title> "${t}" on ${rel} and ${titles.get(t)}`);
+    if (t.length > 60) errors.push(`<title> too long (${t.length} chars > 60) on ${rel}: "${t}"`);
     titles.set(t, rel);
+  } else {
+    errors.push(`Missing <title> on ${rel}`);
   }
   if (descMatch) {
     const d = descMatch[1].trim();
     if (descs.has(d)) errors.push(`Duplicate meta description on ${rel} and ${descs.get(d)}`);
+    if (d.length > 158 || d.length < 120) errors.push(`Meta description length ${d.length} outside 120–158 on ${rel}`);
     descs.set(d, rel);
+  } else {
+    errors.push(`Missing meta description on ${rel}`);
+  }
+  if (!ogImageMatch || !ogImageMatch[1].trim()) {
+    errors.push(`Missing og:image on ${rel}`);
   }
 
   // 2. Broken internal link check

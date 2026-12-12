@@ -30,7 +30,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'roofing',
     name: 'Roofing',
-    title: 'Roofing Calculators — Shingles, Squares & Roof Cost',
+    title: 'Roofing Calculators & Cost Guides',
     description:
       'Free roofing calculators: estimate roof area, squares, shingle bundles, underlayment and material cost from your house footprint and roof pitch.',
     icon: 'M3 11.5 12 4l9 7.5M5 10v10h14V10',
@@ -47,7 +47,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'concrete',
     name: 'Concrete',
-    title: 'Concrete Calculators — Slabs, Bags & Cubic Yards',
+    title: 'Concrete Calculators & Slab Tools',
     description:
       'Free concrete calculators: work out cubic yards or cubic meters, premix bags and ready-mix cost for slabs, patios, driveways and footings.',
     icon: 'M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Zm0 0v18M3 7.5l9 4.5 9-4.5',
@@ -64,7 +64,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'fence',
     name: 'Fence',
-    title: 'Fence Calculators — Posts, Rails, Pickets & Cost',
+    title: 'Fence Calculators & Cost Tools',
     description:
       'Free fence calculators: estimate posts, rails, pickets, post concrete and total material cost for wood privacy and picket fences.',
     icon: 'M5 21V6l2-2 2 2v15M15 21V6l2-2 2 2v15M3 10h18M3 16h18',
@@ -81,7 +81,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'paint-drywall',
     name: 'Paint & Drywall',
-    title: 'Paint & Drywall Calculators — Paint, Drywall & Attic Insulation',
+    title: 'Paint, Drywall & Insulation Tools',
     description:
       'Free paint, drywall, and insulation calculators: estimate room paint, 4×8/4×12 drywall sheets, mud, whole-home painting, and attic insulation costs.',
     icon: 'M4 4h13v5H4zM17 6.5h3V12h-8v3M10 15h4v6h-4z',
@@ -98,7 +98,7 @@ export const PILLARS: Pillar[] = [
   {
     slug: 'flooring',
     name: 'Flooring',
-    title: 'Flooring Calculators — Tile, Laminate, Carpet & Hardwood',
+    title: 'Flooring, Tile & Carpet Calculators',
     description:
       'Free flooring calculators: estimate square footage, boxes, waste allowance, grout, carpet yards, underlayment, and DIY vs. pro installation cost.',
     icon: 'M3 3h18v18H3zM3 9h18M3 15h18M9 3v6M15 9v6M9 15v6',
@@ -116,7 +116,7 @@ export const PILLARS: Pillar[] = [
     slug: 'yard',
     name: 'Yard & Landscaping',
     shortName: 'Yard',
-    title: 'Yard & Landscaping Calculators — Asphalt, Gravel, Topsoil & Decks',
+    title: 'Yard, Gravel, Asphalt & Deck Tools',
     description:
       'Free yard and outdoor calculators: estimate asphalt driveway tonnage, gravel, topsoil and mulch cubic yards, deck lumber boards, and 2026 US project costs.',
     icon: 'M12 21v-8m0 0c0-5 3-8 8-9-1 5-4 8-8 9Zm0 0C12 8 9 5 4 4c1 5 4 8 8 9Z',
@@ -137,9 +137,9 @@ export const TOOLS: Tool[] = [
     slug: 'shingle-calculator',
     pillar: 'roofing',
     name: 'Roof Shingle Calculator',
-    title: 'Roof Shingle Calculator — Squares, Bundles & Cost',
+    title: 'Roof Shingle Calculator (2026)',
     description:
-      'Free roof shingle calculator. Enter your house size, overhang and roof pitch to estimate roof area, squares, shingle bundles, underlayment and material cost.',
+      'Free roof shingle calculator. Enter house size, overhang, and pitch to estimate roof area, squares, shingle bundles, and material cost.',
     summary: 'Roof area, squares, bundles and material cost from footprint and pitch.',
     featured: false,
     cta: 'both',
@@ -148,9 +148,9 @@ export const TOOLS: Tool[] = [
     slug: 'roofing-estimate-calculator',
     pillar: 'roofing',
     name: 'Roofing Estimate Calculator',
-    title: 'Roofing Estimate Calculator (2026) — New Roof Cost Breakdown',
+    title: 'Roofing Estimate Calculator (2026)',
     description:
-      'Free 2026 new roof estimate calculator. Enter home footprint, roof pitch, material type, and tear-off to get roofing squares plus Low, Average, and High US costs.',
+      'Free 2026 roof estimate calculator. Enter footprint, pitch, material, and tear-off to get roofing squares plus Low, Average, and High US costs.',
     summary: 'Estimate roofing squares, material cost, labor range, and total 2026 US roof replacement cost.',
     featured: true,
     cta: 'both',
@@ -159,9 +159,9 @@ export const TOOLS: Tool[] = [
     slug: 'metal-roof-cost-estimator',
     pillar: 'roofing',
     name: 'Metal Roof Cost Estimator',
-    title: 'Metal Roof Cost Estimator (2026) — Panels, Squares & Quote',
+    title: 'Metal Roof Cost Estimator (2026)',
     description:
-      'Free 2026 metal roof cost estimator. Calculate panels, squares, and Low, Average, and High US metal roof quotes for corrugated, standing seam, and steel shingles.',
+      'Free 2026 metal roof cost estimator. Calculate panels, squares, and US installed quotes for corrugated, standing seam, and steel shingles.',
     summary: 'Estimate metal panels, roofing squares, and installed 2026 US quote ranges by panel type and pitch.',
     featured: true,
     cta: 'both',
@@ -170,9 +170,9 @@ export const TOOLS: Tool[] = [
     slug: 'flat-roof-replacement-cost',
     pillar: 'roofing',
     name: 'Flat Roof Replacement Cost Calculator',
-    title: 'Flat Roof Replacement Cost (2026) — TPO, EPDM & PVC Estimator',
+    title: 'Flat Roof Replacement Cost (2026)',
     description:
-      'Calculate 2026 flat roof replacement cost for TPO, EPDM, Modified Bitumen, and PVC membranes. Get Low, Average, and High US totals with optional old roof removal.',
+      'Calculate 2026 flat roof replacement cost for TPO, EPDM, Modified Bitumen, and PVC membranes with Low, Average, and High US installed totals.',
     summary: 'Estimate 2026 US replacement cost for TPO, EPDM, Modified Bitumen, and PVC flat roofs.',
     featured: false,
     cta: 'both',
@@ -181,9 +181,9 @@ export const TOOLS: Tool[] = [
     slug: 'metal-vs-shingles-cost',
     pillar: 'roofing',
     name: 'Metal vs. Shingles Roof Cost Calculator',
-    title: 'Cost of Steel Roof vs. Shingles (2026) — 30-Year Comparator',
+    title: 'Steel Roof vs. Shingles Cost (2026)',
     description:
-      'Compare the 2026 cost of a steel roof versus asphalt shingles side by side over 30 years, including upfront cost, replacement cycles, maintenance, and lifespan.',
+      'Compare 2026 cost of a steel roof versus asphalt shingles over 30 years, including upfront cost, replacement cycles, upkeep, and lifespan.',
     summary: 'Interactive 30-year side-by-side comparison of steel roof vs. asphalt shingle upfront and lifecycle cost.',
     featured: false,
     cta: 'both',
@@ -192,7 +192,7 @@ export const TOOLS: Tool[] = [
     slug: 'slab-calculator',
     pillar: 'concrete',
     name: 'Concrete Slab Calculator',
-    title: 'Concrete Slab Calculator — Cubic Yards, Bags & Cost',
+    title: 'Concrete Slab Calculator (2026)',
     description:
       'Free concrete slab calculator. Estimate cubic yards or cubic meters, 40/60/80 lb premix bags and ready-mix cost for patios, driveways and shed bases.',
     summary: 'Volume, premix bag count and ready-mix cost for any slab.',
@@ -203,9 +203,9 @@ export const TOOLS: Tool[] = [
     slug: 'concrete-block-calculator',
     pillar: 'concrete',
     name: 'Concrete Block Calculator',
-    title: 'Concrete Block Calculator (2026) — CMU Blocks, Mortar & Cost',
+    title: 'Concrete Block Calculator (2026)',
     description:
-      'Free 2026 concrete block calculator. Enter wall length, height, 8x8x16 CMU size, and waste % to get blocks needed, mortar bags, and Low, Average, and High US costs.',
+      'Free 2026 concrete block calculator. Enter wall length, height, 8x8x16 CMU size, and waste to estimate blocks, mortar bags, and US costs.',
     summary: 'Estimate 8×8×16 CMU blocks, Type S mortar bags, and 2026 US material cost for any block wall.',
     featured: true,
     cta: 'both',
@@ -214,9 +214,9 @@ export const TOOLS: Tool[] = [
     slug: 'concrete-price-per-yard',
     pillar: 'concrete',
     name: 'Concrete Price Per Yard Calculator',
-    title: 'Concrete Price Per Yard (2026) — Ready-Mix & Delivery Estimator',
+    title: 'Concrete Price Per Yard (2026)',
     description:
-      'Free 2026 concrete price per yard calculator. Estimate ready-mix cost by cubic yards or slab dimensions, including PSI grade, short-load fees, and pump delivery.',
+      'Free 2026 concrete price per yard calculator. Estimate ready-mix cost by cubic yards or dimensions, including short-load fees and pump delivery.',
     summary: 'Calculate 2026 US ready-mix concrete price per yard, short-load fees, and pump delivery.',
     featured: false,
     cta: 'both',
@@ -225,7 +225,7 @@ export const TOOLS: Tool[] = [
     slug: 'fence-calculator',
     pillar: 'fence',
     name: 'Fence Calculator',
-    title: 'Fence Calculator (2026) — Posts, Rails, Pickets & Cost',
+    title: 'Fence Calculator — Posts & Cost (2026)',
     description:
       'Free 2026 fence calculator. Enter linear feet, 6ft or 8ft spacing, height, gates, and Wood, Vinyl, or Chain Link for posts, concrete bags, and total cost.',
     summary: 'Posts, rails, pickets, gates, concrete bags, and 2026 US cost for Wood, Vinyl, or Chain Link.',
@@ -236,9 +236,9 @@ export const TOOLS: Tool[] = [
     slug: 'cost-to-replace-a-fence',
     pillar: 'fence',
     name: 'Cost to Replace a Fence Calculator',
-    title: 'Cost to Replace a Fence (2026) — Removal & Install Estimator',
+    title: 'Cost to Replace a Fence (2026)',
     description:
-      'Calculate the 2026 cost to replace a fence by linear feet, height, gate count, and material (Wood, Cedar, Vinyl, Chain Link, Aluminum) with old fence removal.',
+      'Calculate 2026 fence replacement cost by linear feet, height, gates, and material (Wood, Cedar, Vinyl, Chain Link, Aluminum) with removal.',
     summary: 'Estimate 2026 US fence replacement cost per foot including old fence removal and new gates.',
     featured: true,
     cta: 'both',
@@ -247,7 +247,7 @@ export const TOOLS: Tool[] = [
     slug: 'chain-link-fence-cost',
     pillar: 'fence',
     name: 'Chain Link Fence Cost Calculator',
-    title: 'Chain Link Fence Cost Calculator (2026) — Price Per Foot',
+    title: 'Chain Link Fence Cost Calculator (2026)',
     description:
       'Free 2026 chain link fence cost calculator. Estimate mesh rolls, posts, concrete bags, gates, and Low, Average, and High US installed quotes.',
     summary: 'Calculate mesh rolls, posts, gates, and 2026 US installed cost for galvanized or vinyl chain link.',
@@ -258,7 +258,7 @@ export const TOOLS: Tool[] = [
     slug: 'paint-calculator',
     pillar: 'paint-drywall',
     name: 'Paint Calculator',
-    title: 'Paint Calculator — How Much Paint Do I Need?',
+    title: 'Paint Calculator — Gallons & Cost',
     description:
       'Free room paint calculator. Estimate wall and ceiling area, gallons or liters of paint for multiple coats and the total paint cost for any room.',
     summary: 'Gallons or liters of paint and cost for walls and ceilings.',
@@ -269,9 +269,9 @@ export const TOOLS: Tool[] = [
     slug: 'drywall-calculator',
     pillar: 'paint-drywall',
     name: 'Drywall Calculator',
-    title: 'Drywall Calculator (2026) — 4×8 & 4×12 Sheets, Mud, Tape & Cost',
+    title: 'Drywall Calculator — Sheets & Mud (2026)',
     description:
-      'Free 2026 drywall calculator. Enter room dimensions to estimate 4×8 or 4×12 drywall sheets, joint compound, paper tape, screws, and Low, Average, and High US costs.',
+      'Free 2026 drywall calculator. Enter room dimensions to estimate 4×8 or 4×12 sheets, joint compound, tape, screws, and US material costs.',
     summary: 'Estimate 4×8 or 4×12 drywall sheets, joint compound, tape, screws, and 2026 US cost.',
     featured: false,
     cta: 'both',
@@ -280,9 +280,9 @@ export const TOOLS: Tool[] = [
     slug: 'cost-to-paint-1500-sq-ft',
     pillar: 'paint-drywall',
     name: 'Cost to Paint a 1,500 Sq Ft House Interior',
-    title: 'Cost to Paint a 1,500 Sq Ft House Interior (2026) — DIY vs. Pro',
+    title: 'Cost to Paint 1,500 Sq Ft Interior (2026)',
     description:
-      'Calculate the 2026 cost to paint a 1500 sq ft house interior. Customize square footage, coats, paint grade, ceilings, and trim to compare DIY vs. professional quotes.',
+      'Calculate 2026 cost to paint a 1,500 sq ft house interior. Customize area, coats, paint grade, ceilings, and trim for DIY vs. pro quotes.',
     summary: 'Compare 2026 US DIY vs. pro interior painting cost for a 1,500 sq ft home (customizable).',
     featured: false,
     cta: 'both',
@@ -291,9 +291,9 @@ export const TOOLS: Tool[] = [
     slug: 'attic-insulation-calculator',
     pillar: 'paint-drywall',
     name: 'Attic Insulation Calculator',
-    title: 'Attic Insulation Calculator (2026) — Blown-In, Batts & Spray Foam',
+    title: 'Attic Insulation Calculator (2026)',
     description:
-      'Free 2026 attic insulation calculator. Enter attic sq ft, target R-value, and Blown-In Fiberglass, Cellulose, or Spray Foam to estimate bags, depth, and US cost.',
+      'Free 2026 attic insulation calculator. Enter sq ft, target R-value, and fiberglass, cellulose, or spray foam to estimate bags, depth, and cost.',
     summary: 'Estimate blown-in bags, spray foam board feet, air sealing, and 2026 US attic insulation cost.',
     featured: true,
     cta: 'both',
@@ -302,7 +302,7 @@ export const TOOLS: Tool[] = [
     slug: 'flooring-calculator',
     pillar: 'flooring',
     name: 'Flooring Calculator',
-    title: 'Flooring Calculator — Square Footage, Boxes & Cost',
+    title: 'Flooring Calculator — Boxes & Cost',
     description:
       'Free flooring calculator for laminate, vinyl plank, hardwood and tile. Estimate square footage with waste, boxes to buy, underlayment and total cost.',
     summary: 'Area with waste, boxes to buy and total flooring cost.',
@@ -313,9 +313,9 @@ export const TOOLS: Tool[] = [
     slug: 'tile-sq-ft-calculator',
     pillar: 'flooring',
     name: 'Tile Sq Ft Calculator',
-    title: 'Tile Sq Ft Calculator (2026) — Tiles, Boxes, Grout & Cost',
+    title: 'Tile Sq Ft Calculator — Boxes & Cost',
     description:
-      'Free 2026 tile calculator. Enter room sq ft, tile size, and waste % to calculate tile count, boxes, thinset, grout, and Low, Average, and High US installed costs.',
+      'Free 2026 tile calculator. Enter room sq ft, tile size, and waste % to calculate tile count, boxes, thinset, grout, and US installed costs.',
     summary: 'Calculate tile count, boxes, thinset, grout, and 2026 US installed cost for any room.',
     featured: true,
     cta: 'both',
@@ -324,9 +324,9 @@ export const TOOLS: Tool[] = [
     slug: 'laminate-flooring-cost-calculator',
     pillar: 'flooring',
     name: 'Laminate Flooring Installation Cost Calculator',
-    title: 'Laminate Flooring Installation Cost Calculator (2026) — DIY vs. Pro',
+    title: 'Laminate Flooring Cost Calculator (2026)',
     description:
-      'Calculate 2026 laminate flooring installation cost. Enter square feet, plank grade, underlayment, and old floor removal to compare DIY materials vs. pro install.',
+      'Calculate 2026 laminate flooring installation cost. Enter sq ft, plank grade, underlayment, and old floor removal for DIY vs. pro quotes.',
     summary: 'Estimate boxes, underlayment, and 2026 US DIY vs. pro laminate flooring installation cost.',
     featured: false,
     cta: 'both',
@@ -335,9 +335,9 @@ export const TOOLS: Tool[] = [
     slug: 'carpet-cost-calculator',
     pillar: 'flooring',
     name: 'Carpet Cost Calculator',
-    title: 'Carpet Cost Calculator (2026) — Sq Ft, Sq Yards & Install',
+    title: 'Carpet Cost Calculator — Sq Yd & Install',
     description:
-      'Free 2026 carpet cost calculator. Enter room dimensions, carpet grade, padding, and tear-out to get square feet, square yards, and US installed cost ranges.',
+      'Free 2026 carpet cost calculator. Enter room dimensions, carpet grade, padding, and tear-out to get square feet, square yards, and US costs.',
     summary: 'Estimate carpet square feet, square yards, padding, and 2026 US installed cost.',
     featured: false,
     cta: 'both',
@@ -346,7 +346,7 @@ export const TOOLS: Tool[] = [
     slug: 'mulch-calculator',
     pillar: 'yard',
     name: 'Mulch Calculator',
-    title: 'Mulch Calculator — Cubic Yards, Bags & Cost',
+    title: 'Mulch Calculator — Yards, Bags & Cost',
     description:
       'Free mulch calculator. Estimate cubic yards or cubic meters of mulch, number of bags and bagged vs bulk delivery cost for garden beds.',
     summary: 'Cubic yards, bag count and bagged vs bulk mulch cost.',
@@ -357,9 +357,9 @@ export const TOOLS: Tool[] = [
     slug: 'asphalt-calculator',
     pillar: 'yard',
     name: 'Asphalt Calculator',
-    title: 'Asphalt Calculator (2026) — Tons & Driveway Cost Estimator',
+    title: 'Asphalt Driveway Calculator (2026)',
     description:
-      'Free 2026 asphalt driveway cost calculator. Enter driveway length, width, compacted thickness, and base prep to get hot-mix asphalt tonnage and US installed costs.',
+      'Free 2026 asphalt driveway calculator. Enter length, width, thickness, and base prep to estimate hot-mix asphalt tonnage and US installed costs.',
     summary: 'Estimate hot-mix asphalt tonnage, base prep, and 2026 US asphalt driveway cost.',
     featured: true,
     cta: 'both',
@@ -368,7 +368,7 @@ export const TOOLS: Tool[] = [
     slug: 'gravel-calculator',
     pillar: 'yard',
     name: 'Gravel Calculator',
-    title: 'Gravel Calculator (2026) — Cubic Yards, Tons & Driveway Cost',
+    title: 'Gravel Calculator — Yards & Tons (2026)',
     description:
       'Free 2026 gravel driveway cost calculator. Enter area, depth, and stone type to calculate cubic yards, tons, delivery, and Low, Average, and High US cost.',
     summary: 'Estimate cubic yards, tons, delivery, and 2026 US cost for crushed stone, pea gravel, or road base.',
@@ -379,7 +379,7 @@ export const TOOLS: Tool[] = [
     slug: 'topsoil-calculator',
     pillar: 'yard',
     name: 'Topsoil Calculator',
-    title: 'Topsoil Calculator (2026) — Cubic Yards, 40 lb Bags & Cost',
+    title: 'Topsoil & Mulch Calculator (2026)',
     description:
       'Free 2026 topsoil and mulch calculator. Calculate cubic yards, 40 lb or 2 cu ft bags, and bulk delivery vs. bagged cost for lawns and raised garden beds.',
     summary: 'Calculate cubic yards, 40 lb / 2 cu ft bag counts, and bulk vs. bagged soil or mulch cost.',
@@ -390,9 +390,9 @@ export const TOOLS: Tool[] = [
     slug: 'deck-calculator',
     pillar: 'yard',
     name: 'Deck Calculator',
-    title: 'Deck Calculator (2026) — Deck Boards, Joists & Cost Estimator',
+    title: 'Deck Calculator — Boards & Cost (2026)',
     description:
-      'Free 2026 deck board calculator. Enter deck dimensions, board width, and Pressure Treated, Cedar, or Composite to estimate boards, screws, and US build cost.',
+      'Free 2026 deck board calculator. Enter deck dimensions, board width, and wood or composite to estimate boards, screws, and US build cost.',
     summary: 'Estimate deck boards, fasteners, and 2026 US DIY vs. pro cost for wood or composite decks.',
     featured: true,
     cta: 'both',

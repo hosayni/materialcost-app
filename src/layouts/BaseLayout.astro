@@ -12,10 +12,22 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description, path = Astro.url.pathname, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  jsonLd = [],
+  noindex = false,
+  ogType = 'website',
+  ogImage = '/brand-icon.png',
+  ogImageAlt = `${SITE_NAME} — Construction & DIY Material Calculators`,
+} = Astro.props;
 const canonical = absUrl(path);
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : absUrl(ogImage);
 const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 const adsLive = ENABLE_MONETIZATION && ADSENSE.enabled && ADSENSE.client;
 ---
@@ -47,12 +59,15 @@ const adsLive = ENABLE_MONETIZATION && ADSENSE.enabled && ADSENSE.client;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:locale:alternate" content="en_CA" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     {adsLive && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`} crossorigin="anonymous" />

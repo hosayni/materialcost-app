@@ -1,5 +1,4 @@
 import type { PillarKey } from '../config/site';
-import { LAST_UPDATED } from '../config/site';
 
 export interface GuideToolRef {
   href: string;
@@ -29,13 +28,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-much-does-a-yard-of-concrete-weigh',
     pillar: 'concrete',
     title: 'How Much Does a Yard of Concrete Weigh? (Wet, Cured & Truck Limits)',
-    seoTitle: 'How Much Does a Yard of Concrete Weigh? (2026 Mix & Load Reference)',
+    seoTitle: 'How Much Does a Yard of Concrete Weigh?',
     description:
       'Learn exact weight per cubic yard for wet, cured, lightweight, and crushed-stone concrete, plus ready-mix truck axle limits and pickup payload caps.',
     summary:
       'One cubic yard of standard normal-weight concrete weighs roughly 4,050 lb (just over 2 tons) wet and 3,900–4,000 lb once cured—critical for truck access, pump sizing, and pickup hauls.',
     readTime: '4 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/concrete/concrete-price-per-yard/',
@@ -62,13 +61,13 @@ export const GUIDES: Guide[] = [
     slug: 'bagged-vs-ready-mix-concrete',
     pillar: 'concrete',
     title: 'Bagged vs. Ready-Mix Concrete: Exact 2026 Break-Even Point',
-    seoTitle: 'Bagged vs. Ready-Mix Concrete (2026) — Bag Yield & Cost Break-Even',
+    seoTitle: 'Bagged vs. Ready-Mix Concrete Cost (2026)',
     description:
-      'Compare 80 lb premix concrete bags against short-load ready-mix truck delivery across 0.5 to 5 cubic yards, including labor, mixer rental, and 2026 short-load fees.',
+      'Compare 80 lb premix concrete bags against ready-mix truck delivery across 0.5 to 5 cubic yards, including mixer rental and 2026 short-load fees.',
     summary:
       'Ready-mix delivery overtakes 80 lb premix bags around 1.25 to 1.5 cubic yards once you factor in short-load fees ($125–$250), pallet handling, and cold-joint risk.',
     readTime: '4 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/concrete/concrete-price-per-yard/',
@@ -95,13 +94,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-to-measure-a-roof-without-climbing',
     pillar: 'roofing',
     title: 'How to Measure a Roof Without Climbing It (3 Safe Field Methods)',
-    seoTitle: 'How to Measure a Roof Without Climbing (2026 Pitch & Area Guide)',
+    seoTitle: 'How to Measure a Roof Without Climbing (2026)',
     description:
       'Measure house footprint, roof overhang, pitch multiplier from the attic or ground, and waste factors safely without setting foot on the roof.',
     summary:
       'Combine ground-level footprint measurements, an inside attic rafter pitch check, and the matching slope multiplier to calculate roofing squares within 2%–4% from the ground.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/roofing/roofing-estimate-calculator/',
@@ -128,13 +127,13 @@ export const GUIDES: Guide[] = [
     slug: 'standing-seam-vs-corrugated-metal-roof',
     pillar: 'roofing',
     title: 'Standing Seam vs. Corrugated Metal Roof: 2026 Cost & Fastener Guide',
-    seoTitle: 'Standing Seam vs. Corrugated Metal Roof (2026) — Cost & Specs',
+    seoTitle: 'Standing Seam vs. Corrugated Metal Roof Cost',
     description:
-      'Compare concealed-clip standing seam against exposed-fastener corrugated metal roofs on steel gauge, neoprene washer upkeep, Kynar paint, and 30-year US cost.',
+      'Compare concealed standing seam vs. exposed-fastener corrugated metal roofs on steel gauge, washer upkeep, Kynar paint, and 30-year US cost.',
     summary:
       'Concealed-fastener standing seam costs nearly twice as much upfront as 29-gauge exposed-fastener corrugated steel ($11–$17 vs. $5.50–$9.50/sq ft) but removes decades of washer replacements.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/roofing/metal-roof-cost-estimator/',
@@ -157,13 +156,13 @@ export const GUIDES: Guide[] = [
     slug: 'wood-vs-vinyl-vs-chain-link-fence-cost',
     pillar: 'fence',
     title: 'Wood vs. Vinyl vs. Chain Link Fence Cost: 2026 Price & Maintenance',
-    seoTitle: 'Wood vs. Vinyl vs. Chain Link Fence Cost (2026 US Comparison)',
+    seoTitle: 'Wood vs. Vinyl vs. Chain Link Fence Cost',
     description:
-      'Compare 2026 installed cost per foot, DIY material kits, 20-year maintenance expenses, wind resistance, and lifespan for pressure-treated wood, cedar, vinyl, and chain link.',
+      'Compare 2026 installed cost per foot, DIY material kits, 20-year maintenance, wind resistance, and lifespan for wood, vinyl, and chain link.',
     summary:
       'Chain link delivers the lowest installed price ($18–$36/ft), pressure-treated wood keeps upfront privacy affordable ($28–$52/ft), and vinyl wins on zero-stain maintenance over 20+ years.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/fence/fence-calculator/',
@@ -197,13 +196,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-many-gallons-of-paint-per-sq-ft',
     pillar: 'paint-drywall',
     title: 'How Many Gallons of Paint Do You Need Per Sq Ft? (2026 Spec Guide)',
-    seoTitle: 'How Many Gallons of Paint Per Sq Ft? (2026 Wall & Home Coverage)',
+    seoTitle: 'How Many Gallons of Paint Per Sq Ft? (2026)',
     description:
-      'Real-world paint coverage rates per gallon for smooth drywall, fresh sheetrock mud, textured walls, and masonry, plus floor-to-wall multipliers and worked examples.',
+      'Real-world paint coverage rates per gallon for smooth drywall, fresh mud, textured walls, and masonry, plus floor-to-wall multipliers and examples.',
     summary:
       'One gallon of quality latex paint covers 350–400 sq ft on sealed drywall, drops to 250–300 sq ft on bare mud or textured plaster, and requires 10–12 gallons for two coats in a 1,500 sq ft home.',
     readTime: '4 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/paint-drywall/cost-to-paint-1500-sq-ft/',
@@ -230,13 +229,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-much-gravel-for-a-driveway',
     pillar: 'yard',
     title: 'How Much Gravel Do You Need for a Driveway? (Depth, Tons & 2026 Cost)',
-    seoTitle: 'How Much Gravel for a Driveway? (2026 Depth, Tons & Cost Guide)',
+    seoTitle: 'How Much Gravel for a Driveway? (2026 Guide)',
     description:
-      'Calculate exact cubic yards and tons of crushed stone for a gravel driveway, including 4-inch vs. 8-inch layered depth, compaction factor, and 2026 delivery prices.',
+      'Calculate exact cubic yards and tons of crushed stone for a gravel driveway, including 4-inch vs. 8-inch depth, compaction, and 2026 delivery prices.',
     summary:
       'A standard 12×40 ft driveway at 4 inches deep takes about 6 cubic yards (roughly 8.4 tons) of crushed stone—or 16 to 17 tons for a full 8-inch two-layer build.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/yard/gravel-calculator/',
@@ -262,13 +261,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-much-does-a-yard-of-topsoil-or-mulch-cover',
     pillar: 'yard',
     title: 'How Much Does a Cubic Yard of Topsoil or Mulch Cover? (Sq Ft & Weight)',
-    seoTitle: 'How Much Does a Yard of Topsoil or Mulch Cover? (2026 Chart)',
+    seoTitle: 'How Much Does a Yard of Topsoil/Mulch Cover?',
     description:
-      'Exact square-foot coverage chart for 1 cubic yard of topsoil or mulch from 1 to 6 inches deep, plus bulk vs. bagged break-even and pickup truck weight limits.',
+      'Exact square-foot coverage chart for 1 cubic yard of topsoil or mulch from 1 to 6 inches deep, plus bulk vs. bag break-even and truck limits.',
     summary:
       'One cubic yard (27 cubic feet) covers 324 sq ft at 1 inch deep, 162 sq ft at 2 inches, and 108 sq ft at 3 inches—but topsoil weighs nearly 3× as much as shredded bark mulch.',
     readTime: '4 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/yard/topsoil-calculator/',
@@ -294,13 +293,13 @@ export const GUIDES: Guide[] = [
     slug: 'asphalt-vs-concrete-driveway-cost',
     pillar: 'yard',
     title: 'Asphalt vs. Concrete Driveway Cost in 2026: 20-Year Breakdown',
-    seoTitle: 'Asphalt vs. Concrete Driveway Cost (2026 Upfront & 20-Year Math)',
+    seoTitle: 'Asphalt vs. Concrete Driveway Cost (2026)',
     description:
-      'Compare 2026 installed prices, climate durability, sealing maintenance, and 20-year lifecycle cost for asphalt vs. concrete driveways on standard 2-car footprints.',
+      'Compare 2026 installed prices, climate durability, sealing maintenance, and 20-year lifecycle cost for asphalt vs. concrete two-car driveways.',
     summary:
       'In 2026, a standard 600 sq ft two-car driveway averages $3,000–$5,400 in asphalt vs. $5,400–$8,400 in concrete, but sealing every 3–5 years narrows the 20-year gap.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/yard/asphalt-calculator/',
@@ -327,13 +326,13 @@ export const GUIDES: Guide[] = [
     slug: 'laminate-vs-lvp-vs-tile-flooring-cost',
     pillar: 'flooring',
     title: 'Laminate vs. LVP vs. Tile Cost Per Sq Ft (2026 Installed Prices)',
-    seoTitle: 'Laminate vs. LVP vs. Tile Cost Per Sq Ft (2026 Breakdown)',
+    seoTitle: 'Laminate vs. LVP vs. Tile Cost Per Sq Ft',
     description:
-      'Side-by-side 2026 material and installation cost comparison for laminate, luxury vinyl plank (LVP), ceramic tile, and carpet, including underlayment and subfloor prep.',
+      'Side-by-side 2026 material and labor cost comparison for laminate, luxury vinyl plank (LVP), ceramic tile, and carpet, plus subfloor prep.',
     summary:
       'Installed in 2026, laminate averages $4.50–$9.00/sq ft, waterproof LVP runs $5.00–$11.00/sq ft, and porcelain tile lands at $9.00–$20.00/sq ft once thinset and grout are included.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/flooring/flooring-calculator/',
@@ -361,13 +360,13 @@ export const GUIDES: Guide[] = [
     slug: 'how-much-extra-flooring-and-tile-for-waste',
     pillar: 'flooring',
     title: 'How Much Extra Flooring or Tile Should You Buy for Waste? (5%–15% Rule)',
-    seoTitle: 'How Much Extra Flooring & Tile to Buy for Waste (2026 Guide)',
+    seoTitle: 'How Much Extra Flooring & Tile for Waste?',
     description:
       'Avoid mid-project dye-lot shortages with exact waste percentages for straight-lay planks, diagonal tile, herringbone patterns, and stairways.',
     summary:
       'Order 5%–7% extra for simple square rooms with straight plank runs, 10% for standard rooms with closets or tile cuts, and 15% for diagonal or herringbone layouts.',
     readTime: '4 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/flooring/tile-sq-ft-calculator/',
@@ -395,13 +394,13 @@ export const GUIDES: Guide[] = [
     slug: 'blown-in-vs-batt-vs-spray-foam-insulation-cost',
     pillar: 'paint-drywall',
     title: 'Blown-In vs. Batt vs. Spray Foam Attic Insulation Cost (2026)',
-    seoTitle: 'Blown-In vs. Batt vs. Spray Foam Insulation Cost (2026 Guide)',
+    seoTitle: 'Blown-In vs. Batt vs. Spray Foam Cost (2026)',
     description:
-      'Compare 2026 cost per sq ft, R-value per inch, air-sealing performance, and DIY feasibility for blown-in cellulose, fiberglass batts, and closed-cell spray foam.',
+      'Compare 2026 cost per sq ft, R-value per inch, air-sealing performance, and DIY feasibility for blown-in cellulose, batts, and spray foam.',
     summary:
       'In 2026, fiberglass batts cost $1.00–$2.00/sq ft, blown-in cellulose runs $1.30–$2.50/sq ft (with free blower rental on bulk bag buys), and spray foam ranges from $2.50–$6.00/sq ft.',
     readTime: '5 min read',
-    updated: LAST_UPDATED,
+    updated: '2026-12-12',
     calculators: [
       {
         href: '/paint-drywall/attic-insulation-calculator/',
